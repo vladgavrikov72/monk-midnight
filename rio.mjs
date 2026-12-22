@@ -24,6 +24,20 @@ function matchRealm(data,query){
   return parts.length===5&&parts[1]==='characters'&&parts[2]===query.region&&parts[3]===query.realm&&parts[4]===query.name
  }catch{return false}
 }
+function portraits(thumbnail,query){
+ const empty={avatar:'',render:''};
+ if(typeof thumbnail!=='string'||thumbnail.length>1024)return empty;
+ // Match only the public Retail avatar path for this region and realm.
+ // The full-size transparent PNG shares the same immutable directory and ID.
+ // Drop Raider.IO's fallback query and never fetch CDN assets on the server.
+ const match=/^https:\/\/render\.worldofwarcraft\.com\/(eu|us|kr|tw)\/character\/([^/?#\\]+)\/(\d{1,3})\/([1-9]\d{0,19})-avatar\.jpg(?:\?[^#]*)?$/.exec(thumbnail);
+ if(!match||match[1]!==query.region||Number(match[3])>255)return empty;
+ try{
+  if(decodeURIComponent(match[2]).normalize('NFC').toLowerCase()!==query.realm)return empty;
+  const path='https://render.worldofwarcraft.com/'+match[1]+'/character/'+encodeURIComponent(query.realm)+'/'+match[3]+'/'+match[4];
+  return {avatar:path+'-avatar.jpg',render:path+'-main-raw.png'}
+ }catch{return empty}
+}
 function loadout(data,specId){
  if(data==null)return '';
  if(!object(data)||(data.loadout_spec_id!=null&&data.loadout_spec_id!==specId))reject();
@@ -49,7 +63,9 @@ function equipment(rows){
   const enchant=positive(it.enchant);
   const agrees=it.enchants==null||(Array.isArray(it.enchants)&&it.enchants.length===1&&it.enchants[0]===enchant);
   const gems=Array.isArray(it.gems)&&it.gems.length<=16&&it.gems.every(x=>positive(x))?[...it.gems]:null;
-  items.push({slot:keys[raw]||raw,id:it.item_id,ilvl:positive(it.item_level,9999),name:label(it.name),enchant:agrees?enchant:null,gems,upgrade:null,maxUpgrade:null})
+  const icon=typeof it.icon==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(it.icon)?it.icon.toLowerCase():'';
+  const quality=Number.isInteger(it.item_quality)&&it.item_quality>=0&&it.item_quality<=8?it.item_quality:null;
+  items.push({slot:keys[raw]||raw,id:it.item_id,ilvl:positive(it.item_level,9999),name:label(it.name),icon,quality,enchant:agrees?enchant:null,gems,upgrade:null,maxUpgrade:null})
  }
  if(!items.length)reject('INCOMPLETE');
  return items
@@ -64,7 +80,11 @@ export function normalizeRio(data,query){
  if(!spec)reject('INCOMPLETE');
  const active=specs.get(spec);
  if(!active||(data.active_spec_role!=null&&data.active_spec_role!==active[1]))reject();
+ const race=label(data.race),faction=label(data.faction).toLowerCase(),ilvl=data.gear?.item_level_equipped;
  return {name,realm,region,level:positive(data.level,999),spec,talents:loadout(data.talentLoadout,active[0]),
+  ...portraits(data.thumbnail_url,query),race:/^[\p{L}][\p{L}\p{M} ’'-]{0,59}$/u.test(race)?race:'',
+  faction:['alliance','horde','neutral'].includes(faction)?faction:'',
+  ilvl:Number.isFinite(ilvl)&&ilvl>0&&ilvl<=9999?ilvl:null,
   items:equipment(data.gear?.items),updatedAt:iso(data.gear?.updated_at)||iso(data.last_crawled_at)}
 }
 export function raiderClient({request=fetch,now=Date.now,validate,smallJSON,delayOf,fail}){

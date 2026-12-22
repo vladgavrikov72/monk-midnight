@@ -9,12 +9,14 @@ const input={region:'EU',realm:'howling-fjord',name:'Тестовый'};
 const query={...input,region:'eu',name:input.name.toLowerCase()};
 const origin='https://vladgavrikov72.github.io';
 const at='2026-01-03T08:00:00.000Z';
+const media='https://render.worldofwarcraft.com/eu/character/howling-fjord/1/257';
 const code=prefix=>prefix+'A'.repeat(60);
 function example(){
  return {name:input.name,region:'eu',realm:'Howling Fjord',class:'Monk',active_spec_name:'Mistweaver',active_spec_role:'HEALING',
-  last_crawled_at:'2026-01-02T00:00:00.000Z',
+  last_crawled_at:'2026-01-02T00:00:00.000Z',race:'Night Elf',faction:'Alliance',
+  thumbnail_url:media+'-avatar.jpg?alt=/wow/static/images/2d/avatar/4-1.jpg',
   gear:{updated_at:'2026-01-01T10:00:00Z',item_level_equipped:320,items:{
-   head:{item_id:101,name:'Hat',item_level:323,enchant:1001,enchants:[1001],enchants_detail:[{id:555}],gems:[501,501]},
+   head:{item_id:101,name:'Hat',item_level:323,icon:'INV_Helm-01',item_quality:4,enchant:1001,enchants:[1001],enchants_detail:[{id:555}],gems:[501,501]},
    mainhand:{item_id:102,enchants:[],gems:[]},offhand:{item_id:103},shirt:{item_id:104},tabard:{item_id:105}
   }},talentLoadout:{loadout_spec_id:270,loadout_text:code('C4Q')},unrelated:'not-for-client'}
 }
@@ -43,7 +45,9 @@ test('Raider.IO uses public profiles only and never caches them',async t=>{
   assert.equal(data.profile.updatedAt,'2026-01-01T10:00:00.000Z');
   assert.equal(data.profile.talents,code('C4Q'));assert.equal(data.profile.spec,'mistweaver');
   assert.deepEqual(data.profile.items.map(x=>x.slot),['head','main_hand','off_hand']);
-  assert.deepEqual(data.profile.items[0],{slot:'head',id:101,name:'Hat',ilvl:323,enchant:1001,gems:[501,501],upgrade:null,maxUpgrade:null});
+  assert.equal(data.profile.avatar,media+'-avatar.jpg');assert.equal(data.profile.render,media+'-main-raw.png');
+  assert.equal(data.profile.race,'Night Elf');assert.equal(data.profile.faction,'alliance');assert.equal(data.profile.ilvl,320);
+  assert.deepEqual(data.profile.items[0],{slot:'head',id:101,name:'Hat',ilvl:323,icon:'inv_helm-01',quality:4,enchant:1001,gems:[501,501],upgrade:null,maxUpgrade:null});
   assert.equal(data.profile.items[1].enchant,null);assert.deepEqual(data.profile.items[1].gems,[]);
   assert.equal(data.profile.items[2].gems,null);
  }
@@ -53,6 +57,33 @@ test('Raider.IO uses public profiles only and never caches them',async t=>{
  assert.deepEqual(Object.fromEntries(u.searchParams),{region:'eu',realm:input.realm,name:input.name,fields:'gear,talents'});
  assert.deepEqual(opts.headers,{Accept:'application/json'});assert.equal(opts.credentials,'omit');
  assert.equal(opts.redirect,'error');assert.equal(opts.cache,'no-store');assert(opts.signal instanceof AbortSignal);
+});
+test('Only public Retail CDN thumbnails matching this realm produce portrait URLs',()=>{
+ const thumb=media+'-avatar.jpg';
+ for(const thumbnail_url of [null,42,'',thumb.replace('https:','http:'),thumb.replace('.com/','.com.example.net/'),
+  thumb.replace('.com/','.com:4000/'),thumb.replace('https://','https://user@'),thumb.replace('/eu/','/us/'),
+  thumb.replace('howling-fjord','another-realm'),thumb.replace('howling-fjord','%2F'),thumb.replace('howling-fjord','%GG'),
+  thumb.replace('/1/','/999/'),thumb.replace('/1/','/../'),thumb.replace('avatar.jpg','main.jpg'),thumb+'#fragment']){
+  const p=normalizeRio({...example(),thumbnail_url},query);
+  assert.equal(p.avatar,'');assert.equal(p.render,'');assert.equal(p.items.length,3)
+ }
+ const path=media.replace('howling-fjord','chants-%C3%A9ternels');
+ const p=normalizeRio({...example(),realm:'Chants éternels',thumbnail_url:path+'-avatar.jpg'}, {...query,realm:'chants-éternels'});
+ assert.equal(p.avatar,path+'-avatar.jpg');assert.equal(p.render,path+'-main-raw.png')
+});
+test('Optional Armory metadata stays bounded, ilvl uses equipped gear only',()=>{
+ const d=example();d.race='<tag>';d.faction='unknown';d.gear.item_level_equipped=undefined;d.gear.item_level_total=387;
+ for(const icon of [42,null,'','../bad','name.jpg','a'.repeat(129),'img?query','<img>','a/../b','https://example.net']){
+  d.gear.items.head.icon=icon;
+  const p=normalizeRio(d,query);
+  assert.equal(p.items[0].icon,'');assert.equal(p.race,'');assert.equal(p.faction,'');assert.equal(p.ilvl,null)
+ }
+ for(const quality of [0,4,8,-1,9,3.8,'4',null]){
+  d.gear.items.head.item_quality=quality;
+  assert.equal(normalizeRio(d,query).items[0].quality,[0,4,8].includes(quality)?quality:null)
+ }
+ d.gear.item_level_equipped=336.25;
+ assert.equal(normalizeRio(d,query).ilvl,336.25)
 });
 test('Both origins, method, preflight, input size and validation use common guards',async t=>{
  const {call,requests}=fixture(t);
