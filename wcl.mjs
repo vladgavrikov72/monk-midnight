@@ -1,3 +1,4 @@
+import {fightReport} from './atlas.mjs';
 import {gearQuery, reportGear} from './wcl-gear.mjs';
 // https://www.archon.gg/wow/articles/help/API-documentation
 // Shared service credentials grant access only to the public v2 client endpoint.
@@ -115,6 +116,12 @@ export function atlasLogsRoute({validate,smallJSON,delayOf,fail,request=fetch,no
   limit(req);
   if(req.url.length>1024)throw fail('INVALID_INPUT');
   const params=new URL(req.url,'http://localhost').searchParams;
+  if(params.has('report')){
+   if(!basic)return reply(503,{error:'WCL_NOT_CONFIGURED'});
+   if(now()<authUntil||now()<tooManyUntil)throw fail('TOO_MANY',60);
+   try{return reply(200,await fightReport(params,authorized,fail))}
+   catch(e){if(e.code==='WCL_AUTH_FAILED')return reply(503,{error:e.code});throw e}
+  }
   const history=params.get('gear')==='latest'&&params.getAll('gear').length===1;
   if(history)params.delete('gear');
   if(params.size!==3)throw fail('INVALID_INPUT');

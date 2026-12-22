@@ -28,6 +28,21 @@ export function privateStore(host){
   })
  });
  return {
+  sync:(key,op,rev,data)=>run(`
+   local old=redis.call('GET',ARGV[1])
+   if ARGV[2]=='create' then
+    local stamp=redis.call('TIME')[1]
+    redis.call('ZREMRANGEBYSCORE','atlas:favorites',0,stamp)
+    if old or redis.call('ZCARD','atlas:favorites')>=5000 then return -1 end
+   elseif not old then return nil
+   elseif ARGV[2]=='delete' then
+    redis.call('ZREM','atlas:favorites',ARGV[1])
+    return redis.call('DEL',ARGV[1])
+   elseif ARGV[2]=='get' then return old
+   elseif cjson.decode(old).rev~=tonumber(ARGV[3]) then return 0 end
+   redis.call('SET',ARGV[1],ARGV[4],'EX',2592000)
+   redis.call('ZADD','atlas:favorites',tonumber(redis.call('TIME')[1])+2592000,ARGV[1])
+   return ARGV[4]`,key,op,rev,data),
   // Preserve the subscription TTL during background jobs. Compare-and-set
   // prevents a concurrent refresh from resurrecting a forgotten character.
   put:(key,value,due,prev='')=>run(`
