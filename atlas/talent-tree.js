@@ -217,6 +217,11 @@ window.AtlasTree=(()=>{
    alt=false;search.value='';showForm(false);paint();
    $('[data-att=base]').focus({preventScroll:true});
   }
+  root.attVariant=(code,name)=>{
+   const build=fullBuild(d,code);
+   message();alt=true;variant={name,build};search.value='';showForm(false);paint();
+   $('[data-att=alt]').focus({preventScroll:true});
+  };
   search.oninput=find;
   root.onclick=e=>{
    const button=e.target.closest('button[data-att]');if(!button||!root.contains(button))return;
@@ -234,5 +239,19 @@ window.AtlasTree=(()=>{
   };
   paint();
  }
- return Object.freeze({render,mount});
+ function fullBuild(d,code){
+  const b=decode(d,code);
+  if(!b.hero||groups.some(g=>b.paid[g]!==cap[g]))fail('Нужны все очки дерева талантов.');
+  return b;
+ }
+ function preview(st,code,name){
+  const root=document.getElementById('treeJump');
+  if(!root?.attVariant||root.dataset.attKey!==st.volume.key)return false;
+  root.attVariant(code,name);root.scrollIntoView({block:'start'});return true;
+ }
+ function compareTo(d,reference,code){
+  const candidate=fullBuild(d,code);
+  return {hero:heroName(d,candidate),changes:delta(d,fullBuild(d,reference),candidate)};
+ }
+ return Object.freeze({render,mount,compareTo,preview});
 })();

@@ -3,7 +3,7 @@ window.CodexGuide=(()=>{
  'use strict';
  const situations={single:'Одна цель',two:'Две цели',three:'Три цели',pack:'Большая группа',focus:'Важная цель',wave:'Новая волна',move:'Движение',danger:'Угроза группе'};
  const cuts={raid:'Рейд',keys:'Ключи М+'},experience={begin:'Новичок',advanced:'Опытный'};
- const labels={fight:'Ротация',proc:'Проки',talent:'Билды',train:'Тренажёр',skills:'Способности',gear:'Экипировка',battle:'Тактика',routes:'Маршруты М+',video:'Видео',info:'Источники'};
+ const labels={fight:'Ротация',level:'Прокачка',proc:'Проки',talent:'Билды',train:'Тренажёр',skills:'Способности',gear:'Экипировка',battle:'Тактика',routes:'Маршруты М+',video:'Видео',info:'Источники'};
  const tabFor={loadoutJump:'talent',tankRoutesJump:'routes',trainerJump:'train',forgeJump:'gear',rotationJump:'fight',passiveJump:'skills',videoJump:'video',battleJump:'battle',consumablesJump:'gear'};
  const badge=FieldBook.badge,cache=new Map();
  let active,sequence=0,tip,trigger,pinned=false,hide;
@@ -26,7 +26,7 @@ window.CodexGuide=(()=>{
     <h1>${s.name}</h1>
     <div class="cx-version"><span>Midnight 12.1.7</span><span>2-й сезон</span><span>22.12.2026 · EU</span></div>
     <p id="cx-tagline">${esc(s.begin)}</p>
-    <div class="btns"><a class="btn primary" href="#guide">Открыть гайд</a>${Loadouts.feature(s,st.mode)}<button type="button" class="btn secondary cx-play" data-cx-tab="train">${badge('play')} Тренировка</button></div>
+    <div class="btns"><a class="btn primary" href="#guide">Открыть гайд</a><button type="button" class="btn secondary" data-cx-tab="level">Прокачка 1–90</button>${Loadouts.feature(s,st.mode)}<button type="button" class="btn secondary cx-play" data-cx-tab="train">${badge('play')} Тренировка</button></div>
     ${choices(c,s)}</div></div>
    <button type="button" class="art-toggle" aria-label="Приостановить анимацию" title="Приостановить анимацию"></button><div class="a-divider" aria-hidden="true"><span><i></i></span></div>
    </section>
@@ -34,7 +34,7 @@ window.CodexGuide=(()=>{
    <div id="cx-controls">${controls(st)}</div>
    <div id="cx-section" tabindex="-1"><p role="status">Открываем гайд…</p></div>
    <div class="cx-notes"><details><summary>Мои заметки · ${s.name}</summary><label>Сохраняются в этом браузере для выбранной специализации<textarea id="cx-memo" maxlength="4000" rows="4" placeholder="Например, кому отдать защиту перед второй волной">${esc(getStore('note-'+slug(s),''))}</textarea></label></details>
-    <div><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
+    <div><a href="#beginner">Новичку ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
    </div></section>`
  }
  function opts(obj,k){return Object.entries(obj).map(([v,n])=>`<option value="${v}" ${v===k?'selected':''}>${n}</option>`).join('')}
@@ -45,9 +45,9 @@ window.CodexGuide=(()=>{
   const {s,mode,scenario,section,depth}=st,fav=saved.includes(slug(s)),b=AtlasLoadouts[slug(s)][mode];
   const visible=Object.keys(labels).filter(t=>t!=='routes'||s.role==='tank');
   return `<div class="cx-meta"><div class="cx-loc">${icon(s)}<div><div class="cx-minor">${s.className} · ${s.name}</div>
-    <strong>${esc(b.title)}</strong></div></div>
+    <strong>${section==='level'?'Прокачка · уровни 1–90':esc(b.title)}</strong></div></div>
     <div class="cx-misc"><button type="button" data-cx-share>${badge('share')}<span>Ссылка</span></button><button type="button" class="favorite" data-favorite="${slug(s)}" aria-pressed="${fav}">${fav?'★ В избранном':'☆ В избранное'}</button></div></div>
-    <div class="cx-tuning">${segment(cuts,'mode',mode)}<label><span>Ситуация</span><select aria-label="Ситуация боя" data-cx-situation>${opts(situations,scenario)}</select></label>${segment(experience,'depth',depth)}</div>
+    <div class="cx-tuning" ${section==='level'?'hidden':''}>${segment(cuts,'mode',mode)}<label><span>Ситуация</span><select aria-label="Ситуация боя" data-cx-situation>${opts(situations,scenario)}</select></label>${segment(experience,'depth',depth)}</div>
     <nav class="cx-nav" aria-label="Разделы гайда">${visible.map(t=>`<button type="button" data-cx-tab="${t}" ${t===section?'aria-current="page"':''}>${t==='train'?badge('play'):''}${labels[t]}</button>`).join('')}</nav>`
  }
  function dispose(){
@@ -158,7 +158,7 @@ window.CodexGuide=(()=>{
     <p>${words(CreationData.classes[st.s.cls].specs[st.s.id])} ${d.weapons?'Оружие · '+esc(d.weapons):''}</p>
     <p>${words(CreationData.classes[st.s.cls].tip)}</p>
     <p>${words(d.cases.single)} Если часть способностей ещё не изучена, пропускай их и переходи к следующей доступной строке. Перед группой врагов проверь, чем отступить и восстановить здоровье.</p>
-    <a class="cx-text" href="#create/${slug(st.s)}">Раса, профессии и первые задания →</a></details></div>
+    <button class="cx-text" type="button" data-cx-tab="level">Пройти прокачку по этапам →</button></details></div>
     <div class="cx-rails">
     <article><h3>Управление ресурсом</h3><p>${words(d.resource)}</p></article>
     <article><h3>Что отслеживать</h3><p>${words(d.watch)}</p>
@@ -216,7 +216,7 @@ window.CodexGuide=(()=>{
     <ul>${[...new Set(d.refs)].map(url=>`<li>${ext(url,new URL(url).hostname.replace(/^www\./,'')+' · '+(url.includes('talent')?'таланты':url.includes('rotation')?'ротация':'руководство'))}</li>`).join('')}
      ${['raid','keys'].map(k=>`<li>${ext(b[k].url,b[k].source+' · '+cuts[k]+' · '+b[k].title)}</li>`).join('')}
      <li>Клиент 12.1.7.71586 · русские названия и параметры способностей · ${ext('https://wago.tools/db2','База Wago')} · ${ext('https://www.raidbots.com/static/data/live/talents.json','Деревья Raidbots')}</li></ul>
-    <p>Приоритеты и упражнения составлены для двух указанных сборок. Учитывай доступность цели, скорость, экипировку и назначения группы. Тайминги тренажёра учебные. Изменения билдов требуют повторной сверки.</p>
+    <p>Приоритеты и упражнения составлены для основных рейдовой и М+ сборок. Дополнительные варианты талантов доступны во вкладке «Билды». Учитывай доступность цели, скорость, экипировку и назначения группы. Тайминги тренажёра учебные. Изменения билдов требуют повторной сверки.</p>
     <p>Сравнение с твоими талантами и заметки работают в этом браузере. В ссылке на гайд передаются только специализация, режим, ситуация, раздел и уровень.</p></section>`
  }
  let report;
@@ -262,12 +262,13 @@ window.CodexGuide=(()=>{
    const n=document.querySelector('.cx-nav'),b=n.querySelector('[aria-current]');
    n.style.setProperty('--cx-top',document.querySelector('.top').offsetHeight+'px');
    n.scrollLeft=Math.max(0,b.offsetLeft-(n.clientWidth-b.offsetWidth)/2);
-   container.innerHTML=({fight,proc,talent:()=>Loadouts.section(s,mode)+window.AtlasTree.render(st),train:()=>'<div id="trainerJump"></div>',skills,gear:()=>Forge.render(s,mode),battle:()=>AtlasBattle.render(s,mode,st.data),routes:()=>TankRoutes.render(s,mode,st.depth),video:()=>videoSection(s),info})[section](st);
+   container.innerHTML=({fight,proc,level:()=>AtlasClimb.render(st),talent:()=>Loadouts.section(s,mode)+AtlasVariants.render(st)+window.AtlasTree.render(st),train:()=>'<div id="trainerJump"></div>',skills,gear:()=>Forge.render(s,mode),battle:()=>AtlasBattle.render(s,mode,st.data),routes:()=>TankRoutes.render(s,mode,st.depth),video:()=>videoSection(s),info})[section](st);
    if(section==='train'){AtlasPractice.mount(container.firstElementChild,st);delete st.lesson;delete st.which}
    if(section==='skills')listSkills(st);
    if(section==='gear')Forge.mount(s,mode);
    if(section==='battle')AtlasBattle.mount(s,mode,st.data);
-   if(section==='talent')AtlasTree.mount(st);
+   if(section==='talent'){AtlasTree.mount(st);AtlasVariants.mount(st)}
+   if(section==='level')AtlasClimb.mount(st,words,ability);
    if(section==='routes'){const r=container.querySelector('details');if(r)r.open=true}
    if(section==='info')status(st);
    if(scroll)scrollGuide(scroll===true?'guide':scroll)

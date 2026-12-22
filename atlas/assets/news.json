@@ -1,0 +1,575 @@
+{
+ "schema": 1,
+ "checkedAt": "2026-12-22T20:15:49Z",
+ "lastOkAt": "2026-12-22T20:15:49Z",
+ "status": "ok",
+ "source": "Blizzard",
+ "sources": [
+  {
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news",
+   "count": 20,
+   "etag": "W/\"7ca99-ivIZyoM7bgoeoLOe8IYByogXCtc\"",
+   "status": "ok",
+   "lastOkAt": "2026-12-22T20:15:49Z"
+  },
+  {
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news?page=2",
+   "count": 6,
+   "etag": "W/\"47be0-a+hM4PdoeHpQ9j8OlZYYfXUGSjk\"",
+   "status": "ok",
+   "lastOkAt": "2026-12-22T20:15:49Z"
+  }
+ ],
+ "items": [
+  {
+   "id": "blizzard-24315749",
+   "title": "Недельный лимит ядер больше не помешает открыть тайники ворона",
+   "summary": "Изменение вступит в силу после еженедельных работ. Если ты уже открыл проблемный тайник, замену пришлют по почте первому персонажу, за которого зайдёшь после сброса.",
+   "date": "2026-12-22",
+   "edition": "retail",
+   "tags": [
+    "Исправления",
+    "Награды"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315749/hotfixes-december-21-2026",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/jd/JDUC3X9TG5I61796265160769.png",
+   "publishedAt": "2026-12-22T01:09:19Z",
+   "updatedAt": "2026-12-22T01:09:19Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Hotfixes: December 21, 2026"
+  },
+  {
+   "id": "blizzard-24315281",
+   "title": "В Forever лагерное усиление больше не пропадает при замене",
+   "summary": "Похожий эффект больше не удаляет лагерное усиление. Пока действует замена, старый бонус приостановлен. Когда она закончится, бонус снова начнёт работать.",
+   "date": "2026-12-19",
+   "edition": "forever",
+   "tags": [
+    "Исправления"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315281/wow-forever-hotfixes-december-18-2026",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/ji/JIBF1BNWRKSE1789963404849.png",
+   "publishedAt": "2026-12-19T01:16:02Z",
+   "updatedAt": "2026-12-19T01:16:02Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "WoW: Forever Hotfixes - December 18, 2026"
+  },
+  {
+   "id": "blizzard-24315290",
+   "title": "В праздничный набор можно выбрать четырёх спутников",
+   "summary": "До 5 января в игровом магазине можно собрать свой комплект из девяти предложенных питомцев и ездовых животных.",
+   "date": "2026-12-18",
+   "edition": "retail",
+   "tags": [
+    "Магазин"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315290/wow-holiday-build-a-bundle-pick-your-ride-pick-your-pals",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/0m/0MF81DUONI6O1797265128321.png",
+   "publishedAt": "2026-12-18T22:47:00Z",
+   "updatedAt": "2026-12-18T22:48:20Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "WoW Holiday Build-a-Bundle: Pick Your Ride, Pick Your Pals"
+  },
+  {
+   "id": "blizzard-24319213",
+   "title": "Финал сезона, планы на Eclipse и Зимний Покров в обзоре недели",
+   "summary": "В одном выпуске Blizzard собрала напоминания о сезонных наградах Midnight, январские товары Торговой лавки и правила игры с одной жизнью в Forever.",
+   "date": "2026-12-18",
+   "edition": "all",
+   "tags": [
+    "Обзор недели",
+    "Сезон",
+    "События"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24319213/wow-forever-hardcore-ruleset-midnight-season-2-eclipse-update-and-more-in-wow-weekly",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/5g/5GLTPI8RS9IZ1797550389975.png",
+   "publishedAt": "2026-12-18T18:00:00Z",
+   "updatedAt": "2026-12-18T18:24:48Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "WoW: Forever Hardcore Ruleset, Midnight Season 2, Eclipse Update, and More in WoW Weekly"
+  },
+  {
+   "id": "blizzard-24315650",
+   "title": "Blizzard объявила праздничные скидки на Midnight",
+   "summary": "Европейская акция продлится до 5 января. На отдельные издания дополнения скидка достигает 50%. В распродажу также вошли игровые услуги и коллекционные предметы.",
+   "date": "2026-12-17",
+   "edition": "retail",
+   "tags": [
+    "Магазин"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315650/wow-holiday-savings-await-get-up-to-50-off-midnight%E2%84%A2-and-more-through-5-january",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/vm/VMAK54I8AUKU1797353525772.png",
+   "publishedAt": "2026-12-17T19:00:00Z",
+   "updatedAt": "2026-12-17T19:06:51Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "WoW Holiday Savings Await: Get Up to 50% off Midnight™ and More Through 5 January"
+  },
+  {
+   "id": "blizzard-24315651",
+   "title": "Что успеть до конца второго сезона Midnight",
+   "summary": "Проверь достижения за Ула’тек на героической и эпохальной сложности. В ключах за рейтинг 1500 дают звание, а за 2000 и 3000 — по ездовому животному. В списке также есть награды PvP и вылазок.",
+   "date": "2026-12-17",
+   "edition": "retail",
+   "tags": [
+    "Сезон",
+    "Награды",
+    "Рейды",
+    "Подземелья",
+    "PvP"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315651/complete-your-wow-midnight-season-2-tasks-before-time-runs-out",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/yu/YUM5RIJ2ZLAN1797382889504.png",
+   "publishedAt": "2026-12-17T18:00:00Z",
+   "updatedAt": "2026-12-17T18:49:40Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Complete Your WoW: Midnight Season 2 Tasks Before Time Runs Out"
+  },
+  {
+   "id": "blizzard-24319210",
+   "title": "Режим с одной жизнью в Forever откроют в ночь на 5 февраля",
+   "summary": "Старт назначен на 02:00 мск 5 февраля 2027 года. Воскрешение после смерти недоступно, но погибшего персонажа можно перенести в другой режим с учётом ограничений сервера.",
+   "date": "2026-12-16",
+   "edition": "forever",
+   "tags": [
+    "Hardcore",
+    "Обновление"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24319210/the-world-of-warcraft-forever-hardcore-ruleset-goes-live-4-february",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/5x/5XTTTS3DKC301796774855699.png",
+   "publishedAt": "2026-12-16T18:00:00Z",
+   "updatedAt": "2026-12-16T23:16:52Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "The World of Warcraft: Forever Hardcore Ruleset Goes Live 4 February"
+  },
+  {
+   "id": "blizzard-24315750",
+   "title": "Подарки Зимнего Покрова появятся под ёлками 25 декабря",
+   "summary": "Праздник продлится до 2 января. Первые задания ждут в Оргриммаре и Стальгорне. У праздничных торговцев появились новые наряды за зачарованные снежинки.",
+   "date": "2026-12-15",
+   "edition": "retail",
+   "tags": [
+    "События",
+    "Награды"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315750/the-festive-feast-of-winter-veil-fun-has-begun",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/mp/MPV7FNQ2MTKV1734139354943.jpg",
+   "publishedAt": "2026-12-15T08:00:00Z",
+   "updatedAt": "2026-12-15T16:09:52Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "The Festive Feast of Winter Veil Fun Has Begun!"
+  },
+  {
+   "id": "blizzard-24317870",
+   "title": "Выход Eclipse перенесли на середину февраля",
+   "summary": "Ион Хаззикостас объяснил, зачем команде дополнительное время для обновления 12.2. Середина февраля остаётся ориентиром. Окончательную дату ещё не утвердили.",
+   "date": "2026-12-14",
+   "edition": "retail",
+   "tags": [
+    "Разработка",
+    "Обновление"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24317870/eclipse-and-the-road-ahead-for-the-worldsoul-saga",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/in/IN2CX6568GW61604015292093.jpg",
+   "publishedAt": "2026-12-14T18:00:00Z",
+   "updatedAt": "2026-12-14T18:11:14Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Eclipse and the Road Ahead for The Worldsoul Saga"
+  },
+  {
+   "id": "blizzard-24319212",
+   "title": "Испытания Асталора и рейды Forever в обзоре недели",
+   "summary": "Выпуск знакомит с дополнительными условиями вылазок третьего сезона Midnight. В части о Forever собраны ссылки на описание трёх рейдов, подкаст и новый рассказ.",
+   "date": "2026-12-11",
+   "edition": "all",
+   "tags": [
+    "Обзор недели",
+    "Рейды",
+    "Вылазки"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24319212/wow-forever-raids-are-now-live-forever-podcast-midnight-season-3-delves-and-more-in-wow-weekly",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/1d/1DJODV6KN6ZV1796948573681.png",
+   "publishedAt": "2026-12-11T18:00:00Z",
+   "updatedAt": "2026-12-11T17:08:54Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "WoW: Forever Raids Are Now Live, Forever Podcast, Midnight Season 3 Delves, and More in WoW Weekly"
+  },
+  {
+   "id": "blizzard-24315649",
+   "title": "Как команда Forever принимает решения об устройстве игры",
+   "summary": "В подкасте Countdown To Classic дизайнеры Джош Гринфилд и Крис Зирхут обсуждают подход к разработке вместе с ведущим инженером Норой Миллс.",
+   "date": "2026-12-10",
+   "edition": "forever",
+   "tags": [
+    "Разработка",
+    "Сообщество"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315649/watch-the-wow-forever-podcast-design-philosophy-and-more",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/8o/8O2VANBKJNAC1796860675229.png",
+   "publishedAt": "2026-12-10T17:15:00Z",
+   "updatedAt": "2026-12-10T17:22:05Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Watch the WoW: Forever Podcast – Design Philosophy and More"
+  },
+  {
+   "id": "blizzard-24320506",
+   "title": "В Forever открылись три рейда для персонажей 60-го уровня",
+   "summary": "Для Barrow Deeps нужны 10 игроков, для Вершины Хиджала — 20, для Логова Ониксии — 40. В Европе все три рейда обновляются по средам в 07:00 мск.",
+   "date": "2026-12-09",
+   "edition": "forever",
+   "tags": [
+    "Рейды"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24320506/world-of-warcraft-forever-raids-now-live",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/i8/I8PRYL2YKVSR1792099058746.png",
+   "publishedAt": "2026-12-09T23:00:00Z",
+   "updatedAt": "2026-12-09T23:01:33Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "World of Warcraft: Forever Raids Now Live!"
+  },
+  {
+   "id": "blizzard-24319209",
+   "title": "К 30-летию Battle.net подготовили набор для путешественников",
+   "summary": "До 5 января в продаже юбилейный комплект со скидкой за уже собранные предметы. За просмотр личной истории Battle.net предусмотрена отдельная награда для дома — плюшевый мурлок.",
+   "date": "2026-12-08",
+   "edition": "retail",
+   "tags": [
+    "Награды",
+    "События"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24319209/get-the-world-of-warcraft-celebration-bundle",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/7x/7XN45SCFE5331796414288646.png",
+   "publishedAt": "2026-12-08T19:11:00Z",
+   "updatedAt": "2026-12-08T21:35:56Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Get the World of Warcraft® Celebration Bundle"
+  },
+  {
+   "id": "blizzard-24316737",
+   "title": "В третьем сезоне Midnight появятся испытания Асталора",
+   "summary": "Когда ты достигнешь пятого ранга прогресса вылазок, Асталор появится в изобильной вылазке 11-го уровня. Среди добровольных условий — прохождение без смертей и ограничение уровня предметов.",
+   "date": "2026-12-08",
+   "edition": "retail",
+   "tags": [
+    "Вылазки",
+    "Сезон",
+    "Награды"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24316737/take-up-astalors-challenge-in-midnight-season-3-delves",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/vf/VF1OZALVY0GA1796430824028.png",
+   "publishedAt": "2026-12-08T18:00:00Z",
+   "updatedAt": "2026-12-08T17:39:46Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Take up Astalor’s Challenge in Midnight Season 3 Delves"
+  },
+  {
+   "id": "blizzard-24315648",
+   "title": "«Дорога в вечность» рассказывает о цене бессмертия в Forever",
+   "summary": "В озвученном рассказе Джонатана Мэйберри действие разворачивается на горе Хиджал. Блэкторн обещает своим сторонникам свободу и вечную жизнь.",
+   "date": "2026-12-07",
+   "edition": "forever",
+   "tags": [
+    "История"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315648/watch-the-wow-forever-short-story-the-road-to-eternity",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/o2/O2XSQDC9U6KT1796170805414.png",
+   "publishedAt": "2026-12-07T18:00:00Z",
+   "updatedAt": "2026-12-07T18:01:00Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Watch the WoW: Forever Short Story, “The Road to Eternity”"
+  },
+  {
+   "id": "blizzard-24316574",
+   "title": "Возвращение в Дорногал и первые шаги в Talebound в обзоре недели",
+   "summary": "Blizzard собрала материалы о новой главе Midnight и подготовке к рейдам Forever. Для игроков Classic в выпуске есть анонс следующего обновления острова Кель’Данас.",
+   "date": "2026-12-04",
+   "edition": "all",
+   "tags": [
+    "Обзор недели",
+    "Обновление"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24316574/discover-midnight-echoes-of-the-worldcore-talebound-the-wow-forever-podcast-and-more-in-wow-weekly",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/6y/6YSB7MR98RB61796343940086.png",
+   "publishedAt": "2026-12-04T18:00:00Z",
+   "updatedAt": "2026-12-04T17:48:24Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Discover Midnight: Echoes of the Worldcore, Talebound, the WoW: Forever Podcast, and More in WoW Weekly"
+  },
+  {
+   "id": "blizzard-24316572",
+   "title": "В Burning Crusade Classic Anniversary откроют остров Кель’Данас",
+   "summary": "Обновление Fury of the Sunwell выйдет 15 января в 02:00 мск. Продвижение Армии Расколотого Солнца зависит от общего вклада игроков сервера в ежедневные задания.",
+   "date": "2026-12-03",
+   "edition": "classic",
+   "tags": [
+    "Обновление",
+    "Рейды",
+    "Подземелья"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24316572/bcca-fury-of-the-sunwell-arrives-14-january",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/2d/2DTV7OZ2UQ3X1651624444349.png",
+   "publishedAt": "2026-12-03T18:00:00Z",
+   "updatedAt": "2026-12-03T16:18:43Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "BCCA: Fury of the Sunwell Arrives 14 January"
+  },
+  {
+   "id": "blizzard-24317679",
+   "title": "В Midnight вышло обновление Echoes of the Worldcore",
+   "summary": "Продолжение кампании начинается в Дорногале. Ли Ли Буйный Портер проведёт игроков по историям Джайны, Тралла, титанов и Тира. Открыт и новый режим Talebound.",
+   "date": "2026-12-03",
+   "edition": "retail",
+   "tags": [
+    "Обновление",
+    "История"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24317679/midnight-echoes-of-the-worldcore-is-now-live",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/6q/6Q9UQ4KY8SEV1796162463361.png",
+   "publishedAt": "2026-12-03T17:32:00Z",
+   "updatedAt": "2026-12-03T17:32:18Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Midnight: Echoes of the Worldcore is Now Live"
+  },
+  {
+   "id": "blizzard-24317684",
+   "title": "Разработчики Forever рассказали о подготовке рейдов",
+   "summary": "Ведущий дизайнер сражений Майкл Наталс и старшие дизайнеры Джей Хартман и Роуэн Райдер обсуждают с гостями подкаста рейдовые бои.",
+   "date": "2026-12-03",
+   "edition": "forever",
+   "tags": [
+    "Рейды",
+    "Разработка"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24317684/watch-the-wow-forever-podcast-get-ready-for-raiding",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/0k/0KLLHRCD2YPB1796258509291.png",
+   "publishedAt": "2026-12-03T17:23:00Z",
+   "updatedAt": "2026-12-03T17:26:30Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Watch the WoW: Forever Podcast – Get Ready for Raiding"
+  },
+  {
+   "id": "blizzard-24316569",
+   "title": "В Talebound можно пройти мрачные сказки в одиночку или с друзьями",
+   "summary": "Игрокам предстоит исследовать главы с боссами, головоломками и реликвиями. На выбор есть три уровня сложности. Между приключениями герои возвращаются в деревню Квиллгрейв.",
+   "date": "2026-12-02",
+   "edition": "retail",
+   "tags": [
+    "Обновление",
+    "История"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24316569/now-live-talebounds-twisted-tales-and-deadly-fates-await",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/to/TO8OYB26UI991794498514303.jpg",
+   "publishedAt": "2026-12-02T09:45:00Z",
+   "updatedAt": "2026-12-03T17:45:02Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Now Live! Talebound’s Twisted Tales and Deadly Fates Await"
+  },
+  {
+   "id": "blizzard-24316570",
+   "title": "Четыре часа на Twitch принесут украшение для дома",
+   "summary": "Свяжи Twitch с Battle.net и посмотри четыре часа стримов WoW с активными Drops до 21:00 мск 29 декабря. Награду забери в Twitch.",
+   "date": "2026-12-01",
+   "edition": "retail",
+   "tags": [
+    "Награды",
+    "События"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24316570/twitch-drop-now-live-get-the-cuddly-seafoam-grrgle-housing-decor-item",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/vf/VFA3W0S46E971795044138046.png",
+   "publishedAt": "2026-12-01T18:00:00Z",
+   "updatedAt": "2026-12-01T18:01:48Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Twitch Drop Now Live! Get the Cuddly Seafoam Grrgle Housing Decor Item"
+  },
+  {
+   "id": "blizzard-24315283",
+   "title": "Путешествия во времени пройдут в Европе до 27 января",
+   "summary": "Четыре подземелья дают усиление на 30% к получаемому опыту. Чтобы открыть сезонное ездовое животное, заработай это усиление в любые четыре недели события.",
+   "date": "2026-12-01",
+   "edition": "retail",
+   "tags": [
+    "События",
+    "Подземелья",
+    "Награды"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315283/take-a-timely-ride-on-turbulent-timeways-2-december-to-27-january",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/o8/O8X0KD59GL9S1795467929754.png",
+   "publishedAt": "2026-12-01T18:00:00Z",
+   "updatedAt": "2026-11-30T23:14:34Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Take a Timely Ride on Turbulent Timeways 2 December to 27 January"
+  },
+  {
+   "id": "blizzard-24316984",
+   "title": "Blizzard показала новый тип предметов для третьего сезона Midnight",
+   "summary": "По плану разработчиков, для создания вещей Fabled в катализаторе понадобятся угли из эпохальных рейдов и ключей от +16. Количество доступных углей ограничат по неделям.",
+   "date": "2026-12-01",
+   "edition": "retail",
+   "tags": [
+    "Сезон",
+    "Награды",
+    "Разработка"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24316984/reflecting-on-midnight-season-2-rewards-and-upcoming-reward-changes",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/oi/OIWEVYDG5VWC1796063169882.webp",
+   "publishedAt": "2026-12-01T17:00:00Z",
+   "updatedAt": "2026-12-01T16:54:53Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Reflecting on Midnight Season 2 Rewards and Upcoming Reward Changes"
+  },
+  {
+   "id": "blizzard-24315285",
+   "title": "Что появится в Eclipse помимо финала кампании Midnight",
+   "summary": "Анонсированы рейд The Worldcore, подземелье Thraegar’s Stand и легендарное оружие Midnight’s Edge. Паладинами смогут стать ночные эльфы, отрекшиеся и тролли Чёрного Копья.",
+   "date": "2026-12-01",
+   "edition": "retail",
+   "tags": [
+    "Обновление",
+    "Рейды",
+    "Подземелья"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315285/world-of-warcraft-midnight-eclipse-overview",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/fx/FX618VXVJV1Z1796072505829.png",
+   "publishedAt": "2026-12-01T17:00:00Z",
+   "updatedAt": "2026-12-01T20:59:23Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "World of Warcraft: Midnight \"Eclipse” Overview"
+  },
+  {
+   "id": "blizzard-24315284",
+   "title": "Ион Хаззикостас становится исполнительным продюсером WoW",
+   "summary": "Холли Лонгдейл сообщила о переходе на новую должность в Blizzard. В совместном обращении руководители рассказали, как распределят ответственность за World of Warcraft.",
+   "date": "2026-11-30",
+   "edition": "all",
+   "tags": [
+    "Разработка"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315284/a-note-from-holly-longdale-and-ion-hazzikostas",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/in/IN2CX6568GW61604015292093.jpg",
+   "publishedAt": "2026-11-30T21:15:00Z",
+   "updatedAt": "2026-11-30T21:15:42Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "A Note from Holly Longdale and Ion Hazzikostas"
+  },
+  {
+   "id": "blizzard-24317868",
+   "title": "Подробный список изменений Echoes of the Worldcore",
+   "summary": "В заметках к обновлению Blizzard собрала изменения профессий, домов и интерфейса. Отдельно разобраны задания в Дорногале и награды за валюту отряда в Talebound.",
+   "date": "2026-11-30",
+   "edition": "retail",
+   "tags": [
+    "Обновление",
+    "Награды"
+   ],
+   "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24317868/midnight-echoes-of-the-worldcore-content-update-notes",
+   "source": "Blizzard",
+   "language": "ru",
+   "image": null,
+   "imageUrl": "https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/3u/3UD0IG9ED16V1795554481466.png",
+   "publishedAt": "2026-11-30T19:00:00Z",
+   "updatedAt": "2026-12-01T01:09:04Z",
+   "editorial": "manual",
+   "sourceLanguage": "en",
+   "sourceTitle": "Midnight: Echoes of the Worldcore Content Update Notes"
+  }
+ ]
+}
