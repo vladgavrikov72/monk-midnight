@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="brewmaster.js"></script><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="monk.css">
 <link rel="stylesheet" href="palace.css">
-<link rel="stylesheet" href="vault.css"><link rel="stylesheet" href="week.css"><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="vault.css"><link rel="stylesheet" href="week.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="online.css"><link rel="stylesheet" href="news.css">
 <script defer src="library.js"></script><script defer src="importer.js"></script><script defer src="references.js"></script><script defer src="guide.js"></script><script defer src="eclipse.js"></script>
-<script defer src="vault.js"></script><script defer src="week.js"></script><script defer src="budget.js"></script><script defer src="journal.js"></script><script defer src="studio.js"></script><script defer src="plan.js"></script><script defer src="palace.js"></script><script defer src="atmosphere.js"></script>
+<script defer src="vault.js"></script><script defer src="week.js"></script><script defer src="budget.js"></script><script defer src="journal.js"></script><script defer src="studio.js"></script><script defer src="realms.js"></script><script defer src="online.js"></script><script defer src="plan.js"></script><script defer src="palace.js"></script><script defer src="atmosphere.js"></script>
+<script defer src="snapshot.js"></script><script defer src="news.js"></script>
 </head>
 <body data-spec="brewmaster">
 <a class="skip" href="#talents">К содержанию</a>
@@ -47,7 +48,7 @@
 <div class="ornament" aria-hidden="true"><span></span><svg width="86" height="26" viewBox="0 0 86 26" fill="none" stroke="currentColor"><path d="M0 13h20l5-4 5 4-5 4-5-4m66 0H66l-5-4-5 4 5 4 5-4M30 13l13 11 13-11L43 2Z"/><path d="m37 13 6 6 6-6-6-6Z" fill="var(--jade)" stroke="none"/><path d="M14 13l-4 3-4-3 4-3zM80 13l-4 3-4-3 4-3z" fill="currentColor"/></svg><span></span></div>
 </section>
 <div class="wrap toc">
-<div class="row-title"><h2>Разделы гайда</h2><i></i></div>
+<div class="row-title"><h2>Разделы гайда</h2><i></i><a class="netNewsLink" href="#updates"><i data-ic="scroll-text"></i>Новости и билды</a></div>
 <nav class="quick" aria-label="Разделы гайда">
 <a href="#talents" class="card"><img src="assets/brewmaster-talents.webp" alt=""><span><i data-ic="network"></i><strong>Таланты</strong><small>Билды и коды импорта</small></span></a>
 <a href="#rotation" class="card"><img src="assets/brewmaster-rotation.webp" alt=""><span><i data-ic="refresh-cw"></i><strong>Ротация</strong><small>Отвары и защита</small></span></a>
@@ -65,10 +66,11 @@
 <section class="chapter wrap" id="players"><div class="heading"><h2>Топ игроков</h2></div><div id="playerBody"></div></section>
 <section class="chapter wrap" id="macros"><div class="heading"><h2>Макросы и интерфейс</h2></div><div id="macroBody"></div></section>
 <section class="chapter wrap" id="addons"><div class="heading"><h2>Аддоны и импорты</h2><a class="btn primary" href="Monk-AddOns.zip" download><i data-ic="layout-grid"></i>Скачать пак</a></div><div id="addonsBody"></div></section>
+<section class="chapter wrap" id="updates"><div class="heading"><h2>Новости и билды</h2><small id="fresh"></small></div><div id="feed"></div></section>
 <section class="chapter wrap" id="patch"><div class="heading"><h2>Патч 12.2 · Eclipse</h2><span class="badge">PTR · тестовый сервер</span></div><div id="patchBody"></div></section>
 <section class="chapter wrap" id="sources"><div class="heading"><h2>Гайды и источники</h2></div><div id="sourceBody"></div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/lotus.svg" alt="" width="42" height="40">Monk</a><small>Независимый гайд сообщества. World of Warcraft и игровые иконки принадлежат Blizzard Entertainment.</small><a class="btn secondary" href="#overview">К началу</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/lotus.svg" alt="" width="42" height="40">Monk</a><small>Независимый гайд сообщества. World of Warcraft и игровые иконки принадлежат Blizzard Entertainment. <a class="link" href="privacy.html">Конфиденциальность</a></small><a class="btn secondary" href="#overview">К началу</a></div></footer>
 <dialog id="dialog" aria-labelledby="modalName"><div class="dialogHead"><h2 id="modalName"></h2><button class="iconbtn" data-action="close" aria-label="Закрыть"><i data-ic="x"></i></button></div><div id="modal"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div><div id="hover" role="tooltip" hidden></div>
 </body></html>

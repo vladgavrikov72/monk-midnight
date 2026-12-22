@@ -1,0 +1,33 @@
+.row-title .netNewsLink{display:inline-flex;align-items:center;gap:8px;color:var(--jade);font-weight:750;font-size:.95rem;min-height:40px}
+.netNewsLink:hover,.newsItem:hover b{text-decoration:underline;text-underline-offset:4px}
+#fresh{color:var(--muted);font-size:.92rem}
+.dailyLayout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);align-items:start;gap:clamp(18px,3vw,48px)}
+.dailyLayout .newsTabs{flex-wrap:wrap;gap:6px;max-width:100%;margin-bottom:20px;overflow:visible}
+.newsTabs button{font-size:.9rem;min-height:40px}
+.newsItem{display:grid;align-items:center;gap:18px;grid-template-columns:74px minmax(0,1fr) 22px;padding:17px 0;border-bottom:1px solid var(--line);line-height:1.55}
+.newsItem:first-child{border-top:1px solid var(--line)}
+.newsItem time{color:var(--gold);font-weight:700;font-size:.87rem}
+.newsItem b{color:var(--text);font-size:1.03rem;overflow-wrap:anywhere}
+.newsItem small{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+.newsItem .ic,.newsItem:hover b{color:var(--jade)}
+.newsAside{background:linear-gradient(147deg,color-mix(in srgb,var(--jade) 6%,transparent),transparent 60%),var(--panel)}
+.newsAside h3{margin:8px 0;font-family:var(--face);font-weight:var(--weight);font-style:var(--shape);font-size:clamp(1.38rem,2.1vw,1.8rem)}
+.newsAside p,.dailyChange h4{margin:14px 0}
+.newsAside .credit{display:flex;flex-wrap:wrap;gap:10px 15px}
+.newsAside hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.newsRows>.small{margin:16px 0;max-width:68ch}
+.dailyChange{padding:15px 0;border-top:1px solid var(--line)}
+.newsMore{padding:14px 20px 14px 0}
+@media(max-width:910px){.dailyLayout{grid-template-columns:1fr}}
+@media(max-width:610px){
+.row-title{gap:10px;justify-content:space-between}
+.row-title>i{display:none}
+.row-title .netNewsLink{font-size:.83rem;line-height:1.25;gap:4px;max-width:112px;text-align:right;justify-content:end}
+.row-title .netNewsLink .ic{display:none}
+#updates .heading{align-items:flex-start;gap:8px;flex-direction:column}
+.newsItem{grid-template-columns:1fr 22px;gap:5px 8px;padding:13px 0}
+.newsItem time{grid-column:span 2}
+.newsItem b{font-size:.94rem}
+.newsItem small,.newsItem time{font-size:.79rem}
+.dailyLayout .newsTabs button{font-size:.84rem;white-space:normal;flex:auto;min-height:42px}
+}

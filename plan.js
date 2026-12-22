@@ -43,8 +43,8 @@ const profileKey='monk.s2.'+spec;
 let profile=null,example=false,personalPage='farm',sourcing='best',intent='',report='',decoded=null;
 const planBtn=(key,t,icon='',cls='secondary')=>'<button class="btn '+cls+'" data-personal="'+key+'">'+(icon?ic(icon):'')+esc(t)+'</button>';
 function profileIntro(){
- $('#mine').innerHTML=`<div class="panel inputpanel">
- <div><h3>Что улучшить в первую очередь?</h3>
+ $('#mine').innerHTML=`<div id="netIntro"></div><div class="panel inputpanel">
+ <div><h3>Импорт из игры · /simc</h3>
  <p>Сравни надетые вещи и таланты с гайдом. Получишь список боссов, заказов и покупок для своего монаха.</p>
  <ol><li>Скачай <a class="link" href="Monk-AddOns.zip" download>пак аддонов</a> или установи ${link('https://www.curseforge.com/wow/addons/simulationcraft','Simulationcraft')}.</li>
  <li>В игре выбери нужный спек и введи <button class="cmd" data-personal="simc">/simc nobags ${ic('copy')}</button>.</li>
@@ -56,6 +56,7 @@ function profileIntro(){
  <div class="line">${planBtn('read','Разобрать профиль','user-round','primary')}${planBtn('file','Выбрать файл')}</div>
  <div class="err" role="alert" id="err"></div>
  <button class="link try" data-personal="example">Посмотреть пример · ${esc(players[0].name)} ${ic('chevron-right')}</button></div></div>`;
+ OnlineMonk.mount($('#netIntro'));
  const dz=$('#dropzone');
  dz.ondragover=e=>{e.preventDefault();dz.classList.add('drag')};
  dz.ondragleave=()=>dz.classList.remove('drag');
@@ -78,7 +79,8 @@ function accept(text){
  }
  setProfile(p,false);jump('character')
 }
-function setProfile(p,demo){
+function setProfile(p,demo,origin=null){
+ OnlineMonk.clear();liveRecord=origin;
  toolPage='overview';profile=p;example=demo;decoded=monkTree(p.talents);personalPage='farm';intent='';sourcing='best';
  renderPersonal()
 }
@@ -183,11 +185,11 @@ function renderPersonal(){
  const saved=Journal.saved();
  const infoLine=[p.spec?'':'Спек выбран по странице',p.realm,p.region.toUpperCase(),p.level?p.level+' ур.':'',p.items.length+' предм.',info.median?'Медиана ilvl '+info.median:''].filter(Boolean).map(esc).join(' · ');
  const diff=decoded?r.add.length||r.lose.length?detail('Что поменять в талантах','<h4>Взять или усилить</h4>'+talentList(r.add)+'<h4>Снять или ослабить</h4>'+talentList(r.lose)+'<p class="small">Переключая ветку героя, проверь весь набор. Используй код для импорта сразу всех изменений.</p>'):'<p class="ok">Таланты совпадают с этим билдом.</p>':'<p class="small">'+(p.talents?'Код не совпадает с полной структурой талантов 12.1.7.':'В профиле нет кода талантов.')+' Выбери задачу для своего спека.</p>';
- const head='<div class="line userline"><div class="together"><img src="assets/'+spec+'.jpg" alt="" width="50" height="50"><div><h3>'+esc(p.name||roleLabel)+(example?' · пример':'')+'</h3><small>'+infoLine+'</small></div></div><div class="line">'+(example?'':saved?planBtn('forget','Удалить эту запись'):planBtn('save','Сохранить в историю','check'))+planBtn('reset','Другой профиль','refresh-cw')+'</div></div>';
+ const head='<div class="line userline"><div class="together"><img src="assets/'+spec+'.jpg" alt="" width="50" height="50"><div><h3>'+esc(p.name||roleLabel)+(example?' · пример':'')+'</h3><small>'+infoLine+'</small></div></div><div class="line">'+(example||liveRecord?'':saved?planBtn('forget','Удалить эту запись'):planBtn('save','Сохранить в историю','check'))+planBtn('reset','Другой профиль','refresh-cw')+'</div></div>';
  const names=info.names;
  const under=p.level&&p.level<90;
  baseReport=[roleLabel+' · '+(mode==='raid'?'Рейд':'М+')+' · 12.1.7',b.title,b.code,(under?'План на 90-й уровень. ': '')+info.tierText,...info.itemTips].join('\n');
- $('#mine').innerHTML=head+(under?'<p class="warning">Сначала прокачай монаха до 90-го уровня. Это ориентиры на максимальный уровень. Отложи покупку чар и крафт.</p>':'')+
+ $('#mine').innerHTML=head+OnlineMonk.proof()+(under?'<p class="warning">Сначала прокачай монаха до 90-го уровня. Это ориентиры на максимальный уровень. Отложи покупку чар и крафт.</p>':'')+
  '<div class="overviewStats">'+[['Комплект',info.parts+' из 5'],['Целевые вещи',info.matched+' из '+info.count],['Без чар',info.needs],['Улучшения',info.estimate]].map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+
  '<div class="panel chosenBuild"><div><div class="overline">'+b.mode+' · '+b.hero+'</div><h3>'+b.title+'</h3><p>'+esc(b.description)+'</p><p class="small">'+r.why+'. '+(decoded?'Подсчёт по очкам талантов. ':'')+'Оценка без симуляции боя.</p></div>'+
  '<div><label for="intent">Задача</label><select id="intent"><option value="">Автоподбор</option>'+r.list.map(x=>'<option value="'+x.id+'" '+(x.id===intent?'selected':'')+'>'+x.title+'</option>').join('')+'</select><div class="line">'+planBtn('build','Копировать билд','copy','primary')+planBtn('tree','Дерево','network')+'</div></div><div class="diff">'+diff+'</div></div>'+
@@ -217,9 +219,9 @@ document.addEventListener('click',e=>{
  case 'file':$('#filepick').click();break;
  case 'example':{
  const x=players[0];setProfile(readMonkProfile(JSON.stringify({spec,name:x.name,realm:x.realmRu,region:x.region,talents:x.code,items:x.items.map(y=>({...y,slot:slotsRU[y.slot]}))})),true);jump('character');break}
- case 'save':Journal.save();break;
+ case 'save':if(!liveRecord)Journal.save();break;
  case 'forget':try{Journal.forget();renderPersonal();notify('Запись удалена с устройства')}catch(e){notify(e.message)}break;
- case 'reset':toolPage='overview';profile=null;decoded=null;report='';profileIntro();studio();$('#paste').focus();break;
+ case 'reset':liveRecord=null;OnlineMonk.clear();toolPage='overview';profile=null;decoded=null;report='';profileIntro();studio();($('#netName')||$('#paste')).focus({preventScroll:true});jump('character');break;
  case 'build':copyText(selectRecommended().best.code,'Код скопирован');break;
  case 'tree':{const b=selectRecommended().best;goBuild(b.id);location.hash='build-'+b.id;$('#talents').scrollIntoView();break}
  case 'page':personalPage=key;redraw('[data-personal="page:'+key+'"]');break;
@@ -231,10 +233,14 @@ document.addEventListener('click',e=>{
 });
 try{
  const key='monk.switch.'+spec;
- const raw=sessionStorage.getItem(key)||Journal.latest();
+ const raw=OnlineMonk.restore()?null:sessionStorage.getItem(key)||Journal.latest();
  if(raw){sessionStorage.removeItem(key);const data=Journal.parse(raw);if(!data.spec||data.spec===spec)setProfile(data,false)}
 }catch{}
 renderPersonal();
+window.addEventListener('pagehide',()=>{
+ if(liveRecord){profile=null;liveRecord=null;decoded=null;report='';baseReport='';toolPage='overview';$('#mine').replaceChildren();$('#personalTools').replaceChildren()}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!profile&&!$('#paste'))renderPersonal()});
 
 const forRole=a=>a.roles.includes(spec);
 const kit=LIBRARY.wowup[spec],barConfig=LIBRARY.bars[spec];

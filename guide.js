@@ -17,7 +17,7 @@ const detail=(title,body,open=false)=>'<details'+(open?' open':'')+'><summary>'+
 const statNames={haste:'Скорость',crit:'Критический удар',mastery:'Искусность',vers:'Универсальность'};
 const mBase='https://www.method.gg/guides/'+spec+'-monk', wBase='https://www.wowhead.com/guide/classes/monk/'+spec+'/';
 const refs={talent:builds[0].source,rotation:mBase+'/playstyle-and-rotation',macros:mBase+'/interface-and-macros',stats:wBase+'stat-priority-pve-healer',ptr:'https://us.forums.blizzard.com/en/wow/t/midnight-eclipse-ptr-development-notes/2437748',road:gear.sources.blizzard,logs:ladder.sources.raidStats};
-const sections={overview:['Обзор','book-open'],character:['Мой персонаж','user-round'],talents:['Билды и таланты','network'],rotation:[GUIDE.rot,'refresh-cw'],encounters:['Подземелья и рейды','swords'],stats:['Характеристики','chart-no-axes-column'],gear:['Экипировка BiS','shield'],supplies:['Чары и расходники','flask-round'],players:['Топ игроков','trophy'],macros:['Макросы','code-xml'],addons:['Аддоны и импорты','layout-grid'],patch:['Изменения 12.2','scroll-text'],sources:['Гайды и источники','book-marked']};
+const sections={overview:['Обзор','book-open'],character:['Мой персонаж','user-round'],talents:['Билды и таланты','network'],rotation:[GUIDE.rot,'refresh-cw'],encounters:['Подземелья и рейды','swords'],stats:['Характеристики','chart-no-axes-column'],gear:['Экипировка BiS','shield'],supplies:['Чары и расходники','flask-round'],players:['Топ игроков','trophy'],macros:['Макросы','code-xml'],addons:['Аддоны и импорты','layout-grid'],updates:['Новости и билды','calendar-days'],patch:['Изменения 12.2','scroll-text'],sources:['Гайды и источники','book-marked']};
 const menu=extra=>Object.entries(sections).filter(([id])=>!extra||!$('.desk>a[href="#'+id+'"]')).map(([id,[label,icon]])=>'<a href="#'+id+'">'+ic(icon)+label+'</a>').join('');
 $$('[data-ic]').forEach(x=>x.outerHTML=ic(x.dataset.ic));
 $('#more').innerHTML=menu(true);
@@ -56,7 +56,7 @@ function renderBuild(){
  $('#buildContent').innerHTML=tabs('build',set.map(x=>[x.id,x.title]),b.id)+
  '<div class="panel build">'+
  '<div class="bcopy"><div class="line"><span class="overline">'+b.mode+' · 12.1.7</span>'+(b.recommended?'<span class="badge">Основной билд</span>':'')+'</div>'+
- '<h3>'+b.hero+'</h3><p>'+esc(b.description)+'</p>'+spellRow(b.spellIds)+'<p class="note">'+esc(b.note)+'</p><div class="controls">'+btn('copybuild','Скопировать билд','copy','primary')+btn('share','Ссылка на билд','link')+'</div>'+
+ '<h3>'+b.hero+'</h3>'+(b.changedAt?'<p class="small"><a class="link" href="#updates">Обновлены таланты · '+new Date(b.changedAt).toLocaleDateString('ru-RU')+'</a></p>':'')+'<p>'+esc(b.description)+'</p>'+spellRow(b.spellIds)+'<p class="note">'+esc(b.note)+'</p><div class="controls">'+btn('copybuild','Скопировать билд','copy','primary')+btn('share','Ссылка на билд','link')+'</div>'+
  detail('Импорт в игру и код','<p>Открой «Таланты», раскрой список конфигураций и выбери «Импорт». Вставь строку, задай имя и создай новую конфигурацию.</p><pre>'+esc(b.code)+'</pre>'+(!mw||b.id==='mplus-damage'?'':'<p class="small">После импорта проверь узел «Танцующие туманы». При выборе существующей конфигурации может сохраниться прежний вариант.</p>'))+
  '<div class="credit">'+link(b.calculator,'Калькулятор Wowhead')+link(b.source,b.sourceTitle)+'<span>'+new Date(b.updated).toLocaleDateString('ru-RU')+'</span></div></div><div id="treeHost">'+treeView(b)+'</div></div>';
 }

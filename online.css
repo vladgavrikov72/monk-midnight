@@ -1,0 +1,32 @@
+.netPanel{position:relative;overflow:visible;margin:0 0 24px;background:linear-gradient(112deg,color-mix(in srgb,var(--jade) 6%,transparent),transparent 68%),var(--panel);border-color:color-mix(in srgb,var(--jade) 19%,var(--line))}
+.netTitle,.netNote{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.netTitle h3{margin:0 0 6px;font-family:var(--face);font-weight:var(--weight);font-style:var(--shape);font-size:clamp(1.5rem,2.25vw,2.1rem);letter-spacing:-.02em}
+.netTitle p{margin:0;color:var(--text);font-size:1rem}
+.netPanel label,.netWorld{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:.88rem;font-weight:650;color:var(--muted)}
+.netPanel .netProvider{flex-direction:row;align-items:center;gap:12px;max-width:100%}
+.netProvider select{max-width:230px;font-size:.9rem}
+.netFields{display:grid;grid-template-columns:1fr 1.65fr 1.35fr auto;align-items:end;gap:14px;margin:24px 0 14px}
+.netFields .btn{min-height:50px}
+.netFields :is(input,select){min-width:0;width:100%;height:50px;background-color:var(--deep);color:var(--ink);border:1px solid color-mix(in srgb,var(--line),var(--muted) 32%);font-size:1rem;font-weight:550;border-radius:8px;line-height:1.35;padding:9px 13px}
+.netFields select{padding-right:36px;text-overflow:ellipsis}
+.netFields input::placeholder{color:var(--muted)}
+.netFields input[aria-invalid=true]{border-color:#ffb19b}
+.netFields :is(input,select):focus{outline:2px solid var(--jade);outline-offset:2px}
+.netWorld{position:relative}
+#netOptions{position:absolute;z-index:18;background:var(--deep);border:1px solid var(--line);border-radius:8px;top:calc(100% + 6px);left:0;right:0;box-shadow:0 16px 30px #0007;padding:4px;max-height:min(280px,38vh);overflow-y:auto;overscroll-behavior:contain}
+#netOptions>div{cursor:pointer;min-height:42px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;color:var(--ink);border-radius:4px}
+#netOptions span{color:var(--muted);font-size:.77rem;font-weight:500}
+#netOptions>div:hover,#netOptions [aria-selected=true]{background:color-mix(in srgb,var(--jade) 14%,transparent);color:var(--jade)}
+.netNote{font-size:.86rem;color:var(--muted);gap:8px}
+.netNote a{font-size:inherit}
+#netFeedback{font-size:.95rem;color:var(--jade)}
+#netFeedback:not(:empty){padding:4px 0 12px}
+#netFeedback.netErr{color:#ffb7a4}
+.netProof{display:flex;align-items:flex-start;gap:9px;color:var(--text);font-size:.93rem;margin:14px 0}
+.netProof>.ic{color:var(--jade);flex:none;margin-top:3px}
+.netProof small{display:block;color:var(--muted);margin:4px 0}
+.netPanel[aria-busy=true] #netGo .ic{animation:monkbusy 2s linear infinite}
+@keyframes monkbusy{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.netPanel[aria-busy=true] #netGo .ic{animation:none}}
+@media(max-width:1020px){.netFields{grid-template-columns:1fr 1.4fr}.netTitle{align-items:flex-start}}
+@media(max-width:590px){.netFields{grid-template-columns:1fr;gap:12px;margin:18px 0 14px}.netPanel .netProvider{width:100%;justify-content:space-between}.netProvider select{max-width:68%;min-width:0;text-overflow:ellipsis}.netTitle p{font-size:.92rem}.netFields :is(input,select){height:46px}.netPanel{padding:16px}.netNote{font-size:.83rem}}

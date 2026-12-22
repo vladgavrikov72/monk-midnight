@@ -51,7 +51,7 @@ const Journal=(()=>{
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const saved=()=>!example&&list().some(x=>same(x.p,profile));
  function save(){
-  if(!profile||example)return;
+  if(!profile||example||liveRecord)return;
   try{
    if(saved()){notify('Такая запись уже есть');return}
    store([{time:Date.now(),p:parse(profile)},...list()]);
@@ -132,7 +132,7 @@ const Journal=(()=>{
  function lookup(host){
   const saved=list();
   const opts=saved.map(x=>({p:x.p,label:date(x),type:'Сохранено'})).concat(players.map(x=>({p:x,label:'22.12.2026',type:'Рейтинг М+'})));
-  host.innerHTML='<div class="jrLookup"><h3>Найти монаха</h3><p class="small">Поиск по истории и '+players.length+' профилям М+ этой специализации. Снимок от 22 декабря 2026 года. Прямой доступ к Blizzard API не подключён.</p><div class="jrForm"><label>Регион<select id="findArea"><option value="">Все</option>'+['eu','us','kr','tw','cn'].map(k=>'<option>'+k.toUpperCase()+'</option>').join('')+'</select></label><label>Игровой мир<input type="search" id="findRealm" maxlength="70" placeholder="Например, Гордунни"></label><label>Имя<input type="search" id="findName" placeholder="Ник монаха" maxlength="35"></label></div><div id="findList" aria-live="polite"></div></div>';
+  host.innerHTML='<div class="jrLookup"><h3>Локальные профили</h3><p class="small">Поиск по истории и '+players.length+' профилям М+ этой специализации. Снимок от 22 декабря 2026 года. Для запроса свежих данных открой «Найти монаха».</p><div class="jrForm"><label>Регион<select id="findArea"><option value="">Все</option>'+['eu','us','kr','tw','cn'].map(k=>'<option>'+k.toUpperCase()+'</option>').join('')+'</select></label><label>Игровой мир<input type="search" id="findRealm" maxlength="70" placeholder="Например, Гордунни"></label><label>Имя<input type="search" id="findName" placeholder="Ник монаха" maxlength="35"></label></div><div id="findList" aria-live="polite"></div></div>';
   function show(){
    const val=k=>normalize(host.querySelector('#find'+k).value).replaceAll(' ','');
    const a=val('Area'),r=val('Realm'),n=val('Name');
