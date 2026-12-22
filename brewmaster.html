@@ -12,21 +12,25 @@
 <link rel="preload" href="assets/fonts/lora-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="brewmaster.js"></script><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="monk.css">
-<script defer src="library.js"></script><script defer src="importer.js"></script><script defer src="guide.js"></script>
-<script defer src="plan.js"></script><script defer src="atmosphere.js"></script>
+<link rel="stylesheet" href="palace.css">
+<link rel="stylesheet" href="vault.css"><link rel="stylesheet" href="week.css"><link rel="stylesheet" href="studio.css">
+<script defer src="library.js"></script><script defer src="importer.js"></script><script defer src="references.js"></script><script defer src="guide.js"></script><script defer src="eclipse.js"></script>
+<script defer src="vault.js"></script><script defer src="week.js"></script><script defer src="budget.js"></script><script defer src="journal.js"></script><script defer src="studio.js"></script><script defer src="plan.js"></script><script defer src="palace.js"></script><script defer src="atmosphere.js"></script>
 </head>
 <body data-spec="brewmaster">
 <a class="skip" href="#talents">К содержанию</a>
 <header class="nav"><div class="wrap bar">
-<div class="identity"><a class="brand" href="#overview"><img src="assets/lotus.svg" width="46" height="42" alt="">Monk</a><nav class="specnav" aria-label="Специализации монаха"><a href="index.html"  aria-label="Ткач туманов · Лекарь" data-tip="Ткач туманов · Лекарь"><img width="34" height="34" alt="" src="assets/mistweaver.jpg"></a><a href="brewmaster.html" aria-current="page" aria-label="Хмелевар · Танк" data-tip="Хмелевар · Танк"><img width="34" height="34" alt="" src="assets/brewmaster.jpg"></a><a href="windwalker.html"  aria-label="Танцующий с ветром · Боец" data-tip="Танцующий с ветром · Боец"><img width="34" height="34" alt="" src="assets/windwalker.jpg"></a></nav></div>
+<div class="identity"><a class="brand" href="#overview"><img src="assets/lotus.svg" width="46" height="42" alt=""><span>Monk</span></a><nav class="specnav" aria-label="Специализации монаха"><a href="index.html"  aria-label="Ткач туманов · Лекарь" data-tip="Ткач туманов · Лекарь"><img width="34" height="34" alt="" src="assets/mistweaver.jpg"></a><a href="brewmaster.html" aria-current="page" aria-label="Хмелевар · Танк" data-tip="Хмелевар · Танк"><img width="34" height="34" alt="" src="assets/brewmaster.jpg"></a><a href="windwalker.html"  aria-label="Танцующий с ветром · Боец" data-tip="Танцующий с ветром · Боец"><img width="34" height="34" alt="" src="assets/windwalker.jpg"></a></nav></div>
 <nav class="desk" aria-label="Основное меню">
 <a href="#overview" aria-current="location">Обзор</a><a href="#talents">Таланты</a><a href="#rotation">Ротация</a><a href="#gear">Экипировка</a><a href="#players">Топ игроков</a>
 <div class="popup"><button class="opener" aria-expanded="false" aria-controls="more">Ещё <i data-ic="chevron-down"></i></button><div class="popover" id="more" hidden></div></div>
 </nav>
 <div class="right">
+<a class="iconbtn enterChar" href="#character" aria-label="Открыть персонажа" data-tip="Мой персонаж"><i data-ic="user-round"></i></a>
 <div class="popup"><button class="patch opener" aria-expanded="false" aria-controls="versions" aria-label="Версии игры"><span class="live"></span><span id="current">12.1.7</span><i data-ic="chevron-down"></i></button>
 <div class="popover" id="versions" hidden><a href="#overview">12.1.7 <small>Основная игра</small></a><a href="#patch">12.2 <small>Eclipse · PTR</small></a></div></div>
 <button class="iconbtn" data-action="search" aria-label="Поиск по гайду" title="Поиск по гайду (/)"><i data-ic="search"></i></button>
+<button type="button" class="iconbtn customize" id="customNav" aria-label="Стиль панели" data-tip="Стиль панели" aria-haspopup="dialog"><i data-ic="settings-2"></i></button>
 <button class="iconbtn burger" data-action="menu" aria-label="Открыть меню"><i data-ic="menu"></i></button>
 </div></div></header>
 <main>
@@ -51,7 +55,7 @@
 </nav>
 <nav class="shortcuts" aria-label="Другие разделы"><a href="#encounters"><i data-ic="swords"></i>Подземелья и рейды</a><a href="#stats"><i data-ic="chart-no-axes-column"></i>Характеристики</a><a href="#supplies"><i data-ic="flask-round"></i>Расходники</a><a href="#players"><i data-ic="trophy"></i>Топ игроков</a><a href="#macros"><i data-ic="code-xml"></i>Макросы</a><a href="#addons"><i data-ic="layout-grid"></i>Аддоны</a></nav>
 </div>
-<section class="chapter wrap" id="character"><div class="heading"><h2>Мой персонаж</h2><div class="modes"></div></div><div id="mine"></div></section>
+<section class="chapter wrap" id="character"><div class="heading"><h2>Мой персонаж</h2><div class="modes"></div></div><div id="workTabs" role="group" aria-label="Инструменты персонажа"></div><div id="mine"></div><div id="personalTools" class="panel" hidden></div><div class="line" id="toolFoot" hidden></div></section>
 <section class="chapter wrap" id="talents"><div class="heading"><h2>Билды и таланты</h2><div class="modes"></div></div><div id="buildContent"></div></section>
 <section class="chapter wrap" id="rotation"><div class="heading"><h2>Ротация и защита</h2><div class="modes"></div></div><div id="steps"></div></section>
 <section class="chapter wrap" id="encounters"><div class="heading"><h2>Подземелья и рейды</h2><div class="modes"></div></div><div id="fights"></div></section>

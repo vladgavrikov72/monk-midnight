@@ -1,0 +1,71 @@
+#workTabs{display:flex;flex-flow:row wrap;gap:6px;margin:0 0 20px;align-items:center}
+#workTabs button{display:inline-flex;align-items:center;gap:9px;color:var(--text);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:9px 17px;font-size:.96rem;font-weight:700;background:var(--deep)}
+#workTabs .ic{width:18px;height:18px;color:var(--gold)}
+#workTabs button[aria-pressed=true],#workTabs button:hover{border-color:color-mix(in srgb,var(--jade) 60%,transparent);color:var(--jade);background:color-mix(in srgb,var(--jade) 10%,var(--deep))}
+#workTabs button[aria-pressed=true] .ic{color:inherit}
+#personalTools{min-width:0;overflow-wrap:anywhere;scroll-margin-top:calc(var(--nav) + 10px)}
+#personalTools .line,#toolFoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#toolFoot{margin-top:16px;justify-content:flex-start}
+#personalTools :is(.jrLookup,.journalBox,.market) :is(select,input:not([type=checkbox])){display:block;border:1px solid #405456;color:var(--ink);border-radius:8px;padding:11px 12px;width:100%;min-width:0;max-width:100%;min-height:44px;background-color:var(--deep);font-size:.98rem;font-weight:600;line-height:1.45}
+#personalTools :is(.jrLookup,.journalBox,.market) select{padding-right:40px}
+#personalTools input::placeholder{color:var(--muted)}
+#personalTools :is(.jrLookup,.journalBox,.market) label{display:grid;gap:5px;font-weight:700;font-size:.84rem;color:var(--muted);max-width:100%;min-width:0}
+#personalTools :is(.jrLookup,.journalBox,.market) input[aria-invalid=true]{border-color:#ff9a89}
+#personalTools .jrLine{justify-content:space-between}
+#personalTools h3{margin:0}
+#personalTools :is(.market,.journalBox,.jrLookup) small{display:block;color:var(--muted);font-size:.86rem;line-height:1.5;margin:4px 0}
+#personalTools .jrDelete{color:#ffb5a3;padding:10px 0;font-weight:600}
+#personalTools .jrDelete:hover{text-decoration:underline}
+.jrSaved,#findList button,.marketRow,.jrRow{display:grid;align-items:center;border-top:1px solid var(--line);gap:14px;padding:15px 0;grid-template-columns:1fr auto;text-align:left;width:100%;min-width:0}
+#findList button:hover b{color:var(--jade)}
+#findList .ic{vertical-align:middle}
+.jrSaved>.line{justify-content:flex-start}
+.jrPick{margin-top:24px}
+.jrForm,.jrTal,.mTotals{display:grid;gap:15px;grid-template-columns:1fr 2fr 2fr;margin:18px 0}
+.jrRow{grid-template-columns:1fr 2fr 2fr}
+.jrTal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jrMsg{color:var(--gold);font-size:.93rem}
+.jrDiff,.mTotals{background:var(--deep);border-radius:10px;padding:18px;margin:20px 0}
+.jrDiff h4{margin:15px 0 12px}.jrDiff h4:first-child{margin-top:0}
+.jrDiff small+small{font-size:.85rem}
+#personalTools .market .priceToggle{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.priceToggle input{accent-color:var(--jade);height:18px;width:18px}
+.marketRow{grid-template-columns:minmax(0,1fr) 85px 145px minmax(112px,.35fr)}
+.marketRows{margin:15px 0}
+#personalTools .mTotals small{margin:0 0 4px}
+.mTotals{font-variant-numeric:tabular-nums;grid-template-columns:1fr 2fr 2fr}
+.mTotals p{grid-column:1/-1}
+.mTotals b,.mSum{color:var(--gold)}
+.mTotals b.warning{color:#ffb5a3}
+.mSum{text-align:right;font-size:.94rem}
+.marketActions{margin-top:18px}
+#personalTools :disabled,#toolFoot :disabled{opacity:.6;cursor:default}
+@media(max-width:850px){
+.marketRow{grid-template-columns:78px 1.15fr 1fr}
+.marketRow>div{grid-column:1/-1}
+.jrRow{grid-template-columns:1fr 1fr}
+.jrRow>b{grid-column:1/-1}
+}
+@media(max-width:620px){
+#workTabs{gap:6px}
+#workTabs button{flex:auto;justify-content:center;padding:8px;font-size:.86rem;gap:6px}
+#workTabs .ic{width:16px;height:16px}
+#personalTools{padding:16px}
+#personalTools .btn,#toolFoot .btn{font-size:.88rem;min-height:44px;padding:9px 12px}
+#personalTools .line{gap:8px}
+.jrForm,.jrTal,.jrSaved,.jrRow,#findList button{grid-template-columns:minmax(0,1fr);gap:7px}
+.jrDiff,.mTotals{padding:12px}
+.mTotals{grid-template-columns:1fr 2fr;gap:10px}
+.mTotals>div:last-of-type{grid-column:1/-1}
+.marketRow{grid-template-columns:75px 1fr;gap:7px 10px}
+.mSum{grid-column:1/-1}
+#personalTools .market .priceToggle{flex:auto}
+#personalTools .market .line label{width:100%}
+}
+
+#personalTools>.monk-week{margin:0;padding:0;border:0;background:transparent}
+#personalTools>.monk-vault{margin:0}
+#personalTools :is(.jrLookup,.journalBox,.market)>.small{margin-top:14px}
+#personalTools h3{font-family:var(--face);font-weight:var(--weight);font-style:var(--shape)}
+#personalTools .jrPick select{text-overflow:ellipsis}
+#personalTools .wk-fields :is(input,select){min-height:44px}

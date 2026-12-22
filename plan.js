@@ -9,7 +9,8 @@ function monkTree(code) {
   let i=0;
   function read(n=1){let v=0;if(i+n>bits.length)throw Error(); for(let b=0;b<n;b++)v+=bits[i++]<<b;return v}
   if(read(8)!==2||read(16)!==meta.id)return null;
-  i+=128;
+  const hash=Array.from({length:16},()=>read(8).toString(16).padStart(2,'0')).join('');
+  if(!/^0+$/.test(hash)&&hash!=='d069e4b554f7224b2568824e5ef223ca')return null;
   const nodes=new Map();
   for(const [type,group] of Object.entries(trees))if(type!=='builds')for(const node of group)nodes.set(node.id,{node,type});
   let hero;const saved=[];
@@ -69,7 +70,7 @@ async function readFile(file){
 }
 function accept(text){
  let p;
- try{p=readMonkProfile(text)}catch(e){$('#err').textContent=e.message;return}
+ try{p=Journal.parse(text)}catch(e){$('#err').textContent=e.message;return}
  if(p.spec&&p.spec!==spec){
   try{sessionStorage.setItem('monk.switch.'+p.spec,JSON.stringify(p));location.href=(p.spec==='mistweaver'?'index':p.spec)+'.html'+(mode==='raid'?'?mode=raid':'')+'#character'}
   catch{$('#err').textContent='Открой «'+guideTitles[p.spec]+'» и вставь профиль там. Браузер блокирует перенос данных.'}
@@ -78,7 +79,7 @@ function accept(text){
  setProfile(p,false);jump('character')
 }
 function setProfile(p,demo){
- profile=p;example=demo;decoded=monkTree(p.talents);personalPage='farm';intent='';sourcing='best';
+ toolPage='overview';profile=p;example=demo;decoded=monkTree(p.talents);personalPage='farm';intent='';sourcing='best';
  renderPersonal()
 }
 function selectRecommended(){
@@ -177,15 +178,15 @@ function planGear(){
 }
 
 function renderPersonal(){
- if(!profile){if(!$('#paste'))profileIntro();return}
+ if(!profile){if(!$('#paste'))profileIntro();studio();return}
  const p=profile,info=planGear(),r=selectRecommended(),b=r.best;
- const stored=(()=>{try{return localStorage.getItem(profileKey)}catch{return null}})();const saved=!example&&stored===JSON.stringify(p);
+ const saved=Journal.saved();
  const infoLine=[p.spec?'':'Спек выбран по странице',p.realm,p.region.toUpperCase(),p.level?p.level+' ур.':'',p.items.length+' предм.',info.median?'Медиана ilvl '+info.median:''].filter(Boolean).map(esc).join(' · ');
  const diff=decoded?r.add.length||r.lose.length?detail('Что поменять в талантах','<h4>Взять или усилить</h4>'+talentList(r.add)+'<h4>Снять или ослабить</h4>'+talentList(r.lose)+'<p class="small">Переключая ветку героя, проверь весь набор. Используй код для импорта сразу всех изменений.</p>'):'<p class="ok">Таланты совпадают с этим билдом.</p>':'<p class="small">'+(p.talents?'Код не совпадает с полной структурой талантов 12.1.7.':'В профиле нет кода талантов.')+' Выбери задачу для своего спека.</p>';
- const head='<div class="line userline"><div class="together"><img src="assets/'+spec+'.jpg" alt="" width="50" height="50"><div><h3>'+esc(p.name||roleLabel)+(example?' · пример':'')+'</h3><small>'+infoLine+'</small></div></div><div class="line">'+(example?'':saved?planBtn('forget','Удалить сохранение'):planBtn('save',stored?'Заменить сохранение':'Запомнить здесь','check'))+planBtn('reset','Другой профиль','refresh-cw')+'</div></div>';
+ const head='<div class="line userline"><div class="together"><img src="assets/'+spec+'.jpg" alt="" width="50" height="50"><div><h3>'+esc(p.name||roleLabel)+(example?' · пример':'')+'</h3><small>'+infoLine+'</small></div></div><div class="line">'+(example?'':saved?planBtn('forget','Удалить эту запись'):planBtn('save','Сохранить в историю','check'))+planBtn('reset','Другой профиль','refresh-cw')+'</div></div>';
  const names=info.names;
  const under=p.level&&p.level<90;
- report=[roleLabel+' · '+(mode==='raid'?'Рейд':'М+')+' · 12.1.7',b.title,b.code,(under?'План на 90-й уровень. ': '')+info.tierText,...info.itemTips].join('\n');
+ baseReport=[roleLabel+' · '+(mode==='raid'?'Рейд':'М+')+' · 12.1.7',b.title,b.code,(under?'План на 90-й уровень. ': '')+info.tierText,...info.itemTips].join('\n');
  $('#mine').innerHTML=head+(under?'<p class="warning">Сначала прокачай монаха до 90-го уровня. Это ориентиры на максимальный уровень. Отложи покупку чар и крафт.</p>':'')+
  '<div class="overviewStats">'+[['Комплект',info.parts+' из 5'],['Целевые вещи',info.matched+' из '+info.count],['Без чар',info.needs],['Улучшения',info.estimate]].map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+
  '<div class="panel chosenBuild"><div><div class="overline">'+b.mode+' · '+b.hero+'</div><h3>'+b.title+'</h3><p>'+esc(b.description)+'</p><p class="small">'+r.why+'. '+(decoded?'Подсчёт по очкам талантов. ':'')+'Оценка без симуляции боя.</p></div>'+
@@ -193,7 +194,8 @@ function renderPersonal(){
  '<div class="line planTop"><h3>План экипировки</h3><select id="where" aria-label="Где собирать экипировку">'+[['best','Все источники'],['dropMythic',mw?'Добыча из ключей':'Ключи и крафт'],['dropRaid',mw?'Добыча из рейда':'Рейд и крафт']].map(([key,title])=>'<option value="'+key+'" '+(key===sourcing?'selected':'')+'>'+title+'</option>').join('')+'</select></div><p>'+info.tierText+'</p>'+
  '<div class="tabs ownTabs">'+Object.entries(names).map(([k,t])=>'<button aria-pressed="'+(k===personalPage)+'" data-personal="page:'+k+'">'+t+'</button>').join('')+'</div>'+
  '<div class="panel plans">'+info.text[personalPage]+'</div><p class="small section-note">Сравнение по ID надетых вещей. Альтернативы и уровень добычи могут изменить выбор. Для смены двуручного оружия сравни всю пару. '+(tank?'Симуляция урона не учитывает выживаемость. ':'')+link(gear.sources.qe,mw?'Сравнить лечение в QE Live':'Сравнить урон в Raidbots')+'</p>'+
- '<div class="line controls">'+planBtn('copy','Скопировать план','clipboard')+planBtn('download','Скачать план','scroll-text')+'</div>'
+ '<div class="line controls">'+planBtn('copy','Скопировать план','clipboard')+planBtn('download','Скачать план','scroll-text')+'</div>';
+ studio()
 }
 function redraw(selector){
  const el=$(selector),prev=el?.getBoundingClientRect().top;
@@ -215,28 +217,29 @@ document.addEventListener('click',e=>{
  case 'file':$('#filepick').click();break;
  case 'example':{
  const x=players[0];setProfile(readMonkProfile(JSON.stringify({spec,name:x.name,realm:x.realmRu,region:x.region,talents:x.code,items:x.items.map(y=>({...y,slot:slotsRU[y.slot]}))})),true);jump('character');break}
- case 'save':try{localStorage.setItem(profileKey,JSON.stringify(profile));renderPersonal();notify('Профиль сохранён в этом браузере')}catch{notify('Браузер заблокировал сохранение')}break;
- case 'forget':try{localStorage.removeItem(profileKey);renderPersonal();notify('Сохранение удалено с устройства')}catch{notify('Нет доступа к хранилищу')}break;
- case 'reset':profile=null;decoded=null;report='';profileIntro();$('#paste').focus();break;
+ case 'save':Journal.save();break;
+ case 'forget':try{Journal.forget();renderPersonal();notify('Запись удалена с устройства')}catch(e){notify(e.message)}break;
+ case 'reset':toolPage='overview';profile=null;decoded=null;report='';profileIntro();studio();$('#paste').focus();break;
  case 'build':copyText(selectRecommended().best.code,'Код скопирован');break;
  case 'tree':{const b=selectRecommended().best;goBuild(b.id);location.hash='build-'+b.id;$('#talents').scrollIntoView();break}
  case 'page':personalPage=key;redraw('[data-personal="page:'+key+'"]');break;
  case 'craft':sup='craft';renderSupplies();break;
  case 'copy':copyText(report,'План скопирован');break;
- case 'download':{const url=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Monk-'+spec+'-'+mode+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}
+ case 'download':downloadMonk('Monk-'+spec+'-'+mode+'.txt',report,'text/plain');break
+
  }
 });
 try{
  const key='monk.switch.'+spec;
- const raw=sessionStorage.getItem(key)||localStorage.getItem(profileKey);
- if(raw){sessionStorage.removeItem(key);const data=readMonkProfile(raw);if(!data.spec||data.spec===spec)setProfile(data,false)}
+ const raw=sessionStorage.getItem(key)||Journal.latest();
+ if(raw){sessionStorage.removeItem(key);const data=Journal.parse(raw);if(!data.spec||data.spec===spec)setProfile(data,false)}
 }catch{}
 renderPersonal();
 
 const forRole=a=>a.roles.includes(spec);
 const kit=LIBRARY.wowup[spec],barConfig=LIBRARY.bars[spec];
 const addButton=(act,name,icon='copy',cls='secondary')=>'<button class="btn '+cls+'" data-kit="'+act+'">'+ic(icon)+name+'</button>';
-let tabKey='pack';
+let tabKey='pack',kitRequest=0;
 function renderKit(){
  const tabs=[['pack','Мой пак'],['config','Профили'],['mdt','Маршруты М+'],['all','Все аддоны']];
  let html='<div class="tabs">'+tabs.map(([k,t])=>'<button aria-pressed="'+(k===tabKey)+'" data-kit="tab:'+k+'">'+t+'</button>').join('')+'</div>';
@@ -245,32 +248,45 @@ function renderKit(){
   '<div><div class="overline">WowUp with CurseForge · '+kit.addons.length+' аддонов</div><h3>Весь набор для спека</h3><p>'+esc(kit.addons.join(', '))+'.</p><p class="small">В WowUp выбери Retail → My Addons → меню → Import/Export Addons → Import. Вставь строку, проверь список и нажми Install.</p><div class="line">'+addButton('wowup','Скопировать набор','copy','primary')+link('https://wowup.io/guide/my-addons/addon-import','Как установить')+'</div></div></div>'
  }
  if(tabKey==='config'||tabKey==='pack')html+='<div class="panel barProfile"><div><div class="overline">Twintop’s Resource Bar · '+barConfig.width+' × '+barConfig.height+'</div><h3>'+barConfig.name+'</h3><div class="previewBar" style="--sample:#'+barConfig.color+';max-width:'+barConfig.width+'px;height:'+barConfig.height+'px"><i></i><span>'+ (mw?'Мана': 'Энергия')+'</span></div></div><div><p>Введи <b>/trb</b> → Profiles → Import Profile. Вставь строку, активируй новый профиль и перезагрузи интерфейс. Для размеров отключи Use global settings у основной шкалы этого спека.</p>'+addButton('trb','Копировать профиль')+'</div></div>';
- if(tabKey==='config')html+='<p class="sub">Сначала сохрани старые настройки. На Wago нажми Copy Import String. У профилей авторов версия игры может быть не указана. Проверяй их по одному.</p><div class="tiles addonGrid">'+LIBRARY.presets.filter(forRole).map(x=>'<div><small>'+esc(x.addon)+'</small><h4>'+esc(x.name)+'</h4><p>'+esc(x.setup)+'</p><small>'+esc(x.version)+'</small>'+link(x.url,'Открыть импорт на Wago')+'</div>').join('')+'</div>';
+ if(tabKey==='config')html+='<p class="sub">Сохрани резервную копию настроек. При нажатии сайт загрузит строку с Wago и сверит её контрольную сумму. Авторы не указали версию игры. Импортируй профили по одному и проверяй их вне боя.</p><div class="tiles addonGrid">'+LIBRARY.presets.map((x,i)=>forRole(x)?'<div><small>'+esc(x.addon)+'</small><h4>'+esc(x.name)+'</h4><p>'+esc(x.setup)+'</p><small>'+esc(x.version)+'</small>'+link(x.url,'Страница автора на Wago')+addButton('preset:'+i,'Скопировать профиль')+'</div>':'').join('')+'</div>';
  if(tabKey==='all')html+='<p class="sub">У каждого аддона есть релиз для Retail 12.1.7. Поддержку 12.2 нужно проверить после выхода патча. Настраивай аддоны по одному до входа в бой.</p><div class="tiles addonGrid">'+LIBRARY.addons.filter(forRole).map(x=>'<div id="addon'+LIBRARY.addons.indexOf(x)+'" tabindex="-1"><small>'+esc(x.group)+' · '+(kit.addons.includes(x.name)?'В наборе WowUp':'Альтернатива')+'</small><h4>'+esc(x.name)+'</h4><p>'+esc(x.purpose)+'</p><p class="small">'+esc(x.setup)+'</p>'+link(x.url,'CurseForge · '+x.version)+'</div>').join('')+'</div>';
  if(tabKey==='mdt')html+='<p class="sub">В Mythic Dungeon Tools открой Import, вставь строку и сверь маршрут с группой. Для копирования нужен интернет. Если браузер блокирует загрузку, импорт есть на странице Wago.</p><div class="tiles addonGrid">'+LIBRARY.routes.map((x,i)=>'<div><small>'+esc(x.version)+'</small><h4>'+esc(x.name)+'</h4><p>'+x.pulls+' групп · '+x.percent.toLocaleString('ru-RU')+'% сил</p>'+(x.note.includes('№')?'<p class="warning">'+esc(x.note)+'</p>':'')+'<div class="line">'+link(x.source,x.author)+link(x.url,'Wago')+'</div>'+addButton('route:'+i,'Скопировать MDT')+'</div>').join('')+'</div>';
  $('#addonsBody').innerHTML=html+'<p class="small section-note">Структура импортов проверена вне клиента. Протестируй настройки в WoW перед первым боем. '+link('https://worldofwarcraft.blizzard.com/en-us/news/24246290/combat-philosophy-and-addon-disarmament-in-midnight','Ограничения аддонов в Midnight')+'</p>'
 }
 window.findAddon=i=>{tabKey='all';renderKit();jump('addon'+i);$('#addon'+i)?.focus({preventScroll:true})};
+async function copyWago(button,act,key,request){
+ const route=act==='route';
+ const row=(route?LIBRARY.routes:LIBRARY.presets)[Number(key)];
+ if(!row||(!route&&!forRole(row)))return;
+ const initial=button.innerHTML;
+ const author=link(row.url,route?'Маршрут на Wago':'Страница автора на Wago');
+ const active=()=>request===kitRequest&&button.isConnected;
+ button.disabled=true;button.textContent='Загрузка…';
+ try{
+  if(!window.crypto?.subtle||!row.sha256)throw Error();
+  const res=await fetch(row.importUrl,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+  if(!res.ok||Number(res.headers.get('content-length'))>500000)throw Error();
+  const text=(await res.text()).trim();
+  if(!text.startsWith(route?'!~MDT2~':row.prefix)||text.length>500000||(!route&&text.length!==row.length))throw Error();
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  if([...new Uint8Array(hash)].map(c=>c.toString(16).padStart(2,'0')).join('')!==row.sha256)throw Error();
+  if(!active())return;
+  await copyText(text,route?'Маршрут скопирован':'Профиль скопирован');
+  const manual=$('#modal textarea.manual');
+  if(manual?.value===text)manual.insertAdjacentHTML('afterend','<p>'+author+'</p>');
+ }catch{
+  if(active())openDialog(row.name,'<p>Не удалось загрузить и проверить строку. На странице автора нажми Copy Import String. '+(route?'Вставь строку в Mythic Dungeon Tools → Import.':'Сначала сохрани текущие настройки, затем импортируй строку в '+esc(row.addon)+'.')+'</p><p>'+author+'</p>');
+ }finally{
+  button.innerHTML=initial;button.disabled=false;
+ }
+}
 document.addEventListener('click',async e=>{
  const button=e.target.closest('[data-kit]');if(!button)return;
  const [act,key]=button.dataset.kit.split(':');
+ const request=++kitRequest;
  if(act==='tab'){tabKey=key;renderKit();$('[data-kit="tab:'+key+'"]').focus({preventScroll:true})}
  if(act==='wowup')copyText(kit.code,'Список для WowUp скопирован');
  if(act==='trb')copyText(barConfig.code,'Настройки '+barConfig.name+' скопированы');
- if(act==='route'){
-  const row=LIBRARY.routes[+key],initial=button.innerHTML;button.disabled=true;button.textContent='Загрузка…';
-  try{
-   const res=await fetch(row.importUrl,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
-   if(!res.ok)throw Error();
-   const text=(await res.text()).trim();
-   if(!text.startsWith('!~MDT2~')||text.length>500000)throw Error();
-   if(crypto.subtle){
-    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-    if([...new Uint8Array(hash)].map(c=>c.toString(16).padStart(2,'0')).join('')!==row.sha256)throw Error();
-   }
-   await copyText(text,'Маршрут скопирован')
-  }catch{openDialog(row.name,'<p>Не удалось загрузить проверенную строку. Скопируй импорт на странице автора, затем вставь в Mythic Dungeon Tools → Import.</p><p>'+link(row.url,'Маршрут на Wago')+'</p>')}
-  finally{button.innerHTML=initial;button.disabled=false}
- }
+ if(act==='route'||act==='preset')await copyWago(button,act,key,request);
 });
 renderKit();

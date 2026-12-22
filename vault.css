@@ -1,0 +1,47 @@
+.monk-vault{margin-block:24px;min-width:0;overflow-wrap:anywhere;container-type:inline-size}
+.monk-vault h3{font-family:var(--face);font-weight:var(--weight);font-style:var(--shape);letter-spacing:-.02em}
+.monk-vault .vault-head{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+.monk-vault .vault-head small,.monk-vault .vault-target,.monk-vault .vault-message{color:var(--jade)}
+.monk-vault ul{list-style:none;padding:0}
+.monk-vault .vault-columns,.monk-vault .vault-row{display:grid;grid-template-columns:1fr .95fr 1.15fr;gap:16px 24px}
+.monk-vault .vault-columns{margin-top:20px;padding:8px 0;color:var(--muted);font-size:.875rem}
+.monk-vault .vault-row{border-top:1px solid var(--line);font-size:.93rem;padding:17px 0}
+.monk-vault .vault-row small{display:block;color:var(--muted)}
+.monk-vault .vault-row .vault-target,.monk-vault .vault-row small b{color:var(--ink)}
+.monk-vault .vault-choice{display:flex;align-items:flex-start;gap:12px}
+.monk-vault .vault-choice img{margin-top:4px}
+.monk-vault .vault-worn+.vault-worn{margin-top:12px}
+.monk-vault .vault-status{display:block;margin-bottom:4px;color:var(--jade)}
+.monk-vault [data-result=check] .vault-status,.monk-vault [data-result=compare] .vault-status{color:var(--gold)}
+.monk-vault [data-result=loss] .vault-status{color:#ffb295}
+.monk-vault .vault-actions,.monk-vault .vault-buttons{display:flex;flex-wrap:wrap;gap:2px 14px}
+.monk-vault .vault-action{font-size:.88rem;font-weight:650;color:var(--muted);min-height:36px;text-align:left}
+.monk-vault .vault-action:focus-visible,.monk-vault .vault-action:hover{color:var(--jade);text-decoration:underline}
+.monk-vault .vault-note{max-width:90ch}
+.monk-vault .vault-form{display:grid;grid-template-columns:1.55fr 1fr .85fr .9fr auto;align-items:end;gap:14px;padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+.monk-vault .vault-form label{display:grid;gap:6px;min-width:0;color:var(--text);font-size:.89rem}
+.monk-vault .vault-form :is(input,select){width:100%;min-width:0;max-width:100%;height:45px;padding-left:12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--muted) 55%,var(--line));color:var(--ink);background-color:var(--deep);font:500 .94rem Manrope,sans-serif}
+.monk-vault .vault-form input::placeholder,.monk-vault .vault-form :disabled,.monk-vault .vault-form input:read-only{color:var(--muted);opacity:1}
+.monk-vault .vault-form .btn{min-height:45px;justify-content:center}
+.monk-vault .vault-form :is(.err,.vault-preview){grid-column:1/-1;margin:0}
+.monk-vault .vault-form :is(.err,.vault-preview):empty{display:none}
+.monk-vault .vault-message:not(:empty){margin-top:12px}
+@container(max-width:950px){
+  .monk-vault .vault-form{grid-template-columns:1fr 1fr}
+  .monk-vault .vault-buttons{grid-column:1/-1}
+}
+@container(max-width:760px){
+  .monk-vault .vault-columns{display:none}
+  .monk-vault ul{margin-top:16px}
+  .monk-vault .vault-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .monk-vault .vault-row>div:last-child{grid-column:1/-1}
+  .monk-vault .vault-worn:first-child:before{content:'Надето';color:var(--muted);display:block;font-size:.88rem}
+}
+@container(max-width:490px){
+  .monk-vault .vault-form,.monk-vault .vault-row{grid-template-columns:minmax(0,1fr)}
+  .monk-vault .vault-buttons :is(.btn,.vault-action){width:100%;justify-content:center;text-align:center}
+  .monk-vault .vault-worn:first-child:before{display:inline;content:'Надето · '}
+  .monk-vault .vault-worn:first-child small:first-child{display:inline}
+  .monk-vault .vault-worn a{display:block}
+  .monk-vault .vault-form :is(input,select){font-size:1rem}
+}

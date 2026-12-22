@@ -1,5 +1,6 @@
 'use strict';
 const {builds,trees,spells,players:ladder,gear,tips,icons}=GUIDE;
+const guideReferences=window.monkReferences;
 const players=ladder.players, spec=GUIDE.spec,mw=spec==='mistweaver',tank=spec==='brewmaster';
 const guideTitles={brewmaster:'Хмелевар',mistweaver:'Ткач туманов',windwalker:'Танцующий с ветром'};
 const groupStat=mw?'49 игроков выбрали «Проводника Небожителей», один — «Мастера гармонии».':tank?'40 игроков выбрали «Мастера гармонии», трое — «Шадо-Пан».':'48 игроков выбрали «Проводника Небожителей», двое — «Шадо-Пан».';
@@ -101,7 +102,7 @@ function spellInfo(ids,node){
  const sel=trees.builds[current().id].selected[node?.id];
  const body=ids.map(id=>{
  const s=spells[id],chosen=sel?.spellId===id;
- return '<div class="spell-detail"><div class="together">'+pic(s)+'<h3>'+esc(s.name)+'</h3></div>'+(node?'<p class="small">'+(node.free?'Базовый талант':(chosen?'Выбран · ранг '+sel.rank+' из '+node.max:'Не выбран в этом билде'))+'</p>':'')+(skillNotes[id]?'<p>'+esc(skillNotes[id])+'</p>':'')+link(s.url,'Описание на Wowhead')+'</div>'
+ return '<div class="spell-detail"><div class="together">'+pic(s)+'<h3>'+esc(s.name)+'</h3></div><p class="small">'+(s.en?esc(s.en)+' · ':'')+'ID '+s.id+'</p>'+(node?'<p class="small">'+(node.free?'Базовый талант':(chosen?'Выбран · ранг '+sel.rank+' из '+node.max:'Не выбран в этом билде'))+'</p>':'')+(skillNotes[id]?'<p>'+esc(skillNotes[id])+'</p>':'')+link(s.url,'Описание на Wowhead')+'</div>'
  }).join('');
  openDialog(node?'Таланты · '+current().title:'Способность',body)
 }
@@ -171,11 +172,11 @@ const getPlayer=id=>id==='raidcase'?raidExample:players[Number(id)-1];
 const heroName=p=>p.hero.startsWith('Master')?'Мастер гармонии':p.hero.startsWith('Shado')?'Шадо-Пан':'Проводник Небожителей';
 const normalize=s=>String(s??'').toLocaleLowerCase().replace(/ё/g,'е').replace(/['’‘-]/g,'').trim();
 function renderPlayers(){
- $('#playerBody').innerHTML='<p class="sub">Рейтинг М+ по Murlok · EU, US, KR и TW · 22 декабря 2026, '+slotTime+' МСК. В выборке '+players.length+' персонажей. '+groupStat+'</p>'+
+ $('#playerBody').innerHTML='<p class="sub">Рейтинг М+ по Murlok · 22 декабря 2026, '+slotTime+' МСК. Всего игроков — '+players.length+'. '+(guideReferences?.regions(players)||'EU, US, KR и TW')+'. '+groupStat+'</p>'+
  '<div class="controls filters"><label class="searchbox">'+ic('search')+'<input autocomplete="off" type="search" aria-label="Поиск по игрокам" id="playerQuery" placeholder="Ник или сервер"></label>'+
  '<select aria-label="Регион" id="region"><option value="all">Все регионы</option><option>EU</option><option>US</option><option>KR</option><option>TW</option></select><label><input type="checkbox" id="raidOnly"> Прогресс 8/8 эпох.</label></div><div id="ranking"></div>'+
  '<div class="credit">'+link(ladder.source,'Murlok')+link(ladder.sources.global,'Рейтинг Raider.IO')+link(ladder.sources.highKeys,'Высокие ключи Archon')+'</div>'+
- '<div class="panel raid-case"><div>'+portrait(raidExample)+'<div><div class="overline">Пример из рейда · 8/8 эпох.</div><h3>'+esc(raidExample.name)+' · '+esc(raidExample.realmRu)+'</h3></div></div><p>'+raidBlurb+'</p><div class="controls">'+btn('player:raidcase','Посмотреть персонажа','user-round')+link(raidExample.warcraftLogs,'Warcraft Logs')+'</div></div>';
+ '<div class="panel raid-case"><div>'+portrait(raidExample)+'<div><div class="overline">Пример из рейда · '+esc(raidExample.region)+' · 8/8 эпох.</div><h3>'+esc(raidExample.name)+' · '+esc(raidExample.realmRu)+'</h3></div></div><p>'+raidBlurb+'</p><div class="controls">'+btn('player:raidcase','Посмотреть персонажа','user-round')+link(raidExample.warcraftLogs,'Warcraft Logs')+'</div></div>';
  renderRanking();
 }
 function renderRanking(){
@@ -183,14 +184,15 @@ function renderRanking(){
  $('#ranking').innerHTML='<div class="table"><div class="prow th"><span>Место</span><span>Персонаж</span><span>Рейтинг М+</span><span>Ур. вещей</span><span>Рейд</span><span>Профиль</span></div>'+a.slice(0,limit).map(x=>'<button class="prow" data-action="player:'+x.rank+'"><strong>'+x.rank+'</strong><span class="together">'+portrait(x)+'<span><b>'+esc(x.name)+'</b><small>'+x.region+' · '+esc(x.realmRu)+'</small></span></span><b class="score">'+x.score+'<small>М+</small></b><span>'+x.ilvl+' <small>ilvl</small></span><span>'+(x.mythicRaid==null?'—':x.mythicRaid+'/8 <small>эпох.</small>')+'</span><span class="detailsLink">Билд и вещи '+ic('chevron-right')+'</span></button>').join('')+(a.length?'':'<p class="empty">Ник или сервер не найден. Попробуй убрать фильтр региона.</p>')+'</div><div class="line tail"><small>Показано '+Math.min(limit,a.length)+' из '+a.length+' · Места по М+, прогресс по «Отравленной бездне»</small>'+(limit<a.length?btn('expand','Показать всех','chevron-down'):a.length>5?btn('collapse','Свернуть список','chevron-up'):'')+'</div>';
 }
 function playerInfo(p){
- const source=p.profile?link(p.profile,'Murlok')+link(p.build,'Таланты')+link(p.gear,'Экипировка'):link(p.warcraftLogs,'Warcraft Logs');
+ const source=guideReferences?.source(p)||'<div class="credit">'+(p.armory?link(p.armory,'Оружейная'):'')+(p.profile?link(p.profile,'Murlok')+link(p.build,'Таланты')+link(p.gear,'Экипировка'):link(p.warcraftLogs,'Warcraft Logs'))+'</div>';
  const date=new Date(p.armoryUpdated).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'});
  const intro='<div class="together profile">'+portrait(p)+'<div><h3>'+esc(p.raceRu)+' · '+esc(p.realmRu)+'</h3><small>'+esc(p.region)+' · '+(p.guild?esc(p.guild)+' · ':'')+esc(p.ilvl)+' ilvl · '+(p.mythicRaid==null?'Рейд · нет данных':p.mythicRaid+'/8 эпох.')+(p.rank?' · '+p.score+' М+':'')+'</small></div></div>';
  const sline='<div class="pstats">'+Object.entries(statNames).map(([k,n])=>'<div><small>'+n+'</small><b>'+p.stats[k]+'</b></div>').join('')+'</div>';
- openDialog(p.name,intro+'<div class="credit">'+(p.armory?link(p.armory,'Оружейная'):'')+source+'</div>'+sline+
+ openDialog(p.name,intro+source+sline+
  '<h4>'+heroName(p)+'</h4><p class="small">'+(!p.armory?'Оружейная недоступна. Сборку и надетые вещи можно проверить в Murlok.':!p.code?'Строку импорта подтвердить не удалось. Посмотри таланты по ссылке Murlok выше.':'Активный билд из Оружейной на '+date+' может отличаться от билда в конкретном бою.')+'</p>'+
  (p.code?'<div class="controls">'+btn('pcopy:'+playerKey(p),'Скопировать билд','copy','primary')+'</div>':'')+
- '<h4>Экипировка · '+(p.rank?'Murlok':'Оружейная')+'</h4><div class="pitems">'+p.items.map(it=>'<div><small>'+esc(it.slot)+(it.ilvl?' · '+it.ilvl:'')+'</small>'+itemName(it)+'</div>').join('')+'</div>','large');
+ (p.rank?'':guideReferences?.talents(p)||'')+
+ '<h4'+(p.rank?'':' id="raid-profile-gear" tabindex="-1"')+'>Экипировка · '+(p.rank?'Murlok':'Оружейная')+'</h4><div class="pitems">'+p.items.map(it=>'<div><small>'+esc(it.slot)+(it.ilvl?' · '+it.ilvl:'')+'</small>'+itemName(it)+'</div>').join('')+'</div>','large');
 }
 
 const macros=!mw?[
@@ -216,7 +218,7 @@ function renderMacros(){
 function renderPatch(){
  const changes=tank?[
  [322507,'Божественный отвар','На PTR усиливает «Пошатывание» на 20% на 16 секунд и позволяет откладывать магический урон. В корректировке от 15 декабря эффективность против магии снижена со 100% до 80%.'],
- [1241059,'Небесное насыщение','На 12 секунд увеличивает сокращение урона на 30%. При смене талантов учитывай разницу между снижением урона и отсрочкой через «Пошатывание».'],
+ [1241059,'Небесное насыщение','На PTR снижает получаемый урон на 30% на 16 секунд. При смене талантов учитывай разницу между снижением урона и отсрочкой через «Пошатывание».'],
  [450508,'Мастер гармонии','«Чистый дух» после активации «Божественного отвара» или «Небесного насыщения» распределяет накопленную жизненную силу каждые две секунды. За ресурсом можно следить в менеджере восстановления.'],
  [100784,'Нокаутирующий удар','В интерфейсе добавлена подсветка при сбросе восстановления удара от четырёх частей комплекта.']
  ]:!mw?[
@@ -241,7 +243,7 @@ const library=[
  ['Экипировка и тактика',[[gear.sources.bis,'Экипировка · Wowhead'],[gear.sources.enchants,'Камни и чары · Wowhead'],[gear.sources.drops,'Добыча · Method'],[tips.mythic[0].source,'Ключи · Wowhead'],[tips.raid[0].source,'Рейдовые боссы · Wowhead'],...(mw?[['https://www.icy-veins.com/wow/mistweaver-monk-pve-healing-mythic-plus-tips','Подземелья · Icy Veins']]:[])]],
  ['Статистика и патчи',[[ladder.source,'Топ М+ · Murlok'],[ladder.sources.raidTalents,'Рейдовые таланты · Archon'],[refs.logs,'Статистика · Warcraft Logs'],[refs.road,'Планы Blizzard'],[refs.ptr,'Изменения 12.2 · Blizzard'],['https://www.raidbots.com/static/data/live/talents.json','Данные талантов · Raidbots']]]];
 function renderLibrary(){
- $('#sourceBody').innerHTML='<div class="tiles">'+library.map(([title,items])=>'<div><h4>'+title+'</h4>'+items.map(([u,t])=>link(u,t)).join('')+'</div>').join('')+'</div><p class="section-note small">Материалы сверены 22 декабря 2026 года. Рейтинг и предметы сохранены на эту дату. Профили на внешних сайтах обновляются самостоятельно. Названия способностей и предметов приведены для русского клиента. Иконки взяты из базы Wowhead, портреты из Оружейной Blizzard.</p>';
+ $('#sourceBody').innerHTML='<div class="tiles">'+library.map(([title,items])=>'<div><h4>'+title+'</h4>'+items.map(([u,t])=>link(u,t)).join('')+'</div>').join('')+'</div>'+(guideReferences?.audit()||'')+'<p class="section-note small">Материалы сверены 22 декабря 2026 года. Рейтинг и предметы сохранены на эту дату. Профили на внешних сайтах обновляются самостоятельно. Названия способностей и предметов приведены для русского клиента. Иконки взяты из базы Wowhead, портреты из Оружейной Blizzard.</p>';
 }
 let toastTimer;
 function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),2300)}
@@ -256,7 +258,7 @@ async function copyText(value,message='Скопировано'){
 }
 function openDialog(title,markup,cl=''){
  closePop();$('#hover').hidden=true;$('#dialogStatus')?.remove();$('#modalName').textContent=title;$('#modal').innerHTML=markup;dialog.className=cl;
- if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+ if(!dialog.open)dialog.showModal();else if(!dialog.contains(document.activeElement))$('.dialogHead [data-action=close]').focus({preventScroll:true});dialog.scrollTop=0;
 }
 function closePop(){
  $$('.opener').forEach(x=>{x.setAttribute('aria-expanded','false');$('#'+x.getAttribute('aria-controls')).hidden=true});
@@ -280,16 +282,25 @@ const searchIndex=[
  ...players.concat(raidExample).map(p=>[p.name,p.region+' · '+p.realmRu,'player:'+playerKey(p),portrait(p),p.realm]),
  ...Object.entries(tips).flatMap(([m,list])=>list.map((x,i)=>[x.name,x.mechanic,'fightgo:'+m+':'+i,pic(x),x.en+' '+x.tip])),
  ...macros.map((x,i)=>[x[1],'Макрос · '+spells[x[0]].name,'showmacro:'+i,pic(spells[x[0]]),'макросы']),
- ...Object.values(spells).map(s=>[s.name,'Способность · '+s.id,'spell:'+s.id,pic(s),'']),
- ...Array.from(itemIndex.values()).map(x=>[x.name,x.slot+' · '+x.en,'founditem:'+x.id,pic(x),x.id+' '+(x.source||'')])
+ ...Object.values(spells).map(s=>[s.name,'Способность · '+(s.en?s.en+' · ':'')+'ID '+s.id,'spell:'+s.id,pic(s),s.en||'']),
+ ...Array.from(itemIndex.values()).map(x=>[x.name,x.slot+' · '+x.en+' · ID '+x.id,'founditem:'+x.id,pic(x),x.source||'']),
+ ...(guideReferences?.entries()||[])
 ];
+const searchKeys=searchIndex.map(([name,tag,action,,extra])=>{
+ const names=[name],entry=/^(spell|founditem|reference):/.test(action);
+ if(entry)names.push(...tag.split(' · ').slice(-2),action.split(':').pop());
+ return {text:normalize([name,tag,extra].join(' ')),names:names.map(normalize),entry}
+});
 function results(q=''){
- const words=normalize(q).split(/\s+/).filter(Boolean);
- const all=(words.length?searchIndex.filter(([name,tag,,,extra])=>words.every(w=>normalize([name,tag,extra].join(' ')).includes(w))):searchIndex.slice(0,14));
+ const query=normalize(q),words=query.split(/\s+/).filter(Boolean),direct=[],exact=[],more=[];
+ if(words.length)searchKeys.forEach(({text,names,entry},i)=>{
+  if(words.every(w=>text.includes(w)))(names.includes(query)?(entry?direct:exact):more).push(searchIndex[i])
+ });
+ const all=words.length?direct.concat(exact,more):searchIndex.slice(0,14);
  $('#results').innerHTML=all.slice(0,40).map(([n,t,a,i])=>'<button data-action="'+a+'">'+i+'<span>'+esc(n)+'<small>'+esc(t)+'</small></span></button>').join('')+(all.length>40?'<small>Показаны первые 40 результатов. Уточни запрос.</small>':'')||'<p class="empty">Ничего не найдено. Попробуй часть названия или ID.</p>';
 }
 function search(){
- openDialog('Поиск по гайду','<label class="searchbox">'+ic('search')+'<input autocomplete="off" type="search" aria-label="Поиск по гайду" id="query" placeholder="Предмет, игрок, талант или босс"></label><div id="results"></div>','searchdialog');
+ openDialog('Поиск по гайду','<label class="searchbox">'+ic('search')+'<input autocomplete="off" type="search" aria-label="Поиск по гайду" id="query" placeholder="Название RU / EN, ID или ник"></label><div id="results"></div>','searchdialog');
  results();$('#query').focus()
 }
 function jump(id){
@@ -310,6 +321,7 @@ function selectAction(el){
  case 'tree':tree=v;keepPosition(el,()=>$('#treeHost').innerHTML=treeView(current()));break;
  case 'node':{const node=[...trees.class,...trees.spec,...(trees.harmony||[]),...(trees.conduit||[]),...(trees.shadopan||[])].find(n=>n.id===+v);spellInfo(node.type==='tiered'?node.spells.slice(0,1):node.spells,node);break}
  case 'spell':spellInfo([+v]);break;
+ case 'reference':guideReferences?.show(v,i);break;
  case 'copybuild':copyText(current().code,'Код билда скопирован');break;
  case 'share':{const url=new URL(location.href);url.hash='build-'+current().id;copyText(url.href,'Ссылка на билд скопирована');break}
  case 'fight':fight=Number(v);keepPosition(el,renderFights);break;
@@ -322,8 +334,8 @@ function selectAction(el){
  const b=$('[data-action="own:'+id+'"]');if(b){window.scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'});b.focus({preventScroll:true})}else if(!$('#gearBody .grow:not(.th)'))$('.filters').scrollIntoView({block:'center'});
  break}
  case 'item':copyText(itemIndex.get(+v).name,'Название скопировано');break;
- case 'expand':limit=50;renderRanking();break;
- case 'collapse':limit=5;renderRanking();jump('players');break;
+ case 'expand':limit=50;renderRanking();($$('#ranking button.prow')[5]||$('#ranking [data-action="collapse"]'))?.focus();break;
+ case 'collapse':limit=5;renderRanking();jump('players');$('#playerQuery')?.focus({preventScroll:true});break;
  case 'player':playerInfo(getPlayer(v));break;
  case 'pcopy':copyText(getPlayer(v).code,'Код скопирован');break;
  case 'macro':copyText(macroText(macros[+v]),'Макрос скопирован');break;
@@ -369,10 +381,10 @@ document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');
 function navUpdate(){
  const cur=$$('main section[id]').filter(x=>x.getBoundingClientRect().top<=135).pop()?.id||'overview';
  const to=window.scrollY+innerHeight>=document.documentElement.scrollHeight-4?'sources':cur;
- const a=$('.desk>a[href="#'+to+'"]')||$('.desk .opener');
+ const a=to==='character'&&$('.enterChar').offsetWidth?null:$('.desk>a[href="#'+to+'"]')||$('.desk .opener');
  $$('.desk [aria-current]').forEach(x=>{if(x!==a)x.removeAttribute('aria-current')});
- a.setAttribute('aria-current','location');
- $('#current').textContent=to==='patch'?'12.2 PTR':'12.1.7';$('.live').classList.toggle('ptr',to==='patch')
+ a?.setAttribute('aria-current','location');
+ $('#current').textContent=to==='patch'?'12.2 PTR':'12.1.7';$('.live').classList.toggle('ptr',to==='patch');$('.patch.opener').setAttribute('aria-label',$('#current').textContent+' · Версии игры')
 }
 let tick=false;
 window.addEventListener('scroll',()=>{$('#hover').hidden=true;if(!tick)requestAnimationFrame(()=>{navUpdate();tick=false});tick=true},{passive:true});

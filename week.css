@@ -1,0 +1,120 @@
+.monk-week {
+  margin-block: 26px 20px;
+  padding: clamp(14px, 2.3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.monk-week :where(div, details, select, label, input, span, fieldset) {min-width:0}
+.monk-week .wk-head, .monk-week .wk-meter>div:first-child, .monk-week .wk-links {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 20px;
+}
+.monk-week .wk-head {justify-content:space-between;margin-bottom:16px}
+.monk-week .wk-head h3 {
+  font:var(--shape,normal) var(--weight,700) clamp(1.45rem,2.1vw,1.9rem)/1.15 var(--face,var(--serif));
+  letter-spacing:-.02em;
+  margin:0;
+}
+.monk-week .wk-head>span, .monk-week .wk-status, .monk-week .wk-fields>label,
+.monk-week .wk-meter span, .monk-week .wk-muted {color:var(--muted);font-size:.875rem;line-height:1.55}
+.monk-week .wk-fields {display:grid;grid-template-columns: minmax(9rem,.8fr) 1fr 1.1fr 1.8fr;gap:12px}
+.monk-week .wk-fields>label {display:grid;gap:6px}
+.monk-week :is(select,input[type=number]) {
+  width:100%;
+  max-width:100%;
+  height:44px;
+  padding-left:12px;
+  font:600 1rem Manrope,sans-serif;
+  color:var(--ink);
+  background-color:var(--deep);
+  border-radius:7px;
+  border:1px solid color-mix(in srgb,var(--muted) 45%,var(--line));
+  text-overflow:ellipsis;
+}
+.monk-week input[type=number] {padding-right:7px}
+.monk-week :is(select,input,button):hover {border-color:var(--jade)}
+.monk-week .wk-manual {margin:10px 0;padding:0;border:0;background:none}
+.monk-week .wk-manual>summary {
+  color:var(--jade);
+  justify-content:flex-start;
+  gap:9px;
+  padding:10px 0;
+  font-size:.94rem;
+}
+.monk-week .wk-manualbody {padding:16px;background:var(--deep);border-radius:8px}
+.monk-week .wk-muted {margin:12px 0 0}
+.monk-week .wk-muted:first-child {margin:0}
+.monk-week .wk-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:15px}
+.monk-week fieldset {border:0;margin:0;padding:0}
+.monk-week legend {font-size:.95rem;color:var(--gold);font-weight:700;margin-bottom:5px;padding:0;max-width:100%}
+.monk-week fieldset label {display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.92rem;padding:5px 0;min-height:36px}
+.monk-week fieldset label:hover,.monk-week fieldset input:checked+span {color:var(--jade)}
+.monk-week fieldset input {flex-shrink:0}
+.monk-week .wk-time {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);align-items:end}
+.monk-week .wk-time button, .monk-week .wk-mark {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid var(--line);
+  font-size:.875rem;
+  font-weight:650;
+  min-height:40px;
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:7px;
+}
+.monk-week .wk-time button:hover, .monk-week .wk-mark:hover {color:var(--jade);border-color:var(--jade)}
+.monk-week .wk-time button {justify-self:start;min-height:44px}
+.monk-week .wk-time button[disabled] {cursor:default;color:var(--muted);border-color:var(--line)}
+.monk-week .wk-time [data-yes] {color:var(--gold)}
+.monk-week .wk-meter {margin-block:14px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.monk-week .wk-meter b {color:var(--jade);margin-right:auto}
+.monk-week .wk-track {margin-top:10px;height:7px;border-radius:4px;overflow:hidden;background:var(--line);display:flex}
+.monk-week .wk-track i {background:var(--gold)}
+.monk-week .wk-track b {background:var(--jade)}
+.monk-week .wk-row {display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:start;padding-block:10px}
+.monk-week .wk-row+.wk-row {border-top:1px solid var(--line)}
+.monk-week .wk-row details {background:none;border:0;border-radius:0;margin:0;padding:0}
+.monk-week .wk-index {font-weight:700;font-variant-numeric:tabular-nums;color:var(--jade);padding-top:6px}
+.monk-week .wk-mark {margin-top:5px}
+.monk-week .wk-mark svg {color:var(--jade);width:16px;height:16px}
+.monk-week .wk-row summary {padding:5px 0 9px;justify-content:space-between}
+.monk-week .wk-row summary>.ic {flex-shrink:0}
+.monk-week .wk-row summary strong {display:block;font-size:1.07rem;line-height:1.4;margin-block:3px}
+.monk-week .wk-row summary small {color:var(--gold);font-size:.855rem}
+.monk-week .wk-slots {color:var(--muted);font-size:.92rem;font-weight:500;display:block}
+.monk-week .wk-loot {font-size:.91rem;line-height:1.6;margin:1px 0 12px}
+.monk-week .wk-loot>div+div {margin-top:5px}
+.monk-week .wk-advice {padding:14px 16px;margin-block:6px 10px;background:var(--deep);border-radius:7px;font-size:.94rem}
+.monk-week .wk-advice p {margin:10px 0;font-size:inherit;color:var(--text)}
+.monk-week .wk-status {border-top:1px solid var(--line);padding-top:10px}
+.monk-week .wk-status>div+div {margin-top:5px}
+.monk-week .wk-links {gap:6px 16px;font-size:.9rem}
+.monk-week .wk-message {color:var(--gold);font-size:.95rem;margin-bottom:12px}
+.monk-week .wk-foot {padding-top:15px;border-top:1px solid var(--line)}
+@container (max-width:800px) {
+  .monk-week .wk-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monk-week .wk-time>button, .monk-week .wk-time>span {grid-column:1/-1}
+  .monk-week .wk-row {grid-template-columns:1fr auto;gap:3px 12px}
+  .monk-week .wk-index {display:none}
+}
+@container (max-width:560px) {
+  .monk-week .wk-fields, .monk-week .wk-grid, .monk-week .wk-row {grid-template-columns:minmax(0,1fr)}
+  .monk-week .wk-head {gap:7px}
+  .monk-week .wk-row {padding:10px 0 18px}
+  .monk-week .wk-mark {margin-top:0;min-height:44px}
+  .monk-week .wk-manualbody, .monk-week .wk-advice {padding:12px}
+  .monk-week .wk-meter b {width:100%}
+  .monk-week fieldset label {min-height:44px}
+  .monk-week .wk-fields>label {gap:3px}
+}
+.monk-week .wk-check {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.monk-week .wk-repeat {display:inline-flex;align-items:center;gap:10px;color:var(--jade);font-weight:650;font-size:.94rem}
+.monk-week .wk-repeat button {font-size:1.15rem;border:1px solid var(--line);border-radius:7px;min-width:40px;height:40px}
+.monk-week .wk-repeat button:hover {border-color:var(--jade)}
