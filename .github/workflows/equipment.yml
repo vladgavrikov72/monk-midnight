@@ -1,0 +1,48 @@
+name: Monk daily equipment
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * *'
+permissions: {}
+concurrency:
+  group: monk-private-refresh
+  cancel-in-progress: false
+jobs:
+  profiles:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Refresh due public profiles on Monk without sending names to GitHub
+        env:
+          REFRESH_SECRET: ${{ secrets.MONK_REFRESH_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          token = os.environ['REFRESH_SECRET'].strip()
+          assert len(token) >= 32
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect)
+          elapsed = time.monotonic()
+          while True:
+              req = urllib.request.Request('https://monk-midnight-api.onrender.com/v1/tick',
+                         data=b'', headers={'Authorization': 'Bearer ' + token}, method='POST')
+              for attempt in range(3):
+                  try:
+                      with client.open(req, timeout=110) as res:
+                          result = json.load(res)
+                      break
+                  except (urllib.error.URLError, TimeoutError):
+                      if attempt == 2:
+                          raise SystemExit('Monk server unavailable')
+                      time.sleep(20)
+              if result.get('more') is False:
+                  print('Daily profile batch finished')
+                  break
+              delay = max(1, int(result.get('retryAfter', 1)))
+              if time.monotonic()-elapsed+delay>1020:
+                  raise SystemExit('Profile batch deferred by upstream limit')
+              time.sleep(delay)
+          PY
