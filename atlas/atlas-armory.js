@@ -350,7 +350,7 @@ window.AtlasArmory=(()=>{
    stats('raid',kind?kind[1]:'Рейды',progress,top?raidName(top[0]):'Нет прогресса')+'</div></div>'+
    '<div class="aaTools">'+btn('refresh','Обновить','refresh')+btn('search','Другой персонаж','search')+(pinned?btn('forget','Забыть','x'):btn('save','Запомнить','user'))+
    '<span>Проверено '+esc(when(at))+(when(data.gear?.updated_at)?' · Экипировка от '+esc(when(data.gear.updated_at)):'')+'</span></div></div>'+
-   '<div class="aaTabs" role="tablist" aria-label="Разделы персонажа">'+tabs.map(([key,i,name])=>'<button type="button" role="tab" id="aaTab-'+key+'" data-aa-target="'+key+'" aria-controls="aaPanel-'+key+'" aria-selected="'+(key==='gear')+'" tabindex="'+(key==='gear'?0:-1)+'">'+icon(i)+name+'</button>').join('')+'</div>'+
+   (p.spec?'<div class="de-dock"><a href="#plan/'+p.spec.cls+'/'+p.spec.id+'">План развития</a><a href="#farm/'+p.spec.cls+'/'+p.spec.id+'">Что фармить</a><a href="#review/'+p.spec.cls+'/'+p.spec.id+'">Разбор боя</a></div>':'')+'<div class="aaTabs" role="tablist" aria-label="Разделы персонажа">'+tabs.map(([key,i,name])=>'<button type="button" role="tab" id="aaTab-'+key+'" data-aa-target="'+key+'" aria-controls="aaPanel-'+key+'" aria-selected="'+(key==='gear')+'" tabindex="'+(key==='gear'?0:-1)+'">'+icon(i)+name+'</button>').join('')+'</div>'+
    [equipment(p),keys(p),raidProgress(p),logInfo(p)].map((s,i)=>'<div id="aaPanel-'+tabs[i][0]+'" class="aaPane" role="tabpanel" aria-labelledby="aaTab-'+tabs[i][0]+'" '+(i?'hidden':'')+'>'+(i?'':'<div id="aaVerify" class="aaVerify"><span role="status">Сверяем предметы с Blizzard…</span></div><div id="aaGearBody">')+s+(i?'':'</div>')+'</div>').join('')+
    '<div class="aaFoot"><div>'+out(p.wow,'Профиль Blizzard')+out(p.rio,'Raider.IO')+out(p.wcl,'Warcraft Logs')+'</div><span>'+(pinned?'Обновление при открытии раз в 24 часа':'Разовый просмотр')+'</span></div>'
  }
@@ -609,6 +609,11 @@ window.AtlasArmory=(()=>{
     }
     if(!active()||request!==ctl)return;
     const unpinned=pin&&!write(record);retry=0;
+    const picked=pin&&!unpinned&&!refresh&&project(record.data,record.q)?.spec;
+    if(picked&&typeof setStore==='function'){
+     const key=picked.cls+'/'+picked.id;
+     setStore('desk-spec',key);setStore('use-import-'+key,false);
+    }
     open(record,!refresh,refresh);
     if(unpinned)message('Профиль открыт один раз. Браузер заблокировал сохранение.',true);
     else if(refresh)message('Профиль обновлён.')
@@ -675,5 +680,5 @@ window.AtlasArmory=(()=>{
   },{signal});
   const previous=stored();if(previous)open(previous);else find(true)
  }
- return {render,mount,unmount}
+ return {render,mount,unmount,stored,project}
 })();

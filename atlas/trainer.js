@@ -5,7 +5,7 @@ const uniq=a=>[...new Set(a.filter(Boolean))], clamp=(n,a,b)=>Math.max(a,Math.mi
 const fmt=n=>(Math.round(n*10)/10).toLocaleString('ru-RU'), copy=s=>JSON.parse(JSON.stringify(s));
 const esc=x=>String(x??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const situations={single:'Одна цель',two:'Две цели',three:'Три цели',pack:'Группа',focus:'Смена цели',wave:'Новая волна',move:'Движение',danger:'Угроза'};
-const lessons={full:'От старта до развилки',open:'Только старт',cycle:'Приоритеты',limit:'Проверка порога',proc:'Срабатывания',role:'Задача роли',change:'Смена обстановки',miss:'Разобрать ошибку'};
+const lessons={full:'Полная тренировка',live:'Реакция в бою',talent:'Знание талантов',kick:'Прерывания и движение',cost:'Цена способностей',timer:'Восстановление',open:'Только старт',cycle:'Приоритеты',limit:'Проверка порога',proc:'Срабатывания',role:'Задача роли',change:'Смена обстановки',miss:'Разобрать ошибку'};
 const targets={main:'Главный враг',new:'Вторая цель',tank:'Танк',ally:'Союзник',partner:'Второй боец',self:'Ты',group:'Группа'};
 const special=['Сблизиться','Сменить цель','Дождаться ресурса','Отойти','Вернуть питомца','Подвести питомца','Дождаться остановки'];
 const healEnemy=/^((Слово Тьмы|Слово Света: Наказание)|Удар (порыва|восходящего)|Антимагия|Священный огонь|Выброс лавы|Взрыв разума|Исповедь|Пронизывающий ветер|Лунный огонь|Правосудие|Вспышка Бездны|Живой жар|Огненное дыхание)/;
@@ -212,7 +212,7 @@ function authored(key,mode,scenario){
 function session(k,lesson='full',chosen=-1,override){
  const deck=override||frames(k,lesson,chosen);
  const log=[],snapshots=[],meterLog=[];
- let z={t:0,i:-1,cd:{},stats:{ok:0,errors:0,targets:0,late:0,proc:0,lost:0,idle:0,interrupted:0},done:false,paused:false};
+ let z={t:0,i:-1,cd:{},stats:{ok:0,errors:0,targets:0,late:0,proc:0,kicks:0,moves:0,lost:0,idle:0,interrupted:0},done:false,paused:false};
  const card=()=>deck[z.i],spec=n=>k.stats[n]||{cast:0,cd:0,gcd:0,charges:1};
  function ready(n){
   const u=spec(n),arr=(z.cd[n]||[]).filter(t=>t>z.t+.0001);
@@ -224,7 +224,7 @@ function session(k,lesson='full',chosen=-1,override){
   arr.push((arr.at(-1)||z.t)+m.cd);z.cd[n]=arr;
  }
  function note(ok,action,detail,i=z.i){
-  log.push({time:z.t,ok,action,detail,i,target:z.target,kind:deck[i]?.kind});
+  log.push({time:z.t,ok,action,detail,i,target:z.target,kind:deck[i]?.kind,delay:Math.max(0,z.t-z.start)});
   z.msg={ok,action,detail};
  }
  function next(){
@@ -236,7 +236,9 @@ function session(k,lesson='full',chosen=-1,override){
   z.start=z.t;z.hit=false;z.motion=!!c.motion;z.dead=c.dead||'';z.activeTarget=c.target;
   z.vanishAt=null;z.petAway=c.petAway||false;z.out=c.out||'';
   z.target=c.target==='new'?'main':c.target==='partner'?'ally':c.target;
-  z.meter=c.meter?copy(c.meter):null;z.life=copy(c.life||{});
+  const previousMeter=z.meter;
+  z.meter=c.meter?copy(c.meter):null;
+  if(c.linkBudget&&previousMeter?.metric===z.meter?.metric&&previousMeter.val===z.meter.max)z.meter.val=previousMeter.val;z.life=copy(c.life||{});
   if(c.opening&&k.s.role==='support'&&c.act==='Предвидение'&&deck[z.i-1]?.act===c.act)z.activeTarget=z.target='partner';
   z.gainAt=c.incoming?z.t+c.incoming.after:null;
   z.expires=c.limit?z.t+c.limit:null;
@@ -266,7 +268,7 @@ function session(k,lesson='full',chosen=-1,override){
    z.stats.interrupted++;z.stats.targets++;z.stats.errors++;
    note(false,p.act,'Цель исчезла до завершения. Выбери живую цель и начни заново.');return;
   }
-  use(p.act);
+  if(!c.quiz&&!training.includes(p.act))use(p.act);
   if(c.effects&&p.act!==a.act&&z.effects.some(e=>e.act===p.act)){
    z.effects=z.effects.filter(e=>e.act!==p.act);
   }
@@ -284,11 +286,13 @@ function session(k,lesson='full',chosen=-1,override){
   const m=z.meter;let result='';
   if(m){
    const before=m.initial??m.val;loseResource((p.act===c.alt?c.altGain||0:m.gain||0)-(m.price||0));if(z.gainAt){z.t=z.gainAt;z.gainAt=null;loseResource(c.incoming.amount)}
-   if(before!==m.val)result=' '+m.metric+' '+fmt(before)+' → '+fmt(m.val)+'.';
+   if(before!==m.val)result=' '+m.metric+' '+amount(before)+' → '+amount(m.val)+'.';
    meterLog.push({index:z.i,before,after:m.val});
   }
   if(p.act==='Подвести питомца')z.petAway=false;
-  if(c.urgent){
+  if(c.event==='interrupt'&&p.act!==request)z.stats.kicks++;
+  if(c.motion)z.stats.moves++;
+  if(c.urgent&&!c.event){
    const t=p.target==='main'?'self':p.target;
    for(const name of Object.keys(z.life))if(t===name||t==='group'||c.urgent==='Урон по группе')z.life[name]=clamp(z.life[name]+28,0,100);
    result+=' Учебное здоровье после помощи '+Object.values(z.life).join(' / ')+'%.';
@@ -311,6 +315,11 @@ function session(k,lesson='full',chosen=-1,override){
     z.expires=null;z.hit=true;
     if(c.urgent){
      z.stats.late++;
+     if(c.event){
+      z.stats.errors++;
+      note(false,c.urgent,'Окно ответа закрылось. '+c.why);
+      next();continue;
+     }
      for(const name of Object.keys(z.life))z.life[name]=Math.max(1,z.life[name]-18);
      note(false,c.urgent,'Защита или помощь задержана. Удар прошёл. '+c.why);
     }
@@ -328,15 +337,19 @@ function session(k,lesson='full',chosen=-1,override){
  function play(act,auto=true){
   if(z.done||z.paused||z.cast)return;
   const c=card(),a=expected(),m={...spec(act)};
-  if(special.includes(act))m.gcd=1;
+  if(c.quiz){m.gcd=0;m.cast=0}
+  if(training.includes(act))m.gcd=.5;
+  if(c.budget===act&&z.meter&&z.meter.val<z.meter.max){
+   z.stats.errors++;note(false,act,'Недостаточно ресурса. Нужно '+costLabel(m.cost)+'. Сначала дождись пополнения.');return;
+  }
   if((c.effect&&/Пробуждение Света|Дрожащий воздух|Ледяные пальцы|Гипертермия|Сердце демона|Полоса везения|На изготовку|Живенькое оживление/.test(c.effect))||(c.threshold&&['mage/fire','warlock/demonology','shaman/enhancement'].includes(k.key)))m.cast=0;
-  if(act===a.act&&ready(act).wait>0){note(false,act,'Идёт восстановление. Подожди '+fmt(ready(act).wait)+' сек.');return}
+  if(act===a.act&&ready(act).wait>0){z.stats.errors++;note(false,act,'Идёт восстановление. Подожди '+fmt(ready(act).wait)+' сек.');return}
   const mismatched=z.target!==a.target;
   if((mismatched&&!(c.permitOld&&z.target==='main'&&!z.dead&&act===a.act))||z.target===z.out||z.target===z.dead){
    z.stats.targets++;z.stats.errors++;
    note(false,act,(z.target===z.out?'Получатель вне радиуса. ':z.target===z.dead?'Цель недоступна. ':'Неверная цель. ')+'Выбери «'+targets[a.target]+'».');return;
   }
-  if(ready(act).wait){note(false,act,'Нет готового заряда. Проверь оставшееся время.');return}
+  if(ready(act).wait){z.stats.errors++;note(false,act,'Нет готового заряда. Проверь оставшееся время.');return}
   if(z.motion&&act!==a.act){z.stats.errors++;if(m.cast)z.stats.interrupted++;note(false,act,'Потеря позиции. Сначала заверши перемещение, затем вернись к очереди.');return}
   const duration=Math.max(m.cast,m.gcd,.2);
   if(c.incoming&&act===a.act&&z.gainAt&&z.meter){
@@ -360,70 +373,312 @@ function session(k,lesson='full',chosen=-1,override){
  function choices(){
   if(z.done)return [];
   const c=card(),a=expected(),code=k.key+z.i+k.mode+c.kind;
-  const options=uniq([a.act,a.alt,...(c.pair||[]),...z.effects.map(e=>e.act),...k.pool.slice().sort((x,y)=>seed(x+code)-seed(y+code))]).slice(0,5);
+  if(c.quiz)return c.options.slice().sort((x,y)=>seed(code+x)-seed(code+y));
+  const options=uniq([a.act,a.alt,...(c.pair||[]),...(c.event?[k.kick?.name,request,hold,dodge]:[]),...z.effects.map(e=>e.act),...k.pool.slice().sort((x,y)=>seed(x+code)-seed(y+code))]).slice(0,5);
   return options.sort((x,y)=>seed(code+x)-seed(code+y));
  }
  next();
  return {get state(){return z},deck,card,log,play,tick,interrupt,expected,choices,ready,replay,select,meterLog,pause(v){z.paused=!!v}};
 }
+// Lookup against the actual selected nodes. Normal spells can be baseline, replacements
+// and some proc actions are recorded outside the trees in the client spellbook.
+const compact=n=>String(n||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
+const modes={raid:'Рейд',keys:'Ключи М+'}, types={r:'Рейд',k:'Ключи М+',b:'Рейд и М+',d:'Вылазки'};
+const school=[6552,96231,147362,187707,1766,15487,57994,2139,116705,78675,106839,47528,183752,351338];
+const request='Передать прерывание', dodge='Выйти из зоны', hold='Удержать прерывание', recover='Дождаться ресурса';
+const training=[...special,request,dodge,hold];
+const branchName={class:'Класс',hero:'Герой',spec:'Специализация'};
+function rowMode(v,current){return v.mode==='r'?'raid':v.mode==='k'||v.mode==='d'?'keys':current}
+function profiles(d,rows,m){
+ const all=host.AtlasLoadouts[d.key],result=[],seen=new Set();
+ const collect=v=>{
+  if(seen.has(v.code))return;
+  const full=host.AtlasTree.fullBuild(d,v.code),ids=new Set(Array.from(full.all.values(),e=>e.id));
+  const hero=d.heroes[full.hero]?.name||d.heroes[full.hero];
+  const mode=rowMode(v,m);
+  const title=(v.base?modes[mode]+' · основной':types[v.mode])+' · '+v.title;
+  if(!v.base&&(!ids.has(v.spell)||!d.book[v.spell]))throw Error('Не найден акцент сборки '+v.title);
+  result.push({...v,title,ids,hero:typeof hero==='string'?hero:v.hero,format:mode,full});
+  seen.add(v.code);
+ };
+ for(const md of [m,m==='raid'?'keys':'raid'])collect({...all[md],mode:md==='raid'?'r':'k',base:true});
+ for(const v of rows)try{collect(v)}catch{}
+ return result;
+}
+function adapted(ctx,v){
+ const d=ctx.volume,m=v.format,scenario=ctx.scenario,key=d.key;
+ const ref=d.guide[m],all=Object.values(d.book),byName=new Map(),available=a=>!a.node||v.ids.has(a.id);
+ const score=a=>100*available(a)+20*!a.passive+8*!!a.featured+4*!!a.modes?.includes(m)+2*v.ids.has(a.id);
+ for(const a of all.slice().sort((x,y)=>score(x)-score(y)))byName.set(compact(a.name),a);
+ for(const [name,id] of Object.entries(d.aliases||{}))if(d.book[id]&&available(d.book[id]))byName.set(name,d.book[id]);
+ let kick=all.find(a=>school.includes(a.id)&&available(a));
+ if(!kick&&ctx.s.cls==='demon-hunter')kick={name:'Прерывание',cast:0,cd:15,gcd:0,desc:'Прерви отмеченное заклинание противника.'};
+ if(!kick&&ctx.s.cls==='warlock'){
+  // The exercise specifies the active pet. A demonologist without a Felguard talent uses a Felhunter.
+  const guard=all.some(a=>a.name==='Призыв стража Скверны'&&available(a)&&!a.passive);
+  kick={name:guard?'Бросок топора':'Запрет чар',cast:0,gcd:0,pet:guard?'Страж Скверны':'Охотник Скверны',desc:'Команда активному демону. В этом эпизоде он уже призван и в радиусе.'};
+ }
+ if(kick)byName.set(compact(kick.name),kick);
+ const spells=n=>byName.get(compact(n)),ok=n=>!spells(n)||available(spells(n));
+ const allowed=n=>ok(n)&&!spells(n)?.passive;
+ const patch=d.changes?.[m]?.[scenario]||{},raw=[];
+ for(let i=0;i<=ref.rules.length;i++){
+  for(const [pos,...line] of patch.add||[])if(pos===i)raw.push(line);
+  if(ref.rules[i]&&!patch.skip?.includes(i))raw.push(ref.rules[i]);
+ }
+ const rules=raw.filter(t=>allowed(t[1]));
+ if(!rules.length)rules.push(...ref.rules.filter(t=>allowed(t[1])));
+ const procs=d.guide.procs.filter(t=>(!t[4]||t[4]===m)&&allowed(t[2])&&ok(t[0]));
+ const open=ref.open.filter(allowed);
+ const b={...ref,open,plan:v.base?ref.plan:v.note,rules:ref.rules.filter(t=>allowed(t[1]))};
+ const shape={...ctx,mode:m,rules,procs,data:{...d.guide,[m]:b},spells:n=>ok(n)?spells(n):undefined};
+ const k=kit(shape);
+ k.variant=v;k.round=0;k.d=d;k.lookup=spells;k.kick=kick;
+ k.links={rules:k.rules.map(t=>raw.findIndex(a=>a[0]===t[0])+1),procs:k.procs.map(t=>d.guide.procs.filter(a=>!a[4]||a[4]===m).indexOf(t))};
+ k.pool=k.pool.filter(allowed);
+ const selected=Array.from(v.full.all.values()).map(a=>({...d.book[a.id],group:a.group,rank:a.rank}));
+ const refID=host.AtlasLoadouts[key][m].code,other=host.AtlasLoadouts[key][m==='raid'?'keys':'raid'].code;
+ const compare=host.AtlasTree.fullBuild(d,v.base?other:refID);
+ const prior=new Set(Array.from(compare.all.values(),r=>r.id));
+ k.unique=selected.filter(a=>!prior.has(a.id));
+ k.selected=selected;
+ k.missing=ref.open.length-open.length+raw.length-rules.length;
+ const actions=k.unique.filter(a=>!a.passive&&available(a));
+ const extras=[...actions.map(a=>a.name),kick?.name].filter(Boolean);
+ k.pool=uniq([...k.pool,...extras]);
+ for(const n of extras)k.stats[n]=meta(shape,n);
+ k.bands=k.bands.filter(t=>[t.high[0],t.low[0]].every(n=>training.includes(n)||k.pool.includes(n)));
+ if(!v.base&&v.hero!==host.AtlasLoadouts[key][m].hero){
+  // Strategy thresholds can depend on hero modifiers. Only use direct costs for this case.
+  k.bands=[];
+ }
+ if(!k.rules.length||!k.pool.length)throw Error('В текущем билде нет доступных правил.');
+ return k;
+}
+const amount=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:4});
+function costLabel(str){
+ return String(str||'').replace(/^(\d+(?:\.\d+)?)(%?) (.*)$/,(_,n,u,r)=>amount(+n)+u+' '+(r==='осколков душ'?+n===1?'осколок души':+n<=4?'осколка души':r:r==='рун'?+n===1?'руна':+n<=4?'руны':'рун':r)).replace('1 приёмов в серии','1 приём в серии');
+}
+function additions(k){
+ const {d,variant:v,selected,unique,kick,stats}=k;
+ const trainingCards=[];
+ const priorities=[d.book[v.spell],...unique.filter(a=>a.group==='hero'),...unique,...selected.filter(a=>a.group==='hero'),...selected.filter(a=>a.group==='spec')].filter(Boolean);
+ const seen=new Set(),taken=new Set(selected.map(a=>compact(a.name)));
+ for(const a of priorities){
+  if(seen.has(a.id)||!a.desc||!a.name)continue;
+  const node=d.nodes[a.node],group=node?.[0]||a.group;
+  if(!branchName[group])continue;
+  const others=Object.values(d.book).filter(p=>p.node&&d.nodes[p.node]?.[0]===group&&!taken.has(compact(p.name))&&p.passive===a.passive);
+  const distract=others.length>=2?others:Object.values(d.book).filter(p=>p.node&&!taken.has(compact(p.name))&&p.passive===a.passive);
+  const names=uniq(distract.map(b=>b.name)).sort((u,w)=>seed(v.code+u)-seed(v.code+w)).slice(0,3);
+  if(!names.length)continue;
+  seen.add(a.id);
+  const type=a.passive?'пассивный талант':'активный талант';
+  const desc=a.desc.replaceAll('«'+a.name+'»','этот талант').replaceAll(a.name,'Этот талант');
+  trainingCards.push({kind:'Таланты · '+branchName[group],cue:'Какой '+type+' выбран в сборке? '+desc,act:a.name,target:'self',quiz:true,options:[a.name,...names],why:(a.passive?'Эффект действует пассивно. Отдельная кнопка не нужна. ':'Способность входит в выбранную сборку. ')+(a.id===v.spell?v.note:a.desc)});
+  if(trainingCards.length===3)break;
+ }
+ const assigned=kick?.name||request;
+ const ally='В этом упражнении личное прерывание недоступно. Назначь напарника заранее и убедись, что он готов.';
+ const inter=[
+  {kind:'Опасное заклинание',cue:(kick?.pet?'Активен «'+kick.pet+'». ':'')+'Второй враг читает прерываемое групповое заклинание. '+(kick?'Твоя очередь прерывать. Враг в радиусе.':'Союзник свободен. У тебя нет доступной кнопки срыва.'),act:assigned,why:kick?'Проверь, кто читает заклинание. Сбей его до окончания полосы. '+kick.desc:ally,target:'new',urgent:'Заклинание врага',event:'interrupt',limit:5,focus:true},
+  {kind:'Следующий противник',cue:kick?'Сразу после первого срыва заклинание начинает главный враг. Ты уже использовал прерывание, напарник готов.':'Главного противника уже прерывает напарник. Опасной зоны нет. Сохрани оставшиеся средства контроля.',act:kick?request:hold,why:kick?'Второй срыв поручаем напарнику и не тратим лишний контроль.':'Не дублируй действие напарника. Следи за следующим врагом.',target:'main',urgent:'Второй каст',event:'assist',limit:4,follow:true},
+  {kind:'Движение',cue:'Враг готовит непрерываемый удар по отмеченной области под тобой. Безопасное место рядом.',act:dodge,why:'У этого удара нет окна прерывания. Сначала выйди за границу опасной области.',target:'self',motion:true,event:'move',urgent:'Удар по области',limit:4,follow:true}
+ ];
+ const prices=[];
+ for(const n of k.pool.slice().sort((a,b)=>Number(/маны/.test(stats[a]?.cost))-Number(/маны/.test(stats[b]?.cost)))){
+  const u=stats[n]||{},x=/^(\d+(?:\.\d+)?)(%?) ([а-яА-ЯёЁ ]+)$/.exec(u.cost||'');
+  if(!x||!+x[1]||+x[1]>100||/приём|серии/.test(x[3]))continue;
+  const price=+x[1],unit=x[2],resource=x[3],text=costLabel(u.cost);
+  const metric=({'безумия':'Безумие','осколков душ':'Осколки души','астральной силы':'Астральная сила','ци':'Ци','маны':'Мана',рун:'Руны',ярости:'Ярость',энергии:'Энергия',концентрации:'Концентрация','энергии Света':'Энергия Света','базовой маны':'Доля базовой маны','силы рун':'Сила рун','осколков души':'Осколки души','осколка души':'Осколки души','гнева':'Гнев','астральной мощи':'Астральная мощь','сущности':'Сущность'})[resource]||'Запас · '+resource;
+  const goal='«'+n+'»',target=targetOf(n,k.s);
+  const cue='Проверь базовую цену '+goal+' без скидок и бесплатных эффектов. Нужно '+text+'. Другие действия не назначены.';
+  const start=unit?price*.5:Math.floor(price*.5);
+  prices.push({kind:'Бюджет на действие',cue,act:recover,target,meter:{metric,val:start,max:price,unit,gain:price-start},pair:[recover,n],budget:n,why:'Запаса мало. Дождись заданного сценарием пополнения и проверь цену ещё раз.'},
+   {kind:'Расход',linkBudget:true,follow:true,cue:'Запас пополнен до цены '+goal+'. Примени способность один раз. В этом примере цель и условия уже подготовлены.',act:n,target,meter:{metric,val:price,max:price,unit,price},pair:[recover,n],budget:n,why:'Цена по карточке составляет '+text+'. Шкала показывает сумму на одно действие.'});
+  if(prices.length>=6)break;
+ }
+ const cd=k.pool.filter(n=>stats[n]?.cd>0&&stats[n].charges===1).sort((a,b)=>stats[a].cd-stats[b].cd).find(n=>n!==kick?.name&&stats[n].cd>Math.max(stats[n].cast,stats[n].gcd)+1);
+ let timers=[];
+ if(cd){
+  const u=stats[cd],target=targetOf(cd,k.s);
+  timers=[{kind:'Восстановление',cue:'В условиях упражнения «'+cd+'» доступно. Цель и ресурс подготовлены. Запусти восстановление.',act:cd,target,why:'Базовое восстановление по карточке — '+fmt(u.cd)+' с. Следи за таймером.'},
+   {kind:'Повторное применение',cue:'Повтори «'+cd+'» после восстановления. Используй «Дождаться готовности», чтобы пропустить ожидание.',act:cd,target,follow:true,why:'Не трать нажатия до возврата кнопки. Учебная задача изолирует таймер, ресурс и цель подготовлены.'}];
+ }
+ return {talent:trainingCards,kick:inter,cost:prices,timer:timers};
+}
+function practiceDeck(k,lesson,chosen=-1){
+ const spec=k.extras||(k.extras=additions(k));
+ if(spec[lesson])return spec[lesson];
+ if(lesson==='live'){
+  const group=[frames(k,'proc',chosen),frames(k,'role'),frames(k,'cycle'),frames(k,'change'),spec.cost];
+  const round=(pool,i)=>pool[(k.round+i)%pool.length];
+  const events=[round(group[2],0),round(group[0],1),...spec.kick,round(group[1],0),round(group[2],1),round(group[3],0),...spec.cost.slice(0,2),round(group[0],2),round(group[1],1)];
+  return events.filter(Boolean).map(c=>c.event||c.budget?c:{...c,follow:false,...(!c.effect&&!c.effects&&!c.urgent?{limit:Math.max(7,(k.stats[c.act]?.cast||0)+4),urgent:'Окно решения',event:'choice'}:{})});
+ }
+ const original=frames(k,lesson,chosen);
+ if(lesson==='full')return [...(k.variant.base?[]:spec.talent.slice(0,1)),...original,...spec.kick,...spec.cost.slice(0,2)];
+ return original;
+}
+
 let cleanup=()=>{};
 const keysDefault=['1','2','3','4','5'];
 function combo(ev){
  if(ev.ctrlKey||ev.metaKey||ev.altKey||!/^Key[A-Z]$|^Digit[0-9]$|^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/.test(ev.code))return '';
  return (ev.shiftKey?'Shift+':'')+ev.code.replace(/^Key|^Digit/,'');
 }
-function mount(root,ctx){
- cleanup();if(!root||!ctx?.s)return;
- const k=kit(ctx), {key,s,scenario,data,b,mode}=k;
- const storage='atlas.practice.v10.'+key+'.'+mode;
- let cfg={speed:0,lesson:'full',blind:false,keys:keysDefault.slice(),proc:-1};
+const histKey='atlas.practice.history.v13';
+function attempts(){
  try{
-  const c=JSON.parse(localStorage.getItem(storage)||'{}');
+  const a=JSON.parse(localStorage.getItem(histKey)||'[]');
+  return Array.isArray(a)?a.filter(e=>e&&Number.isFinite(e.at)&&typeof e.key==='string'&&typeof e.title==='string'&&Number.isFinite(e.time)&&Number.isFinite(e.ok)&&Number.isFinite(e.total)&&Number.isFinite(e.errors)).slice(0,80):[];
+ }catch{return []}
+}
+function record(rows){
+ try{localStorage.setItem(histKey,JSON.stringify(rows.slice(0,80)));host.dispatchEvent(new CustomEvent('atlas:practice-history'));return true}catch{return false}
+}
+function pick(st,v){
+ const wanted=rowMode(v,st.mode);
+ st.practiceSelection={code:v.code,mode:wanted};
+ if(wanted!==st.mode)document.querySelector('.cx-tuning [data-cx-mode="'+wanted+'"]')?.click();
+ if(st.section!=='train')document.querySelector('.cx-nav [data-cx-tab="train"]')?.click();
+}
+async function mount(root,st){
+ cleanup();if(!root||!st?.s||!st.volume)return;
+ const d=st.volume,m=st.mode,ctx={...st},selected=st.practiceSelection;
+ let alive=true,offline=false,variants=[];
+ cleanup=()=>{alive=false};
+ root.innerHTML='<div class="apt" role="status">Подготавливаем тренировку…</div>';
+ try{variants=await host.AtlasVariants.load(d)}catch{offline=true}
+ if(!alive||!root.isConnected||st.volume!==d||st.mode!==m)return;
+ try{
+  const list=profiles(d,variants,m);
+  const allowSelection=!ctx.lesson||ctx.lesson==='full'||ctx.lesson==='live';
+  const i=allowSelection&&selected?.mode===m?list.findIndex(x=>x.code===selected.code):-1;
+  if(i<0)delete st.practiceSelection;
+  const ix=Math.max(0,i);
+  const k=adapted(ctx,list[ix]);k.extras=additions(k);
+  build(root,ctx,k,list,ix,offline||list.length<variants.length+2,idx=>{
+   const v=list[idx];if(!v)return;
+   if(v.format!==m){pick(st,v);return}
+   st.practiceSelection={mode:m,code:v.code};
+   delete st.lesson;delete st.which;
+   mount(root,st);
+  });
+ }catch{
+  root.innerHTML='<section class="apt" role="alert">Тренировка не загрузилась. Обнови страницу, чтобы сверить версию книги и дерева талантов.</section>';
+ }
+}
+function build(root,ctx,k,list,ix,offline,swap){
+ const {key,s,scenario,data,b,mode,variant:v}=k;
+ const storage='atlas.practice.v13.'+key;
+ let cfg={speed:0,lesson:'full',blind:false,keys:keysDefault.slice(),proc:-1,map:{},fixed:false};
+ const validKey=t=>typeof t==='string'&&/^(Shift\+)?([A-Z0-9]|Arrow(Up|Down|Left|Right))$/.test(t);
+ try{
+  const c=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('atlas.practice.v10.'+key+'.'+mode)||'{}');
   if([0,.5,1,1.5].includes(c.speed))cfg.speed=c.speed;
   if(Object.keys(lessons).includes(c.lesson))cfg.lesson=c.lesson;
-  cfg.blind=c.blind===true;
-  if(Array.isArray(c.keys)&&c.keys.length===5&&c.keys.every(v=>typeof v==='string'&&v.length<18))cfg.keys=c.keys;
+  cfg.blind=c.blind===true;cfg.fixed=c.fixed===true;
+  if(Array.isArray(c.keys)&&c.keys.length===5&&c.keys.every(validKey)&&new Set(c.keys).size===5)cfg.keys=c.keys;
+  if(c.map&&typeof c.map==='object'&&!Array.isArray(c.map))cfg.map=Object.fromEntries(Object.entries(c.map).filter(([a,b])=>a.length<128&&validKey(b)).slice(0,220));
  }catch{}
- if(Object.hasOwn(lessons,ctx.lesson))cfg.lesson=ctx.lesson;
- if(ctx.lesson==='proc'&&k.procs[ctx.which])cfg.proc=ctx.which;
+ const lessonList=Object.keys(lessons).filter(id=>id==='limit'?k.bands.length:id==='proc'?k.procs.length:id==='open'?k.b.open.length:k.extras[id]?k.extras[id].length:true);
+ if(lessonList.includes(ctx.lesson))cfg.lesson=ctx.lesson;
+ if(!lessonList.includes(cfg.lesson))cfg.lesson='full';
+ if(ctx.lesson==='proc'&&ctx.procs?.[ctx.which]){
+  const i=k.procs.findIndex(t=>t[0]===ctx.procs[ctx.which][0]);
+  if(i!==-1)cfg.proc=i;
+ }
  const save=()=>{try{localStorage.setItem(storage,JSON.stringify(cfg))}catch{}};
- const ability=n=>special.includes(n)?'<span>'+esc(n)+'</span>':ctx.ability?.(n)||'<span>'+esc(n)+'</span>';
  const op=(value,name,selected)=>'<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(name)+'</option>';
  const btn=(cmd,txt,cls='')=>'<button type="button" class="'+cls+'" data-tr="'+cmd+'">'+txt+'</button>';
  const line=(name,v)=>'<span>'+esc(name)+' <b>'+esc(v)+'</b></span>';
  const bar=(v,max=100)=>'<i class="apt-meter"><i style="width:'+clamp(100*v/Math.max(1,max),0,100)+'%"></i></i>';
- const metrics=(v)=>'<div class="apt-stats">'+line('Верно',v.ok)+line('Ошибки',v.errors)+line('Цель',v.targets)+line('Без действия',fmt(v.idle)+' с')+line('Упущено эффектов',v.proc)+line('Сверх лимита',v.lost)+line('Прервано',v.interrupted)+line('Опоздания',v.late)+'</div>';
- let api,started=false,timer=null,last=0,listen=-1,show=false;
+ const metrics=(t)=>'<div class="apt-stats">'+line('Верно',t.ok)+line('Ошибки',t.errors)+line('Не та цель',t.targets)+line('Простой',fmt(t.idle)+' с')+line('Потеряно проков',t.proc)+line('Сверх лимита',fmt(t.lost))+line('Своих чтений сорвано',t.interrupted)+line('Опоздания',t.late)+line('Сбито заклинаний',t.kicks)+line('Перемещения',t.moves)+'</div>';
+ const names=uniq([...k.pool,...training.filter(n=>['Сблизиться','Отойти','Подвести питомца',recover,request,hold,dodge].includes(n))]);
+ const defaults=Array.from('1234567890QERTFGZXCVBYUHJNMKILOPASDW');
+ const allKeys=[...defaults,...defaults.map(t=>'Shift+'+t)];
+ const sanitizeMap=()=>{
+  const existing=new Set();
+  for(const n of names)if(cfg.map[n]&&!existing.has(cfg.map[n]))existing.add(cfg.map[n]);else delete cfg.map[n];
+  for(const n of names)if(!cfg.map[n]){const value=allKeys.find(t=>!existing.has(t));if(value){cfg.map[n]=value;existing.add(value)}}
+ };
+ sanitizeMap();save();
+ const art=n=>{
+  const icon=k.lookup(n)?.icon;
+  return /^[\w-]+$/.test(icon||'')?'<img src="assets/spells/'+icon+'.jpg" width="32" height="32" alt="" decoding="async">':'';
+ };
+ const ability=n=>'<span>'+art(n)+'<span>'+esc(n)+'</span></span>';
+ let api,started=false,timer=null,last=0,listen=-1,show=false,saved=false,noSave=false,early=false,confirm=false;
  const q=sl=>root.querySelector(sl);
+ const color=s.role==='tank'?'Танк':s.role==='heal'?'Лекарь':s.role==='support'?'Поддержка':s.role==='melee'?'Ближний бой':'Дальний бой';
+ const model=v.base?'Учебные ситуации без расчёта урона и лечения.':'Учебные шаги из основного плана с учётом выбранных кнопок. Урон и лечение не рассчитываются.';
+ const heading=document.querySelector('#cx-controls .cx-loc strong');
+ if(heading)heading.textContent=v.title;
  root.innerHTML='<section class="apt" aria-label="Практика по специализации" tabindex="-1">'+
- '<header class="apt-head"><div><div class="apt-eyebrow">'+esc(s.name)+' · '+(mode==='raid'?'Рейд':'Ключи М+')+' · '+esc(situations[scenario])+'</div><h3>Тренажёр решений</h3></div><div class="apt-clock" aria-label="Учебное время">0,0 с</div></header>'+
- '<div class="apt-form"><label>Упражнение<select data-tr-cfg="lesson">'+Object.entries(lessons).filter(([id])=>id!=='limit'||k.bands.length).map(([v,n])=>op(v,n,cfg.lesson===v)).join('')+'</select></label>'+
+ '<header class="apt-head"><div><div class="apt-eyebrow">'+esc(s.name)+' · '+color+' · '+esc(situations[scenario])+'</div><h3>Тренажёр решений</h3></div><div class="apt-clock" aria-label="Учебное время">0,0 с</div></header>'+
+ '<div class="apt-profile"><div class="apt-profile-row"><label>Билд · '+list.length+'<select data-tr-cfg="build">'+list.map((x,j)=>op(j,x.title,j===ix)).join('')+'</select></label>'+
+ '<div class="apt-tree"><b>'+esc(v.hero)+'</b><span>Класс 34 · Спец. 34 · Герой 13</span></div></div>'+
+ (!v.base?'<details class="apt-trait-info"><summary>'+esc(v.title)+'</summary><div class="apt-trait"><button type="button" data-cx-info="'+Number(v.spell)+'" aria-expanded="false">'+art(k.d.book[v.spell].name)+esc(k.d.book[v.spell].name)+'</button><p>'+esc(v.note)+'</p></div></details>':'')+
+ '<p class="apt-model">'+esc(model)+'</p>'+
+ (offline?'<p role="status">Часть вариантов не загрузилась. Обнови страницу для повторной проверки.</p>':'')+
+ '</div><div class="apt-form"><label>Упражнение<select data-tr-cfg="lesson">'+lessonList.map(id=>op(id,lessons[id],cfg.lesson===id)).join('')+'</select></label>'+
  '<label>Разбор<select data-tr-cfg="blind">'+op('0','С подсказками',!cfg.blind)+op('1','Самостоятельно',cfg.blind)+'</select></label>'+
  '<label>Темп<select data-tr-cfg="speed">'+[0,.5,1,1.5].map(v=>op(v,v?fmt(v)+'×':'Пошагово',v===cfg.speed)).join('')+'</select></label>'+
  '<label>Срабатывание<select data-tr-cfg="proc">'+op(-1,'По сценарию',cfg.proc<0)+k.procs.map((r,i)=>op(i,r[0],cfg.proc===i)).join('')+'</select></label></div>'+
- '<div class="apt-tools">'+btn('toggle','Начать','apt-cta')+btn('step','Шаг +1 с')+btn('interrupt','Прервать')+btn('restart','Сначала')+btn('finish','Завершить')+'</div>'+
- '<div class="apt-body"></div><div class="apt-msg" aria-live="polite"></div>'+
- '<div class="apt-under"></div>'+
- '<details class="apt-options"><summary>Клавиши и правила тренировки</summary><p>Клавиши относятся к позициям ответов и работают, пока фокус внутри тренажёра. Выбери позицию и нажми букву или цифру, можно с Shift. Esc ставит на паузу.</p><div class="apt-binds"></div>'+
- '<p><b>Учебная модель.</b> Отдельные эпизоды задают готовые условия и сбрасывают таймеры между задачами. Старт следует ленте билда, включая указанные в плане сбросы и пропуски. Кнопки в вариантах ответа могут быть недоступны в показанной ситуации.</p>'+
- '<p>Значения ресурса моделируются в задачах на порог. При отсутствии точной цены выводится только условие. Длительность чтения и восстановления берётся из карточки без поправки на скорость. Если общая задержка неизвестна, шаг занимает 1,5 сек. Произнесение и ожидание проходят в один шаг, параллельные команды разложены по порядку.</p>'+
- '<p>Для проверки реакции используются учебные интервалы, здоровье и позиции. Срабатывания назначены сценарием. Потери ресурса считаются только для явно заданного поступления. Числа не служат оценкой урона или лечения в игре. В пошаговом режиме время идёт после действия или по команде «Шаг».</p></details></section>';
+ '<div class="apt-tools">'+btn('toggle','Начать','apt-cta')+btn('step','Шаг +1 с')+btn('interrupt','Сбить своё чтение')+btn('restart','Сначала')+btn('finish','Завершить')+btn('settings','Клавиши')+btn('archive','История')+'</div>'+
+ '<div class="apt-body"></div><div class="apt-msg" aria-live="polite"></div><div class="apt-under"></div>'+
+ '<details class="apt-options"><summary>Клавиши и панель действий</summary>'+
+ '<div class="apt-mode"><label>Назначить клавиши<select data-tr-cfg="fixed">'+op('0','Пяти позициям ответа',!cfg.fixed)+op('1','Конкретным способностям',cfg.fixed)+'</select></label>'+btn('resetkeys','Сбросить назначения')+'</div>'+
+ '<p>Выбери назначение и нажми букву, цифру или стрелку. Можно добавить Shift. Занятые клавиши поменяются местами. Раскладка хранится в браузере для специализации. Вопросы о талантах всегда используют клавиши позиций.</p>'+
+ '<div class="apt-binds"></div><p>Клавиши работают, пока фокус внутри тренажёра. Esc отменяет назначение или ставит тренировку на паузу.</p></details>'+
+ '<details class="apt-archive"><summary></summary><div></div></details>'+
+ '<details class="apt-rules"><summary>Как устроена тренировка</summary>'+
+ '<p>Условия и время реакции заданы для обучения. Упражнения воспроизводят отдельные эпизоды. Между ними таймеры сбрасываются. В старте учитываются предусмотренные планом сбросы. Подсветка показывает ответ для указанного условия.</p>'+
+ '<p>Значения взяты из локальной книги способностей Midnight 12.1.7. Указана базовая цена до скидок, а в задачах на порог действует условие из задания. В «Цене способностей» шкала показывает запас на одно применение. Пополнение задаёт сценарий. Постоянной регенерации и полной модели талантов здесь нет.</p>'+
+ '<p>Время действия равно наибольшему из времени чтения, общей задержки и учебного минимума 0,2 с. При неизвестной общей задержке используем 1,5 с. Восстановление начинается при завершении шага. Варианты используют отфильтрованные действия основного плана без отдельного расчёта ротации. Скорость персонажа и параллельные команды не учитываются. Простой — учебное время ожидания ввода без чтения и общей задержки.</p>'+
+ '<p>В пошаговом режиме время идёт после ответа или по команде «Шаг». В «Реакции в бою» события идут по таймеру. Пауза при уходе с вкладки включается автоматически. Смени упражнение или билд, чтобы начать новую попытку. Для сохранения текущей выбери «Завершить».</p>'+
+ '<p>У лекарей, кроме шамана с выбранным прерыванием, отрабатывается передача напарнику. У чернокнижника задача оговаривает активного демона. <a href="https://www.method.gg/guides/restoration-shaman/playstyle-and-rotation" target="_blank" rel="noopener noreferrer">Method · шаман</a> · <a href="https://www.icy-veins.com/wow/demonology-warlock-pve-dps-mythic-plus-tips" target="_blank" rel="noopener noreferrer">Icy Veins · демоны</a> · <a href="https://www.icy-veins.com/wow/devourer-demon-hunter-pve-dps-mythic-plus-tips" target="_blank" rel="noopener noreferrer">Icy Veins · прерывания</a></p></details></section>';
  const box=q('.apt'),body=q('.apt-body'),under=q('.apt-under'),message=q('.apt-msg');
+ const bindType=()=>cfg.fixed&&!api.card()?.quiz;
  function binds(){
-  q('.apt-binds').innerHTML=cfg.keys.map((v,i)=>btn('bind'+i,(i+1)+' · '+(listen===i?'Нажми клавишу':esc(v)))).join('')+btn('resetkeys','Сбросить');
+  const labels=cfg.fixed?names:keysDefault.map((_,j)=>'Позиция '+(j+1));
+  q('.apt-binds').innerHTML=labels.map((n,j)=>btn('bind'+j,'<span>'+esc(n)+'</span><kbd>'+esc(listen===j?'Нажми клавишу':cfg.fixed?cfg.map[n]:cfg.keys[j])+'</kbd>',listen===j?'apt-next':'')).join('');
+ }
+ function history(){
+  const rows=attempts().filter(r=>r.key===key),zone=q('.apt-archive');
+  zone.querySelector('summary').textContent='История · '+s.name+' · '+rows.length;
+  zone.querySelector('div').innerHTML='<p>На этом устройстве хранятся последние 80 попыток всех специализаций. Здесь показана текущая специализация.</p>'+
+   (rows.length?rows.map(r=>'<div class="apt-entry"><div><small>'+esc(new Date(r.at).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}))+' · '+esc(lessons[r.lesson])+' · '+esc(situations[r.scenario])+'</small><b>'+esc(r.title)+'</b></div><div><b>'+esc(r.ok)+' / '+esc(r.total)+'</b><small>'+esc(r.errors)+' ош. · '+fmt(r.time)+' с · '+(r.complete?'Финиш':'Остановлено')+'</small></div></div>').join('')+
+    (confirm?'<p>Удалить попытки этой специализации?</p>'+btn('confirmclear','Да, удалить')+' '+btn('cancelclear','Отмена'):btn('clear','Очистить историю специализации')):'<p>Заверши первую попытку, чтобы увидеть результат.</p>');
+ }
+ function report(){
+  const t=api.state.stats;
+  if(!saved){
+   saved=true;
+   const entry={at:Date.now(),key,mode,scenario,lesson:cfg.lesson,title:v.title,hero:v.hero,complete:!early,total:api.deck.length,speed:cfg.speed,blind:cfg.blind,time:+api.state.t.toFixed(2),...t,idle:+t.idle.toFixed(2)};
+   if(started||api.log.length)noSave=!record([entry,...attempts()]);
+   history();
+  }
+  const problem=api.log.find(e=>!e.ok);
+  const next=problem?'Вернись к первой ошибке «'+problem.action+'». '+problem.detail:early?'Повтори упражнение до конца.':cfg.blind?'Попробуй «Реакцию в бою» и проверь решения на время.':'Повтори без подсказок, чтобы проверить запоминание.';
+  return '<div class="apt-total"><div class="apt-status"><span>'+(early?'Попытка остановлена':'Упражнение завершено')+'</span><b>'+t.ok+' / '+api.deck.length+'</b></div>'+bar(t.ok,api.deck.length)+'<h4>Разбор попытки</h4>'+metrics(t)+'<p>'+esc(next)+'</p>'+
+   (noSave?'<p>Браузер запретил сохранить результат. Он доступен до закрытия страницы.</p>':'')+
+   '<div class="apt-tools">'+btn('restart','Повторить события','apt-cta')+(problem?btn('errors','К первой ошибке'):'')+btn('archive','История')+'</div></div>';
  }
  function readMore(i){
-  const card=api.deck[i];
-  if(!card)return '';
-  const row=card.index??k.rules.findIndex(r=>r[1]===card.act);
-  if(card.proc!=null)return '<button type="button" data-cx-effect="'+card.proc+'">К эффекту</button>';
-  if(row>=0)return '<button type="button" data-cx-rule="'+(row+1)+'">Приоритет № '+(row+1)+'</button>';
-  return '<button type="button" data-cx-tab="fight">К разбору</button>'
+  const c=api.deck[i],spell=k.lookup(c?.act);
+  if(!c)return '';
+  if(c.quiz&&spell?.id)return '<button type="button" data-cx-info="'+Number(spell.id)+'">О таланте</button>';
+  if(c.proc!=null&&k.links.procs[c.proc]>=0)return '<button type="button" data-cx-effect="'+k.links.procs[c.proc]+'">К эффекту</button>';
+  const row=k.links.rules[c.index??k.rules.findIndex(r=>r[1]===c.act)];
+  if(row)return '<button type="button" data-cx-rule="'+row+'">Приоритет № '+row+'</button>';
+  return '<button type="button" data-cx-tab="fight">К разбору</button>';
  }
  function refreshLog(){
   if(!api)return;
   const open=!!q('.apt-log[open]')||api.state.done;
-  under.innerHTML=(api.state.done?'<div class="apt-total"><h4>Разбор попытки</h4>'+metrics(api.state.stats)+'<p>'+esc(data.drill)+'</p><div class="apt-tools">'+btn('restart','Повторить события','apt-cta')+(api.log.some(e=>!e.ok)?btn('errors','К первой ошибке'):'')+'</div></div>':'')+
+  under.innerHTML=(api.state.done?report():'')+
    (api.log.length?'<details class="apt-log"'+(open?' open':'')+'><summary>Журнал · '+api.log.length+'</summary><ol reversed>'+api.log.map((e,j)=>'<li class="'+(e.ok?'ok':'fail')+'"><div><small>'+fmt(e.time)+' с · '+esc(e.kind)+' · '+esc(targets[e.target])+'</small><strong>'+(e.ok?'✓ ':'× ')+esc(e.action)+'</strong><p>'+esc(e.detail)+'</p></div>'+readMore(e.i)+btn('replay'+j,'Вернуться')+'</li>').reverse().join('')+'</ol></details>':'');
  }
  function actions(){
@@ -432,7 +687,7 @@ function mount(root,ctx){
   t.textContent=z.done?'Начать заново':!started?'Начать':z.paused?'Продолжить':'Пауза';
   q('[data-tr="interrupt"]').disabled=!z.cast?.cast||z.paused||z.t-z.cast.started>=z.cast.cast;
   q('[data-tr="step"]').disabled=z.done||z.paused;
-  q('[data-tr="finish"]').disabled=z.done;
+  q('[data-tr="finish"]').disabled=z.done||!started;
   q('.apt-clock').textContent=fmt(z.t)+' с';
  }
  function clock(){
@@ -445,12 +700,19 @@ function mount(root,ctx){
    if(z.gainAt)tokens.push('Приток через '+fmt(z.gainAt-z.t)+' с');
    if(z.cast)tokens.push(esc(z.cast.act)+' · '+fmt(z.cast.end-z.t)+' с');
    if(z.paused)tokens.push('Пауза');
-   timing.innerHTML=tokens.map(t=>'<span>'+t+'</span>').join('');
+   const end=z.expires||z.effects[0]?.end;
+   timing.innerHTML=tokens.map(t=>'<span>'+t+'</span>').join('')+(end?bar(end-z.t,end-z.start):'')+(z.cast?bar(z.t-z.cast.started,z.cast.end-z.cast.started):'');
   }
   for(const node of body.querySelectorAll('[data-apt-lock]')){
    const act=node.getAttribute('data-apt-lock'),ready=api.ready(act),m=k.stats[act]||{};
-   const v=[m.charges>1?ready.left+'/'+m.charges+' зар.':'',ready.wait?'Возврат '+fmt(ready.wait)+' с':m.cast?fmt(m.cast)+' с':'',''].filter(Boolean).join(' · ');
-   if(node.innerHTML!==v)node.innerHTML=v;
+   const v=api.card().quiz?'':[m.charges>1?ready.left+'/'+m.charges+' зар.':'',ready.wait?'Возврат '+fmt(ready.wait)+' с':m.cast?fmt(m.cast)+' с чтения':m.cd?'КД '+fmt(m.cd)+' с':'',m.cost&&!api.card().effect&&!api.card().threshold?costLabel(m.cost):''].filter(Boolean).join(' · ');
+   if(node.textContent!==v)node.textContent=v;
+   node.closest('button').classList.toggle('apt-locked',ready.wait>.001);
+  }
+  const rack=q('.apt-cooling');
+  if(rack){
+   const timers=Object.keys(z.cd).filter(n=>api.ready(n).next>0);
+   rack.innerHTML=timers.map(n=>'<span>'+esc(n)+' · '+fmt(api.ready(n).next)+' с</span>').join('');
   }
  }
  function paint(){
@@ -459,20 +721,21 @@ function mount(root,ctx){
   message.innerHTML=z.msg?'<div class="'+(z.msg.ok?'ok':'fail')+'"><b>'+(z.msg.ok?'✓ ':'× ')+esc(z.msg.action)+'</b> '+esc(z.msg.detail)+'</div>':'';
   if(z.done){body.innerHTML='';return}
   const showGuide=(!cfg.blind||show||z.msg?.ok===false)&&!z.paused;
-  const ids=uniq([a.target,z.target,c.out,c.dead,c.vanish?'main':'',c.focus?'main':'',c.urgent?'tank':'',c.urgent?'ally':'',...Object.keys(z.life)]);
+  const ids=uniq([a.target,z.target,c.out,c.dead,c.vanish?'main':'',c.focus?'main':'',c.urgent&&!c.event?'tank':'',c.urgent&&!c.event?'ally':'',...Object.keys(z.life)]);
   if(ids.length===1&&a.target==='main'&&['pack','two','three','focus','wave'].includes(scenario))ids.push('new');
-  const goal='<div class="apt-status"><span>Учебный пример · '+esc(c.kind)+'</span><b>'+(z.i+1)+' / '+api.deck.length+'</b></div>'+bar(z.i+1,api.deck.length);
-  const ctext=cfg.lesson==='miss'&&!cfg.blind?data.error:(c.index===0?data.cases[scenario]:'');
+  const goal='<div class="apt-status"><span>'+esc(c.kind)+'</span><b>'+(z.i+1)+' / '+api.deck.length+'</b></div>'+bar(z.i+1,api.deck.length);
+  const ctext=cfg.lesson==='miss'&&!cfg.blind?data.error:(c.index===0&&v.base?data.cases[scenario]:'');
   const meter=z.meter;
-  const rbar=meter?'<div class="apt-resource">'+line(meter.metric,fmt(meter.val)+(meter.unit||''))+bar(meter.val,meter.max)+'</div>':'';
-  const hints=showGuide?'<div class="apt-hint"><b>'+esc(a.act)+' · '+esc(targets[a.target])+'</b><p>'+esc(a.why)+'</p>'+(a.alt?'<p>Также допустимо «'+esc(a.alt)+'».</p>':'')+(a.wait?'<p>Доступно через '+fmt(a.wait)+' с. Дождись восстановления.</p>':'')+'</div>':'';
+  const rbar=meter?'<div class="apt-resource">'+line(meter.metric,amount(meter.val)+' / '+amount(meter.max)+(meter.unit||''))+bar(meter.val,meter.max)+'</div>':'';
+  const hints=showGuide?'<div class="apt-hint"><b>'+esc(a.act)+(c.quiz?'':' · '+esc(targets[a.target]))+'</b><p class="apt-why">'+esc(a.why)+'</p><details class="apt-explain"><summary>Почему</summary><p>'+esc(a.why)+'</p></details>'+(a.alt?'<p>Также допустимо «'+esc(a.alt)+'».</p>':'')+(a.wait?'<p>Доступно через '+fmt(a.wait)+' с. Дождись восстановления.</p>':'')+'</div>':'';
   const targetline=ids.map(t=>'<button type="button" class="apt-target" data-tr="target'+t+'" aria-pressed="'+(z.target===t)+'" '+(z.cast||z.paused?'disabled':'')+'>'+esc(targets[t])+(t===z.dead?' · цель погибла':t===z.out?' · вне радиуса':typeof z.life[t]==='number'?' · '+z.life[t]+'%'+bar(z.life[t]):'')+'</button>').join('');
-  const choices=api.choices().map((n,i)=>'<button type="button" data-tr="answer'+i+'" class="apt-spell '+(showGuide&&n===a.act?'apt-next':'')+'"'+(z.paused||z.cast?' disabled':'')+'><kbd>'+esc(cfg.keys[i])+'</kbd><span class="apt-name">'+ability(n)+'</span><small data-apt-lock="'+esc(n)+'"></small></button>').join('');
+  const choices=api.choices().map((n,i)=>'<button type="button" data-tr="answer'+i+'" class="apt-spell '+(showGuide&&n===a.act?'apt-next':'')+'"'+(z.paused||z.cast?' disabled':'')+'><kbd>'+esc(bindType()?cfg.map[n]:cfg.keys[i])+'</kbd><span class="apt-name">'+ability(n)+'</span><small data-apt-lock="'+esc(n)+'"></small></button>').join('');
   body.innerHTML=goal+'<div class="apt-stage"><div class="apt-story">'+
    '<div class="apt-timing"></div><h4>'+esc(z.paused?'Попытка приостановлена':c.cue)+'</h4>'+
    (ctext&&!cfg.blind?'<p>'+esc(ctext)+'</p>':'')+rbar+
-   '<div class="apt-targets"><span>Цель</span>'+targetline+'</div>'+
-   (k.pet?'<p class="apt-pet">Питомец · '+(z.petAway?'потерял контакт':'у активной цели')+'</p>':'')+
+   (c.quiz?'<p>Выбери талант. Это проверка знаний, применение способности не требуется.</p>':'<div class="apt-targets"><span>Цель</span>'+targetline+'</div>')+
+   (k.pet&&!c.quiz?'<p class="apt-pet">Питомец · '+(z.petAway?'потерял контакт':'у активной цели')+'</p>':'')+
+   '<div class="apt-cooling"></div>'+
    hints+(cfg.blind&&!show?btn('hint','Показать подсказку'):'')+
    (showGuide&&c.opening?'<details><summary>Условия старта</summary><p>'+esc(b.plan)+'</p></details>':'')+
    (a.wait?btn('wait','Дождаться готовности'):'')+'</div><div class="apt-answers">'+choices+'</div></div>';
@@ -495,7 +758,9 @@ function mount(root,ctx){
   },100);
  }
  function reset(start=false){
-  started=start;show=false;api=session(k,cfg.lesson,cfg.proc);paint();loop();
+  started=start;show=saved=early=noSave=false;
+  api=session(k,cfg.lesson,cfg.proc,practiceDeck(k,cfg.lesson,cfg.proc));
+  paint();loop();
  }
  function choose(i){
   if(api.state.paused||api.state.cast||api.state.done)return;
@@ -505,38 +770,53 @@ function mount(root,ctx){
  }
  function pause(){
   if(api.state.done)return;
-  started=true;api.pause(!api.state.paused);paint();loop();
+  started=true;api.pause(!api.state.paused);if(!api.state.paused&&!cfg.speed&&api.state.cast)advance(api.state.cast.end-api.state.t,true);paint();loop();
  }
  function cmd(t){
   if(!t)return;
   if(t.startsWith('answer'))return choose(+t.slice(6));
   if(t.startsWith('target')){api.select(t.slice(6));paint();return}
   if(t.startsWith('bind')){listen=+t.slice(4);binds();box.focus({preventScroll:true});return}
-  if(t==='resetkeys'){listen=-1;cfg.keys=keysDefault.slice();save();binds();paint();return}
-  if(t==='restart'||t==='toggle'&&api.state.done){reset(true);return}
-  if(t==='toggle'){if(!started){started=true;paint();loop();box.focus({preventScroll:true})}else pause();return}
+  if(t==='resetkeys'){listen=-1;cfg.keys=keysDefault.slice();cfg.map={};sanitizeMap();save();binds();paint();return}
+  if(t==='settings'||t==='archive'){
+   if(started&&cfg.speed&&!api.state.paused&&!api.state.done)pause();
+   const panel=q(t==='settings'?'.apt-options':'.apt-archive');
+   panel.open=true;panel.querySelector('summary').focus({preventScroll:true});panel.scrollIntoView({block:'start'});return;
+  }
+  if(t==='clear'||t==='cancelclear'||t==='confirmclear'){
+   confirm=t==='clear';
+   if(t==='confirmclear')record(attempts().filter(r=>r.key!==key));
+   history();return;
+  }
+  if(t==='restart'||t==='toggle'&&api.state.done){reset(true);body.scrollIntoView({block:'nearest'});return}
+  if(t==='toggle'){if(!started){started=true;paint();loop();box.focus({preventScroll:true});body.scrollIntoView({block:'nearest'})}else pause();return}
   if(t==='hint'){show=true;paint();return}
   if(t==='step'){started=true;advance(1);loop();return}
   if(t==='wait'){advance(api.expected().wait,true);paint();return}
   if(t==='interrupt'){api.interrupt();paint();return}
-  if(t==='finish'){api.state.done=true;api.state.cast=null;paint();loop();return}
+  if(t==='finish'){early=true;api.state.done=true;api.state.cast=null;paint();loop();return}
   if(t.startsWith('replay')||t==='errors'){
    const row=t==='errors'?api.log.find(e=>!e.ok):api.log[+t.slice(6)];
-   if(row){api.replay(row.i);show=false;started=!cfg.speed;paint();loop();box.focus({preventScroll:true});body.scrollIntoView({block:'nearest'})}
+   if(row){api.replay(row.i);saved=early=noSave=show=false;started=!cfg.speed;paint();loop();box.focus({preventScroll:true});body.scrollIntoView({block:'nearest'})}
   }
  }
  function clicked(e){const t=e.target.closest('button[data-tr]');if(t&&box.contains(t)){e.preventDefault();cmd(t.dataset.tr)}}
  function changed(e){
   const prop=e.target.dataset.trCfg;if(!prop)return;
-  const v=e.target.value;
+  const val=e.target.value;
+  if(prop==='build')return swap(+val);
   if(prop==='speed'){
-   cfg.speed=+v;if(!cfg.speed&&api.state.cast)advance(api.state.cast.end-api.state.t,true);
+   cfg.speed=+val;if(!cfg.speed&&api.state.cast&&!api.state.paused)advance(api.state.cast.end-api.state.t,true);
    loop();paint();
-  }else if(prop==='blind'){cfg.blind=v==='1';show=false;paint()}
+  }else if(prop==='blind'){cfg.blind=val==='1';show=false;paint()}
+  else if(prop==='fixed'){cfg.fixed=val==='1';listen=-1;binds();paint()}
   else{
    if(prop==='proc'){
-    cfg.proc=+v;if(cfg.proc>=0){cfg.lesson='proc';q('[data-tr-cfg="lesson"]').value='proc'}
-   }else cfg.lesson=v;
+    cfg.proc=+val;if(cfg.proc>=0){cfg.lesson='proc';q('[data-tr-cfg="lesson"]').value='proc'}
+   }else{
+    cfg.lesson=val;
+    if(val==='live'){k.round++;if(!cfg.speed){cfg.speed=1;q('[data-tr-cfg="speed"]').value='1'}}
+   }
    reset();
   }
   save();
@@ -547,20 +827,28 @@ function mount(root,ctx){
    if(listen>=0){listen=-1;binds()}else if(started&&!api.state.done)pause();
    e.preventDefault();return;
   }
-  const v=combo(e);if(!v)return;
+  const val=combo(e);if(!val)return;
   if(listen>=0){
-   const old=cfg.keys.indexOf(v);if(old>=0)cfg.keys[old]=cfg.keys[listen];
-   cfg.keys[listen]=v;listen=-1;binds();save();paint();e.preventDefault();return;
+   if(cfg.fixed){
+    const target=names[listen],old=names.find(n=>cfg.map[n]===val);
+    if(old)cfg.map[old]=cfg.map[target];cfg.map[target]=val;
+   }else{
+    const old=cfg.keys.indexOf(val);if(old>=0)cfg.keys[old]=cfg.keys[listen];
+    cfg.keys[listen]=val;
+   }
+   listen=-1;binds();save();paint();e.preventDefault();return;
   }
-  const ix=cfg.keys.indexOf(v);
-  if(ix>=0){e.preventDefault();choose(ix)}
+  const pos=bindType()?api.choices().findIndex(n=>cfg.map[n]===val):cfg.keys.indexOf(val);
+  if(pos>=0){e.preventDefault();choose(pos)}
  }
  function hidden(){if(document.hidden&&started&&!api.state.done&&!api.state.paused)pause()}
  box.addEventListener('keydown',keydown);box.addEventListener('click',clicked);box.addEventListener('change',changed);
  document.addEventListener('visibilitychange',hidden);
  cleanup=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',hidden);box.removeEventListener('keydown',keydown);box.removeEventListener('click',clicked);box.removeEventListener('change',changed);cleanup=()=>{}};
- binds();reset();
+ box.dataset.trBuild=String(ix);box.dataset.trKey=key;
+ binds();history();reset();
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={kit,frames,session,authored};
-host.AtlasPractice={mount,destroy(){cleanup()}};
+
+if(typeof module!=='undefined'&&module.exports)module.exports={kit,frames,session,authored,adapted,profiles,practiceDeck,additions,lessons};
+host.AtlasPractice={mount,pick:typeof pick==="function"?pick:null,history:typeof attempts==="function"?attempts:null,destroy(){cleanup()}};
 })(typeof window==='undefined'?globalThis:window);

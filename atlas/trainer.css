@@ -76,3 +76,70 @@
 }
 @media (prefers-reduced-motion:reduce){.apt *{transition:none!important}}
 @container practice (max-width:330px){.apt .apt-form{grid-template-columns:1fr}}
+
+.apt .apt-profile{background:linear-gradient(112deg,color-mix(in srgb,var(--apt-c) 8%,#131923),#10131c);padding:16px 18px;border:1px solid var(--apt-line);border-radius:11px;margin:0 0 16px}
+.apt .apt-profile-row,.apt .apt-mode,.apt .apt-entry,.apt .apt-trait{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.apt .apt-profile-row>label,.apt .apt-mode label{display:grid;flex:1 1 270px;gap:5px;color:var(--apt-soft);font-weight:600;font-size:13px}
+.apt :is(.apt-profile-row,.apt-mode) select{width:100%;display:block;font:inherit;font-size:15px;appearance:auto;padding-inline:11px;text-align:left;background:#10141c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apt .apt-tree,.apt .apt-entry>div{display:grid;gap:3px}
+.apt .apt-tree b{color:var(--apt-c);font-size:17px}
+.apt .apt-tree span,.apt .apt-model,.apt .apt-entry small{font-size:13px;color:#c0c6d1}
+.apt p.apt-model{margin-top:11px;margin-bottom:0}
+.apt .apt-trait{margin-top:10px;gap:8px 14px}
+.apt .apt-trait p{flex:1 1 320px;font-size:14px}
+.apt .apt-trait button{display:inline-flex;align-items:center;gap:9px;color:var(--apt-gold);text-align:left;padding:6px 10px}
+.apt .apt-trait img{border-radius:5px;flex-shrink:0}
+.apt .apt-tools{margin:18px 0}
+.apt .apt-tools button[data-tr=settings]{margin-left:auto}
+.apt .apt-story{padding:16px;border:1px solid var(--apt-line);border-radius:11px;background:#0d1119}
+.apt .apt-timing .apt-meter{margin-bottom:10px;height:7px}
+.apt .apt-timing .apt-meter i{background:#e5a56d}
+.apt .apt-cooling{display:flex;flex-wrap:wrap;gap:6px}
+.apt .apt-cooling span{font-size:13px;color:#bdcbee;background:#262b3c;border-radius:4px;padding:3px 7px}
+.apt .apt-spell.apt-locked small{color:#ffbf91}
+.apt .apt-spell.apt-locked .apt-name{opacity:.64}
+.apt .apt-resource span{display:flex;gap:6px;justify-content:space-between}
+.apt .apt-resource span b{color:var(--apt-c);white-space:nowrap}
+.apt .apt-mode{align-items:flex-end}
+.apt .apt-binds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr))}
+.apt .apt-binds button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.apt .apt-binds kbd{flex-shrink:0;color:var(--apt-gold);font:700 13px ui-monospace,monospace}
+.apt .apt-binds .apt-next{border-color:var(--apt-gold)}
+.apt :is(details,.apt-body){scroll-margin-block:150px 90px}
+.apt .apt-total h4{margin-top:15px}
+.apt .apt-entry{justify-content:space-between;border-top:1px solid var(--apt-line);padding:12px 0}
+.apt .apt-entry>div:last-child{color:var(--apt-c);text-align:right}
+.apt .apt-rules a{color:var(--apt-gold);text-decoration:underline}
+@container practice (max-width:780px){
+ .apt .apt-profile,.apt .apt-story{padding:12px}
+ .apt .apt-tools button[data-tr=settings]{margin-left:0}
+ .apt .apt-tools{gap:6px}
+ .apt .apt-tree{gap:0}
+ .apt .apt-mode label{flex:1 1 100%}
+ .apt .apt-entry>div:last-child{text-align:left}
+ .apt .apt-trait p,.apt .apt-profile-row>label,.apt .apt-entry>div{max-width:100%}
+ .apt .apt-story h4{font-size:16px}
+}
+.apt .apt-explain{display:none}
+.apt .apt-profile .apt-trait-info{margin-top:8px}
+.apt .apt-profile .apt-trait-info summary{padding:7px 0}
+.apt .apt-trait-info .apt-trait{margin-top:2px}
+@container practice (max-width:520px){
+ .apt .apt-why{display:none}
+ .apt .apt-explain{display:block;border:0;margin:0}
+ .apt .apt-explain summary{padding:4px 0}
+ .apt .apt-hint{margin-block:10px 0}
+ .apt .apt-profile-row{gap:7px}
+ .apt .apt-head{padding-bottom:10px;gap:7px}
+ .apt .apt-tree b{font-size:15px}
+ .apt .apt-tree span{display:none}
+ .apt .apt-timing{gap:3px}
+ .apt .apt-timing .apt-meter{margin-bottom:6px}
+ .apt .apt-targets{margin-block:8px}
+ .apt .apt-story h4{font-size:15px;line-height:1.35}
+ .apt .apt-target{padding:5px 8px}
+ .apt .apt-body .apt-spell{padding:6px 8px}
+ .apt .apt-answers{gap:5px}
+ .apt .apt-cooling:empty{display:none}
+ .apt .apt-story{padding:10px}
+}

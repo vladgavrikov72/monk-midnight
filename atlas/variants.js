@@ -45,7 +45,7 @@ window.AtlasVariants=(()=>{
    '<div class="av-feature">'+(hasIcon?'<img loading="lazy" decoding="async" alt="" width="44" height="44" src="assets/spells/'+a.icon+'.jpg">':'')+
     '<div><small>'+esc(row.hero)+'</small><h4>'+esc(row.title)+'</h4></div></div>'+
    '<p>'+esc(row.note)+'</p><div class="av-highlight">'+spell(d,row.spell,'','av-spell')+'</div>'+
-   '<div class="av-bottom"><div class="av-actions">'+btn('copy',ico+'<span>Скопировать код</span>','aria-label="Скопировать код · '+esc(row.title)+'"')+btn('show','Открыть в дереве','aria-label="Открыть в дереве · '+esc(row.title)+'"')+'</div>'+
+   '<div class="av-bottom"><div class="av-actions">'+btn('copy',ico+'<span>Скопировать код</span>','aria-label="Скопировать код · '+esc(row.title)+'"')+btn('practice','Тренироваться','aria-label="Тренироваться · '+esc(row.title)+'"')+btn('show','Открыть в дереве' ,'aria-label="Открыть в дереве · '+esc(row.title)+'"')+'</div>'+
    '<div class="av-status" role="status"></div><details class="av-adjust"><summary>Отличия от '+(current==='r'?'рейда':'М+')+' · '+row.changes.length+'</summary><div class="av-diff"></div></details>'+
    '<details class="av-string"><summary>Строка импорта</summary><textarea readonly rows="3" spellcheck="false" aria-label="Код импорта · '+esc(row.title)+'">'+esc(row.code)+'</textarea></details></div></article>';
  }
@@ -91,7 +91,7 @@ window.AtlasVariants=(()=>{
   const showFilter=filters.some(k=>k!=='all'&&rows.filter(x=>inMode(x,k)).length!==rows.length);
   root.innerHTML='<div class="av-top"><div><small>Таланты · 12.1.7</small><h3>Другие варианты <span>'+rows.length+'</span></h3></div>'+
     (showFilter?'<div role="group" aria-label="Фильтр вариантов" class="av-filter">'+filters.map(k=>btn('filter',labels[k],'data-av-mode="'+k+'" aria-pressed="'+(k==='all')+'"')).join('')+'</div>':'')+'</div>'+
-    '<p class="av-caption">Сравнение с основным билдом для '+(current==='r'?'рейда':'ключей')+'. Просмотр варианта меняет только дерево. Тренажёр и приоритеты остаются на основном билде.</p>'+
+    '<p class="av-caption">Сравнение с основным билдом для '+(current==='r'?'рейда':'ключей')+'. Нажми «Тренироваться», чтобы разобрать этот билд. В дереве можно сравнить его с основным.</p>'+
     '<div class="av-grid">'+rows.map((row,i)=>card(d,row,i,current)).join('')+'</div>'+
     '<p class="av-foot">В каждом коде 34 очка класса, 34 очка специализации и 13 очков героя.'+(rows.some(x=>x.source==='Soulbound')?' Вариант Soulbound основан на сводке журналов Archon по ключам от 17 декабря 2026 года.':'')+'</p>';
   const cards=[...root.querySelectorAll('.av-card')];
@@ -112,12 +112,12 @@ window.AtlasVariants=(()=>{
    }
    const box=b.closest('.av-card');if(!box)return;
    const v=rows[Number(box.dataset.avIndex)],msg=box.querySelector('.av-status');msg.textContent='';
-   if(act==='copy')copy(box,b,v.code);
+   if(act==='copy')copy(box,b,v.code);if(act==='practice'){window.AtlasPractice.pick(st,v);return}
    if(act==='show'){
     try{if(window.AtlasTree.preview(st,v.code,v.hero+' · '+v.title))return}catch{}
     msg.textContent='Скопируй код и вставь его в поле сравнения под деревом.';
    }
   };
  }
- return Object.freeze({render,mount});
+ return Object.freeze({render,mount,load});
 })();

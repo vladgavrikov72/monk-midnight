@@ -1,0 +1,29 @@
+#ac-app .de-body{padding-top:16px}
+#ac-app .ac-install{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--hair)}
+#ac-app .ac-install>div:first-of-type{flex:1 1 270px}
+#ac-app .ac-install img{display:block;border-radius:16px;border:1px solid #deb57659;flex-shrink:0}
+#ac-app h2{margin-bottom:13px;font-size:clamp(25px,2.4vw,36px)}
+#ac-app .ac-install :is(h2,p){margin:0}
+#ac-app .ac-how{margin:12px 0 24px;color:var(--ink);font-size:.98rem}
+#ac-app .ac-how summary{cursor:pointer;padding:8px 0}
+#ac-app .ac-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,52px);align-items:start}
+#ac-app :is(.ac-copy,.ac-addon,.ac-alerts){border-top:1px solid var(--hair);padding:24px 0;min-width:0}
+#ac-app .ac-over{display:block;font-size:.73rem;color:var(--ink);font-weight:770;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+#ac-app code{display:inline;padding:2px 6px;border-radius:4px;background:#ffffff0d;color:#ffdd9b;white-space:normal;overflow-wrap:anywhere}
+#ac-app li{margin-block:12px;color:#dddde4}
+#ac-app ol{padding-left:22px}
+#ac-app .de-row{gap:9px 16px;margin-top:14px}
+#ac-app [data-ac-library] article{border-top:1px solid var(--hair);padding:15px 0;display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#ac-app [data-ac-library] .de-row{margin:0;gap:6px}
+#ac-app [data-ac-library] button{font-size:.9rem;min-height:40px;padding:8px 10px}
+#ac-app progress{width:100%;margin-top:12px;accent-color:var(--ink);height:9px}
+#ac-app .ac-announcement{padding:10px 15px;border-left:3px solid var(--ink);background:#daba7f0d}
+#ac-app .ac-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+#ac-app .de-body :is(select,label){width:100%;max-width:100%;text-overflow:ellipsis}
+#ac-app .de-body :is(.de-btn,.de-main){max-width:100%;white-space:normal}
+@media (max-width:780px){
+ #ac-app .ac-columns{grid-template-columns:minmax(0,1fr);gap:0}
+ #ac-app .ac-install img{width:50px;height:50px;border-radius:11px}
+ #ac-app .ac-install>div:first-of-type{flex-basis:190px}
+ #ac-app .ac-install h2{font-size:23px}
+}

@@ -112,7 +112,7 @@ window.Forge=(()=>{
    return;
   }
   if(!root.isConnected||root._forge!==nonce)return;
-  let hero=session.get(k),prev=null;
+  let hero=session.get(k),prev=null;if(!hero){try{hero=saved(s)}catch{}}
   const groups={},dict=window.AtlasItemRU;
   const grouped=Object.keys(slots).filter(sl=>d.rows.some(r=>r.slot===sl));
   const order=[m,'all',m==='raid'?'keys':'raid','token','order','backup'];
@@ -272,5 +272,5 @@ window.Forge=(()=>{
   };
   show();
  }
- return Object.freeze({render,mount});
+ return Object.freeze({render,mount,parse,saved,nodes,change,label,wornSlots,current:s=>session.get(key(s)),connect:(s,data)=>session.set(key(s),data)});
 })();

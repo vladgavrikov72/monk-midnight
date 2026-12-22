@@ -34,7 +34,7 @@ window.CodexGuide=(()=>{
    <div id="cx-controls">${controls(st)}</div>
    <div id="cx-section" tabindex="-1"><p role="status">Открываем гайд…</p></div>
    <div class="cx-notes"><details><summary>Мои заметки · ${s.name}</summary><label>Сохраняются в этом браузере для выбранной специализации<textarea id="cx-memo" maxlength="4000" rows="4" placeholder="Например, кому отдать защиту перед второй волной">${esc(getStore('note-'+slug(s),''))}</textarea></label></details>
-    <div><a href="#beginner">Новичку ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
+    <div><a href="#plan/${slug(s)}">План развития →</a><a href="#mentor/${slug(s)}">Спросить наставника →</a><a href="#arena">Карты и боссы →</a><a href="#beginner">Новичку ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
    </div></section>`
  }
  function opts(obj,k){return Object.entries(obj).map(([v,n])=>`<option value="${v}" ${v===k?'selected':''}>${n}</option>`).join('')}

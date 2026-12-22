@@ -32,13 +32,16 @@ jobs:
       - name: Refresh the Atlas news feed
         run: |
           python3 .github/monk/atlas-news.py || echo "::warning::Atlas news refresh incomplete, retaining verified entries"
+      - name: Refresh the Atlas leader samples
+        run: |
+          python3 .github/monk/atlas-meta.py || echo "::warning::Could not refresh all ranking sources"
       - name: Publish only the validated update
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- daily.json atlas/assets/watch.json atlas/assets/news.json
+          git add -- daily.json atlas/assets/watch.json atlas/assets/news.json atlas/assets/meta/rankings.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh Monk and check the Atlas guide sources"
           git push origin HEAD:main

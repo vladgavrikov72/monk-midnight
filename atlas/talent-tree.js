@@ -253,5 +253,5 @@ window.AtlasTree=(()=>{
   const candidate=fullBuild(d,code);
   return {hero:heroName(d,candidate),changes:delta(d,fullBuild(d,reference),candidate)};
  }
- return Object.freeze({render,mount,compareTo,preview});
+ return Object.freeze({render,mount,compareTo,preview,fullBuild});
 })();

@@ -1,0 +1,55 @@
+#pc-page .de-body *{min-width:0}
+#pc-page :is(.pc-top,.de-row){display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+#pc-page .pc-top{margin:18px 0 25px;align-items:flex-end}
+#pc-page .pc-top label{width:min(420px,100%)}
+#pc-page .pc-top a{display:inline-flex;align-items:center;min-height:44px}
+#pc-page .de-row{gap:10px;margin-block:16px}
+#pc-page .pc-pair,#pc-page .pc-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#pc-page fieldset{margin:0;min-inline-size:0}
+#pc-page legend{padding:0 10px 0 0;color:var(--ink);font-size:1.13rem;font-weight:720}
+#pc-page fieldset label{display:block;margin-bottom:12px}
+#pc-page :is(input,textarea,select){max-width:100%;text-overflow:ellipsis}
+#pc-page textarea{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#pc-page #pc-status{color:var(--ink);min-height:24px}
+#pc-results{scroll-margin:100px 0;outline:none}
+#pc-results h2{margin-top:32px}
+#pc-results .pc-filter{display:flex;gap:8px;align-items:center;min-height:44px}
+#pc-page .pc-row{display:grid;grid-template-columns:minmax(0,.66fr) repeat(2,minmax(0,1fr));gap:20px;padding:20px 0;border-top:1px solid var(--hair)}
+#pc-page .pc-row[hidden]{display:none}
+#pc-page .pc-row>div{display:grid;align-content:start;gap:4px;line-height:1.42}
+#pc-page .pc-row span{color:#d0d1d9;font-size:.95rem}
+#pc-page .pc-slot b{font-size:.91rem}
+#pc-page .pc-duo{border-bottom:1px solid var(--hair);padding:11px 0}
+#pc-page .pc-duo small{display:inline;margin-right:10px;color:var(--ink);font-weight:760}
+#pc-page .pc-talents details{margin-bottom:20px}
+#pc-page .pc-atelier{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);align-items:stretch;gap:20px}
+#pc-page .pc-studio{position:relative;display:grid;isolation:isolate;border:1px solid var(--hair);border-radius:14px;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 42% 34%,#303845 0%,#192333 32%,#0d121c 70%,#090d14)}
+#pc-page .pc-studio::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 33px,#d8e7ff08 33px 34px),repeating-linear-gradient(0deg,transparent 0 33px,#d8e7ff08 33px 34px);mask-image:radial-gradient(ellipse,black,transparent 90%)}
+#pc-page .pc-floor{position:absolute;z-index:-1;bottom:6%;left:18%;right:18%;height:8%;border-radius:50%;border:1px solid #d5ad673b;background:radial-gradient(ellipse,#000a,transparent 67%);box-shadow:0 0 18px #edd49011}
+#pc-page canvas{display:block;position:absolute;inset:0;touch-action:none;width:100%;height:100%;cursor:grab}
+#pc-page canvas:active{cursor:grabbing}
+#pc-page canvas:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+#pc-page .pc-mask,#pc-page .pc-hint{position:absolute;left:20px;top:17px;text-shadow:0 1px 5px #000;pointer-events:none}
+#pc-page .pc-mask{z-index:2}
+#pc-page .pc-mask small{color:var(--ink);text-transform:uppercase;letter-spacing:.07em;font-size:.76rem}
+#pc-page .pc-mask h2{font-size:clamp(23px,2.3vw,34px);margin-top:5px}
+#pc-page .pc-hint{top:auto;bottom:12px;font-size:.88rem;color:#c3c6d0}
+#pc-page .pc-settings h3{margin-top:0}
+#pc-page .pc-settings label{margin:10px 0}
+#pc-page .pc-settings output{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+#pc-page .pc-settings input[type=range]{display:block;width:100%;margin:0;height:36px;padding:0;cursor:pointer}
+#pc-page .pc-settings small{margin-top:10px}
+#pc-page .pc-gallery{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0}
+#pc-page .pc-gallery a{font-size:.92rem;padding:8px 13px}
+#pc-page .pc-gallery a[aria-current]{background:var(--ink);color:#14151b}
+@media(max-width:780px){
+ #pc-page .pc-pair,#pc-page .pc-atelier{grid-template-columns:minmax(0,1fr)}
+ #pc-page .pc-studio{min-height:0;height:clamp(340px,104vw,490px)}
+ #pc-page .pc-mask{left:15px;top:12px}
+ #pc-page .pc-mask h2{font-size:20px}
+ #pc-page .pc-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #pc-page .pc-row .pc-slot{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+ #pc-page .pc-slot small{width:100%}
+ #pc-page .pc-value,#pc-page .pc-duo,#pc-page .pc-row span{font-size:.9rem;line-height:1.38}
+ #pc-page .pc-value small{font-size:.81rem}
+}

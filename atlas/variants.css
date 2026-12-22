@@ -80,3 +80,5 @@
  .atlas-variants .av-grid:has(.av-card:nth-child(3):last-child):not(:has(.av-card[hidden])) .av-actions>.av-btn svg{display:none}
  .atlas-variants .av-grid:has(.av-card:nth-child(3):last-child):not(:has(.av-card[hidden])) .av-feature{min-height:74px;align-items:flex-start}
 }
+
+.atlas-variants .av-actions [data-av-action=practice]{background:#e8c788;color:#201c15;font-weight:700;grid-column:1/-1;order:-1}

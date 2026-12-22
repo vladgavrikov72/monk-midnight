@@ -1,0 +1,91 @@
+#atlas-studio{--su-line:#ffffff19;--su-green:#a4e6c6}
+#atlas-studio *{min-width:0}
+#atlas-studio .de-body{padding-top:24px}
+#atlas-studio h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2;margin:0 0 16px}
+#atlas-studio h3{font-size:clamp(18px,2vw,24px);line-height:1.25}
+#atlas-studio small{display:block;color:#b8bdcb;font-size:14px;line-height:1.5;margin:5px 0}
+#atlas-studio .de-row{gap:9px;margin:12px 0}
+#atlas-studio select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas-studio .su-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:25px 0 16px}
+#atlas-studio .su-head h2,#atlas-studio .de-box>.su-head:first-child{margin-top:0}
+#atlas-studio .su-head h2{margin-bottom:0}
+#atlas-studio .su-head>span{color:var(--ink);font-weight:750}
+#atlas-studio .su-tabs{display:flex;flex-wrap:wrap;width:fit-content;gap:5px}
+#atlas-studio .su-tabs button{min-height:40px}
+.su-member{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--su-line)}
+.su-member a{font-size:14px;align-self:end;padding-bottom:10px}
+.su-icon,.su-object img{border-radius:8px;object-fit:cover;background:#ffffff0b;border:1px solid var(--su-line)}
+span.su-icon{display:inline-grid;place-items:center;width:42px;height:42px;font-weight:650;color:#cdb288}
+.su-effects,.su-cards,.su-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:12px;margin:12px 0 22px}
+.su-effects{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.su-effect{background:#ffffff05;color:#cfbaa0;border:1px solid var(--su-line);border-radius:10px;padding:13px;font-size:15px}
+#atlas-studio .su-pass{border-color:#85d7ad54;background:#19302b50}
+#atlas-studio .su-pass>b,#atlas-studio .su-pass h3{color:var(--su-green)}
+#atlas-studio .su-effect small{font-size:13px}
+#atlas-studio[data-su-page=team] .de-cols{grid-template-columns:minmax(0,.96fr) minmax(0,1.34fr);gap:22px}
+.su-quiz{max-width:790px;margin:auto}
+#atlas-studio progress{height:9px;width:100%;margin-bottom:18px;accent-color:var(--ink);border:0;border-radius:6px;overflow:hidden}
+#atlas-studio progress::-webkit-progress-bar{background:#32333a}
+#atlas-studio progress::-webkit-progress-value{background:var(--ink)}
+#atlas-studio .su-choices button{min-height:68px;justify-content:flex-start;text-align:left;line-height:1.4}
+.su-switch,.su-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}
+.su-switch label{flex:1 1 190px}
+.su-toolbar{align-items:center;justify-content:space-between;margin-block:0 12px}
+#atlas-studio .su-toolbar .de-row{margin:0}
+.su-battle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.su-battle aside{display:grid;gap:14px}
+.su-battle ol{margin:0;padding-left:23px}
+.su-battle li{padding:9px 0;border-bottom:1px solid var(--su-line)}
+.su-battle li::marker{color:var(--ink);font-weight:700}
+.su-why{color:#c6c6ce}
+#atlas-studio .su-alert{border-color:#d5b68b65;background:linear-gradient(115deg,#29232a,#171923)}
+.su-alert strong,.su-own{color:var(--ink)}
+.su-compact .su-why,.su-compact li:nth-child(n+6),.su-full .su-setup{display:none}
+#atlas-studio .su-compact .su-battle p{font-size:15px;line-height:1.42;margin:9px 0}
+#atlas-studio .su-compact .de-box{padding:17px}
+#atlas-studio .su-compact .su-battle h2,#atlas-studio .su-compact .su-battle h3{font-size:20px;margin-block:8px}
+.su-open,.su-open body{overflow:hidden}
+#atlas-studio .su-full{position:fixed;inset:0;z-index:20000;overflow:auto;overscroll-behavior:contain;background:#101117;padding:0 clamp(12px,2vw,26px) 25px}
+.su-full .su-toolbar{position:sticky;top:0;background:#101117;padding:12px 0}
+.su-map{position:relative;width:100%;aspect-ratio:16/7;min-height:220px;overflow:hidden;border:1px solid #d5b68b60;border-radius:14px;background:linear-gradient(90deg,#ffffff10 1px,transparent 1px) center/5% 100%,linear-gradient(#ffffff10 1px,transparent 1px) center/100% 10%,linear-gradient(#16192365,#1619239c),url(assets/capital.webp) center/cover}
+#atlas-studio .su-block{position:absolute;transform:translate(-50%,-50%);background:#10141beb;border:1px solid #e8ca988c;color:#ecdecc;font-size:clamp(10px,1.25vw,16px);font-weight:750;cursor:grab;user-select:none;touch-action:none;width:19%;height:12%;border-radius:6px;padding:1px;line-height:1.05}
+#atlas-studio .su-block[aria-pressed=true]{color:#241f19;background:var(--ink);border-color:#ffedc8;z-index:2;box-shadow:0 0 0 2px #15161a}
+#atlas-studio .su-block:active{cursor:grabbing}
+#atlas-studio .su-b2{height:16%;background:#213b36ed}
+#atlas-studio .su-b3{background:#352945eb}
+#atlas-studio .su-b5{background:#40252cea}
+#atlas-studio input[type=range]{display:block;width:100%;min-height:36px;margin-top:8px}
+#atlas-studio [data-su-content] .de-grid label{margin:12px 0}
+#atlas-studio textarea[readonly]{font-family:ui-monospace,monospace;font-size:15px;color:#edcf9f;line-height:1.5}
+#atlas-studio input[type=file]{font-size:14px!important}
+.su-profile{padding:14px 0;border-top:1px solid var(--su-line)}
+.su-addons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:5px 18px}
+.su-addons img{border-radius:6px;flex-shrink:0}
+.su-object{display:flex;flex-direction:column;align-items:start}
+.su-object>div:first-child{width:100%}
+.su-object img{float:right;margin-left:10px}
+#atlas-studio .su-object>p{margin:0 0 14px}
+.su-object>a{margin-top:auto}
+#atlas-studio .su-object [aria-pressed=true]{background:var(--ink);color:#191517}
+#atlas-studio [data-su-status]:not(:empty){padding:12px 0;color:var(--ink)}
+@media(max-width:850px){
+ #atlas-studio[data-su-page=team] .de-cols,#atlas-studio .de-grid,.su-battle{grid-template-columns:1fr}
+ .su-battle aside{display:contents}
+ .su-alert{order:-1}
+}
+@media(max-width:540px){
+ #atlas-studio h1{font-size:clamp(28px,8.2vw,38px)}
+ #atlas-studio .de-head .wrap{padding-block:26px}
+ .su-member{grid-template-columns:34px minmax(0,1fr);gap:4px 10px}
+ .su-member a{grid-column:2;padding:5px 0}
+ .su-member .su-icon{width:34px;height:34px}
+ .su-effects{grid-template-columns:1fr}
+ .su-effect{padding:12px}
+ .su-switch label{flex-basis:100%}
+ .su-toolbar{gap:6px;font-size:15px}
+ #atlas-studio .su-toolbar button{font-size:14px;padding:9px}
+ .su-map{min-height:254px}
+ #atlas-studio .su-block{font-size:10px}
+ #atlas-studio .su-tabs{width:100%}
+ #atlas-studio .su-tabs button{flex:auto}
+}

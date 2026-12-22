@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "ATLAS · Гайды WoW Midnight",
+  "short_name": "ATLAS",
+  "description": "Русские гайды по специализациям, варианты талантов и тренировки для WoW Midnight",
+  "lang": "ru-RU",
+  "start_url": "./#app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "icons": [
+    {"src":"assets/app-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"assets/app-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"assets/app-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Сохранённые гайды","url":"./#app"},
+    {"name":"Все классы","url":"./#home"},
+    {"name":"Избранное","url":"./#saved"}
+  ]
+}

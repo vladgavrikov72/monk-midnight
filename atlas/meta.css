@@ -1,0 +1,87 @@
+#atlas-meta{--mxline:#d5b68b35;--mxink:#e7ca9f;max-width:1180px;padding-block:22px 76px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#atlas-meta *{min-width:0}
+#atlas-meta a{color:var(--mxink);text-decoration:none}
+#atlas-meta a:hover{color:#fff3dc}
+#atlas-meta p{line-height:1.6;color:#c7c9d2;margin:8px 0}
+#atlas-meta small{display:block;color:#aeb1be;font:500 13px/1.5 Manrope,sans-serif}
+#atlas-meta h1,#atlas-meta h2,#atlas-meta h3{margin:0;color:#f6edda;font-family:Lora,serif;font-weight:600;letter-spacing:-.02em;line-height:1.18}
+#atlas-meta h1{font-size:clamp(28px,4vw,48px)}
+#atlas-meta h2{font-size:clamp(21px,2.4vw,28px)}
+.mx-over,.mx-section{color:var(--mxink);font:700 12px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.15em;margin-bottom:12px}
+#atlas-meta .mx-section{font-size:17px;margin:26px 0 8px}
+.mx-banner{border:1px solid var(--mxline);border-radius:18px;padding:clamp(20px,4vw,44px);background:linear-gradient(90deg,#17161dfa 10%,#17161de0 55%,#17161d22),url(assets/spec-art/death-knight-blood.webp) right 28%/cover}
+.mx-banner p{max-width:610px}
+#atlas-meta .mx-banner small{color:var(--mxink);margin-top:15px}
+.mx-tabs,.mx-links,.mx-top,.mx-pages,.mx-mix,.mx-filters,.mx-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mx-tabs{margin:18px 0}
+.mx-top,.mx-pages{justify-content:space-between;margin:16px 0}
+.mx-filters{margin-bottom:16px}
+.mx-controls{flex:3 1 540px}
+#atlas-meta label{flex:1 1 154px;font-size:13px;font-weight:600;color:#c9cbd2}
+#atlas-meta .mx-top label{max-width:190px}
+#atlas-meta select,#atlas-meta input,#atlas-meta textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--mxline);background:#101116;color:#efeff1;border-radius:9px;min-height:44px;font:500 15px Manrope,sans-serif;padding:9px 10px}
+#atlas-meta button,.mx-tabs a,.mx-links a,.mx-back{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--mxline);border-radius:9px;color:var(--mxink);font-weight:700;font-size:14px;padding:8px 14px;cursor:pointer;background:#d5b68b0c}
+#atlas-meta button:hover,.mx-links a:hover,.mx-tabs a:hover{border-color:#e7ca9fb0}
+#atlas-meta [aria-current=page],#atlas-meta button[aria-pressed=true]{background:var(--mxink);color:#191517}
+.mx-tabs a{min-width:115px}
+#atlas-meta button:disabled{opacity:.42;cursor:default}
+#atlas-meta button.mx-add{width:42px;flex-shrink:0;padding:0;font-size:21px}
+#atlas-meta button.mx-full{font-size:12px}
+#atlas-meta .mx-hint{font-size:14px;color:#b9bdc9;margin:14px 0 25px}
+.mx-panel,.mx-grid article,.mx-sources,.mx-note{background:#191a21;border:1px solid var(--mxline);border-radius:16px;padding:clamp(14px,2vw,24px);margin:18px 0}
+.mx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));gap:12px}
+.mx-grid article{margin:0}
+.mx-grid .mx-top,.mx-panel .mx-top{flex-wrap:nowrap;margin-top:0}
+.mx-compare{margin-bottom:30px}
+#atlas-meta dl{display:grid;gap:8px;margin:16px 0}
+.mx-panel dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+#atlas-meta dl>div{background:#101117;border-radius:8px;padding:12px}
+#atlas-meta dt{font-size:13px;color:#b8bac5}
+#atlas-meta dd{margin:0;color:#efe2ca;font-weight:700}
+.mx-panel dd{font-size:21px}
+.mx-grid dl>div{display:flex;align-items:center;justify-content:space-between}
+.mx-build{border-top:1px solid var(--mxline);margin-top:14px;padding-top:14px}
+.mx-build b{display:block;margin-top:5px}
+.mx-build p{font-size:14px}
+.mx-row{display:flex;gap:12px;align-items:center;border-bottom:1px solid #ffffff16;padding:8px}
+.mx-row:hover,.mx-people>div:hover{background:#d5b68b0b}
+.mx-row>a{flex:1;display:grid;grid-template-columns:35px minmax(200px,1.3fr) 1fr minmax(145px,.6fr);gap:14px;align-items:center;padding:5px 0}
+.mx-rank{color:#b4b8c5;text-align:center;font-size:14px;font-weight:700}
+.mx-id{display:flex;gap:12px;align-items:center;font-size:17px}
+.mx-icon{flex-shrink:0;border:1px solid var(--mc);border-radius:10px;object-fit:cover}
+.mx-id b{color:var(--mc);display:block;line-height:1.35}
+.mx-panel .mx-id b{font-size:clamp(19px,2.6vw,27px)}
+.mx-bar:has(>div){background:#ffffff0e;border-radius:4px;overflow:hidden}
+.mx-bar>div{height:6px;border-radius:4px}
+.mx-score{color:#efe4d2;text-align:right;font-size:19px}
+.mx-grade{display:inline-block;font-size:19px;line-height:31px;height:32px;width:36px;border-radius:9px;background:#ffffff0a;text-align:center;font-weight:800}
+.mx-S{color:#ffc477}.mx-A{color:#bf99ff}.mx-B{color:#8fceff}.mx-C{color:#bcc6d4}
+.mx-mix span{background:#d5b68b0c;border:1px solid var(--mxline);border-radius:8px;color:var(--mxink);font-size:14px;padding:8px 12px}
+.mx-people{margin-top:16px;scroll-margin-top:106px}
+.mx-people>div{display:grid;grid-template-columns:40px 1fr 1fr 110px;gap:12px;align-items:center;border-bottom:1px solid #ffffff16;padding:12px 0}
+.mx-people strong{text-align:right}
+.mx-sources{font-size:15px}
+.mx-sources summary{cursor:pointer;color:var(--mxink);font-weight:700}
+#atlas-meta .mx-sources p{margin:12px 0}
+@media(max-width:780px){
+ .mx-row>a{grid-template-columns:24px 1fr minmax(80px,26%);gap:8px}
+ .mx-bar{display:none}
+ .mx-id{font-size:15px;gap:8px}
+ .mx-row{padding-inline:0;gap:8px}
+ .mx-banner{background-position:center;background-image:linear-gradient(90deg,#17161dfa,#17161da6),url(assets/spec-art/death-knight-blood.webp)}
+ .mx-people>div{grid-template-columns:26px 1fr 1fr 60px;gap:8px;font-size:14px}
+}
+@media(max-width:530px){
+ .mx-row>a{grid-template-columns:20px 1fr;gap:6px 9px}
+ .mx-score{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;text-align:left;font-size:16px}
+ .mx-row .mx-icon{width:34px;height:34px}
+ .mx-row .mx-grade{font-size:16px;line-height:26px;height:26px;width:34px}
+ .mx-people>div{grid-template-columns:22px 1fr 56px}
+ .mx-people>div>div:nth-child(3){grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 10px}
+ .mx-people strong{grid-area:1/3}
+ .mx-pages{font-size:13px;gap:5px}
+ #atlas-meta .mx-pages button{padding-inline:7px}
+ #atlas-meta .mx-top label{max-width:none}
+ #atlas-meta input,#atlas-meta select{font-size:16px}
+ .mx-tabs a{flex:auto}
+}
