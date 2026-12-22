@@ -368,7 +368,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){closePop();$('#hover').hidden=true}
- if(e.key==='Enter'&&e.target.id==='query')$('#results button')?.click();
+ if(e.key==='Enter'&&e.target.id==='query'&&!e.isComposing){e.preventDefault();$('#results button')?.click()}
  if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'))&&!dialog.open&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();search()}
 });
 function showTip(el){

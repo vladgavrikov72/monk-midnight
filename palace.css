@@ -88,3 +88,5 @@ body .nav{
 .nav:has(.enterChar[aria-current]) .desk .opener[aria-current]::before,.nav:has(.enterChar[aria-current]) .desk .opener[aria-current]::after{opacity:0}
 .nav .enterChar[aria-current]{background:var(--wash);border-color:var(--tint)}
 
+.hero .kicker{width:fit-content;background:rgba(5,13,16,.80);box-shadow:0 0 12px 5px rgba(5,13,16,.80);border-radius:3px}
+.hero .meta a{background:rgba(5,13,16,.76);box-shadow:0 0 10px 4px rgba(5,13,16,.76);border-radius:3px}
