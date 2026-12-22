@@ -2,6 +2,7 @@
 import {createServer} from 'node:http';
 import {watches,validJob} from './watches.mjs';
 import {raiderClient} from './rio.mjs';
+import {atlasLogsRoute} from './wcl.mjs';
 const domains=new Set(['https://vladgavrikov72.github.io','https://monk-midnight.vladgavrikov72.chatgpt.site']);
 const regions=new Set(['eu','us','kr','tw']);
 const codes={
@@ -33,6 +34,7 @@ async function readInput(req){
  try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw fail('INVALID_INPUT')}
 }
 export function app(opts={}){
+ const publicLogs=atlasLogsRoute({request:opts.request,now:opts.now,...opts.wcl,validate,smallJSON,delayOf,fail});
  const rio=raiderClient({request:opts.request,now:opts.now,validate,smallJSON,delayOf,fail});
  const saved=watches({db:opts.db,rio,now:opts.now});
  let job=null;
@@ -52,6 +54,7 @@ export function app(opts={}){
    if(!res.destroyed&&!res.writableEnded){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(data==null?'':JSON.stringify(data))}
   };
   try{
+   if(req.url.split('?',1)[0]==='/api/atlas/logs')return await publicLogs(req,res,reply);
    const origin=req.headers.origin;
    if(origin&&!domains.has(origin))throw fail('WRONG_ORIGIN');
    if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
