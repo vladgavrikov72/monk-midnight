@@ -52,3 +52,20 @@
 @media(max-width:443px){.top .top-right .star-link{display:none}.top .top-inner .brand-small{display:none}.top .top-inner .brand{font-size:19px}}
 @media(max-width:359px){.top .top-inner{padding-inline:7px}.top .top-right{gap:3px}.top .top-inner .brand{font-size:16px;gap:3px}.top .au-player #atlas-sound,.top #au-open,.top #mobileNav,.top .top-right #motion{min-width:34px;width:34px}}
 @media(min-width:1091px){.top #mobileLinks{display:none!important}}
+.top .top-inner .brand>span:last-child{letter-spacing:.065em;white-space:nowrap;line-height:1.07}
+.brand .aw-wow{font-style:normal;color:var(--gold,#efcf93)}
+.top .top-inner .brand-small{letter-spacing:.12em}
+@media (min-width:1091px) and (max-width:1180px){
+ .top .top-inner .brand>span:last-child{font-size:15px;letter-spacing:.035em}
+ .top .top-inner>nav{gap:9px}
+}
+@media(max-width:460px){
+ .top .top-inner .brand>span:last-child{font-size:clamp(13px,3.8vw,17px);letter-spacing:.035em}
+ .top .top-inner .brand{gap:4px}
+ .top .top-inner{gap:4px;padding-inline:8px}
+}
+@media(max-width:375px){
+ .top .top-right{gap:3px}
+ .top .au-player #atlas-sound,.top #au-open,.top #mobileNav,.top .top-right #motion{min-width:33px;width:33px}
+ .top .top-inner .brand>.midnight-mark{max-width:38px}
+}

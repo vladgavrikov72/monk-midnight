@@ -21,7 +21,7 @@ window.AtlasCompanion=(()=>{
  window.addEventListener('appinstalled',()=>{installed=true;prompt=null;paintInstall()});
  function paintInstall(){
   const slot=q('[data-ac-install]');if(!slot)return;
-  slot.innerHTML=installed?'<b>Приложение запущено отдельно</b>':prompt?btn('install','Установить ATLAS',true):btn('how','Как установить');
+  slot.innerHTML=installed?'<b>Приложение запущено отдельно</b>':prompt?btn('install','Установить ATLASWOW',true):btn('how','Как установить');
  }
  function state(t,p=-1){
   progress=t;progressPct=p;
@@ -212,7 +212,7 @@ window.AtlasCompanion=(()=>{
    if(!checked)throw Error('offline');
    const bits=[];
    if(patches.length)bits.push('Новости об обновлениях · '+patches.length);
-   if(updated.size)bits.push('Изменились основные коды ATLAS · '+updated.size);
+   if(updated.size)bits.push('Изменились основные коды ATLASWOW · '+updated.size);
    if(changed.size)bits.push('Method обновил страницы талантов · '+changed.size);
    p.checked=Date.now();
    if(bits.length){
@@ -224,7 +224,7 @@ window.AtlasCompanion=(()=>{
    if(bits.length&&p.enabled&&p.system&&'Notification' in window&&Notification.permission==='granted'){
     try{
      const reg=await worker;
-     await reg.showNotification('ATLAS · Билды и патчи',{body:p.message.body,tag:'atlas-guides',icon:new URL('assets/app-192.png',base).href,data:{target:p.message.target}});
+     await reg.showNotification('ATLASWOW · Билды и патчи',{body:p.message.body,tag:'atlas-guides',icon:new URL('assets/app-192.png',base).href,data:{target:p.message.target}});
     }catch{noticeText+=' Система не показала уведомление.'}
    }
   }catch{noticeText='Проверить изменения не удалось. Попробуй снова при стабильном подключении.'}
@@ -259,9 +259,9 @@ window.AtlasCompanion=(()=>{
  function render(path){
   const s=lookup(path)||lookup(selected)||specs()[0];
   selected=key(s);
-  return '<section class="de localized-explicit" id="ac-app">'+AtlasDesk.head('Все разделы','ATLAS с собой','Сохрани гайд на устройстве или перенеси экипировку из игры вручную.')+
+  return '<section class="de localized-explicit" id="ac-app">'+AtlasDesk.head('Все разделы','ATLASWOW с собой','Сохрани гайд на устройстве или перенеси экипировку из игры вручную.')+
     '<div class="de-body wrap"><div id="de-sync"></div>'+
-    '<section class="ac-install"><img src="assets/app-192.png" alt="" width="68" height="68"><div><h2>Приложение ATLAS</h2><p>Быстрый доступ с домашнего экрана или рабочего стола.</p></div><div data-ac-install></div></section>'+
+    '<section class="ac-install"><img src="assets/app-192.png" alt="" width="68" height="68"><div><h2>Приложение ATLASWOW</h2><p>Быстрый доступ с домашнего экрана или рабочего стола.</p></div><div data-ac-install></div></section>'+
     '<details class="ac-how"><summary>Установка на телефоне и компьютере</summary><p>В Chrome или Edge открой меню страницы и выбери установку приложения. В Safari на iPhone или iPad открой «Поделиться» и выбери «На экран Домой». Способ установки зависит от браузера. Чтобы читать без сети, сохрани гайд отдельно в установленном приложении.</p></details>'+
     '<div class="ac-columns"><section class="ac-copy"><span class="ac-over">На устройстве</span><h2>Гайды без сети</h2>'+
     '<p>Сохрани одну специализацию с рейдом и М+, талантами, экипировкой, прокачкой и тренировками. Для видео, музыки, внешних ссылок и поиска персонажей нужен интернет.</p>'+
@@ -277,7 +277,7 @@ window.AtlasCompanion=(()=>{
     '<li>Скопируй выделенный текст. В разделе <a href="#plan">«Мой герой»</a> выбери ту же специализацию и открой «Импорт из игры».</li></ol>'+
     '<small>Экспорт запускается только по команде. Аддон не отправляет сообщения, не загружает профиль и не переносит таланты.</small></section></div>'+
     '<section class="ac-alerts"><span class="ac-over">Изменения</span><h2>Патчи и билды</h2>'+
-    '<p>Сверяем новости Blizzard об обновлениях, основные коды ATLAS и страницы талантов Method. Первая проверка запоминает текущую версию. При включённой проверке изменения ищем при открытии и возврате в приложение, затем раз в час на активной вкладке. При закрытом приложении уведомлений нет.</p>'+
+    '<p>Сверяем новости Blizzard об обновлениях, основные коды ATLASWOW и страницы талантов Method. Первая проверка запоминает текущую версию. При включённой проверке изменения ищем при открытии и возврате в приложение, затем раз в час на активной вкладке. При закрытом приложении уведомлений нет.</p>'+
     '<div data-ac-alerts></div></section></div></section>';
  }
  async function clicked(e){

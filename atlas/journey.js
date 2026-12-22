@@ -1,6 +1,126 @@
-/* Atlas · курс для первой встречи с миром */
+/* ATLASWOW · курс для первой встречи с миром */
 window.AtlasJourney=(()=>{
  'use strict';
+/* The exact 2172 × 724 illustration is mapped into the visible picture, independent
+   of pixel density. The horizon, pool and the sun stay anchored on narrow screens. */
+class JourneySky extends HTMLElement {
+ connectedCallback(){
+  const canvas=this.querySelector('canvas'),g=canvas?.getContext('2d');
+  if(!g)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const pi=Math.PI,s=Math.sin,c=Math.cos,wrap=x=>x-Math.floor(x);
+  let seed=8301;
+  const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  const gold=Array.from({length:64},()=>[rnd(),rnd(),rnd(),rnd()]);
+  const leaves=Array.from({length:14},()=>[rnd(),rnd(),rnd()]);
+  let frame=0,t=0,last=0,visible=false,w,h,scale,left,top;
+  function fit(){
+   w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
+   const d=Math.min(devicePixelRatio||1,1.65,2400/w);
+   canvas.width=Math.ceil(w*d);canvas.height=Math.ceil(h*d);
+   const mobile=matchMedia('(max-width:620px)').matches,tablet=matchMedia('(max-width:800px)').matches;
+   scale=mobile?h/724:Math.max(w/2172,h/724);
+   left=(w-scale*2172)*(mobile?.84:tablet?.66:.65);
+   top=(h-scale*724)*(tablet?.40:.5);
+   g.setTransform(d*scale,0,0,d*scale,d*left,d*top);
+   draw()
+  }
+  function glow(x,y,r,colour,a){
+   g.globalAlpha=a;const v=g.createRadialGradient(x,y,0,x,y,r);
+   v.addColorStop(0,colour);v.addColorStop(1,'rgba(255,195,96,0)');
+   g.fillStyle=v;g.fillRect(x-r,y-r,2*r,2*r)
+  }
+  function gleam(x,y,r,a){
+   if(a<.018)return;
+   glow(x,y,r*1.6,'#ffe899',a*.8);
+   g.save();g.translate(x,y);g.rotate(-.16);g.fillStyle='#fffee2';g.globalAlpha=a;
+   g.beginPath();g.moveTo(-r,0);g.lineTo(-1,-1);g.lineTo(0,-r*.76);g.lineTo(1,-1);
+   g.lineTo(r,0);g.lineTo(1,1);g.lineTo(0,r*.76);g.lineTo(-1,1);g.closePath();g.fill();g.restore()
+  }
+  function draw(){
+   if(!scale)return;
+   g.save();g.resetTransform();g.clearRect(0,0,canvas.width,canvas.height);g.restore();
+   g.globalCompositeOperation='screen';
+   const day=.5+.5*s(t*1.12);
+   glow(1469,141,174+day*87,'#ffb74b',.36+day*.28);
+   // Thin shafts and a moving veil of warm light across the valley.
+   for(let i=0;i<9;i++){
+    const angle=.07+i*.195+.057*s(.5*t+1.7*i),r=330+i%4*101;
+    g.save();g.translate(1469,141);g.rotate(angle);
+    const v=g.createLinearGradient(0,10,0,r);
+    v.addColorStop(0,'#fff4c9');v.addColorStop(1,'rgba(255,208,120,0)');
+    g.fillStyle=v;g.globalAlpha=.105+.062*s(t*.93+i*4);
+    g.beginPath();g.moveTo(-3,4);g.lineTo(6,4);g.lineTo(28+i%3*16,r);g.lineTo(-10,r);g.fill();g.restore()
+   }
+   for(const [x,y,a] of [[1816,348,0],[1655,373,3],[2049,265,1],[1283,17,5],[1942,395,6],[1296,118,2],[1408,206,2.4],[2006,610,4]]){
+    gleam(x,y,22,Math.max(0,c(t*1.4+a))**21)
+   }
+   // River highlights follow its bends. Falling spray drifts at the cliff edges.
+   for(let i=0;i<gold.length;i++){
+    const [u,v,z,p]=gold[i],a=wrap(u+t*.095),x=1213-a*250+(v-.5)*(45+a*201)+23*s(12*a),y=545+145*a;
+    g.fillStyle='#fff7d1';g.globalAlpha=.82*Math.max(0,s(7*t+40*z))**3;
+    g.fillRect(x,y,4+12*p,1.1+z*1.8);
+    if(i<14)gleam(x,y,7,g.globalAlpha*.85)
+   }
+   for(const [x,y,dx,dy] of [[971,311,-12,56],[998,304,-13,62],[1504,278,12,43],[1521,289,10,35]]){
+    for(let i=0;i<18;i++){
+     const [u,v,z]=gold[i],a=wrap(u+t*(.58+.45*z));
+     g.fillStyle='#e3f6ff';g.globalAlpha=.34*s(pi*a);
+     g.beginPath();g.ellipse(x+dx*a+(v-.5)*12,y+a*dy,1+z,2+z*5,-dx/dy,0,pi*2);g.fill()
+    }
+    glow(x+dx,y+dy,30+5*s(t*2+x),'#ccedff',.35)
+   }
+   g.globalCompositeOperation='source-over';
+   // A flock crosses the pass, banking and flapping out of phase.
+   for(let i=0;i<7;i++){
+    const p=wrap(.38+t/33),x=420+2130*p-i*34,y=96+35*s(p*7)+i%3*14+12*c(t*.65+i);
+    const flap=s(t*(4.4+i*.13)+i*2.7),scale=.74+i%4*.10;
+    g.save();g.translate(x,y);g.rotate(.15*c(t*.65+i));g.scale(scale,scale);
+    g.fillStyle='#382f40';g.globalAlpha=.70;
+    g.beginPath();g.moveTo(-13,-flap*9);g.quadraticCurveTo(-6,-flap*7-3,0,0);
+    g.quadraticCurveTo(6,-flap*7-2,12,-flap*9);g.quadraticCurveTo(6,-flap*4,1,3);
+    g.lineTo(-2,3);g.quadraticCurveTo(-6,-flap*4,-13,-flap*9);g.fill();g.restore()
+   }
+   for(const [u,v,z] of leaves){
+    const p=wrap(u+t*(.058+z*.035)),x=675+v*1290+297*p+62*s(16*p+v*20),y=-28+p*795+14*s(p*24);
+    const size=5+9*z;
+    g.save();g.translate(x,y);g.rotate(p*8+2*s(t*1.1+u*50));
+    g.scale(size,size*(.12+.55*Math.abs(c(19*p+u))));
+    g.fillStyle=z>.65?'#e79c31':'#ffce60';g.globalAlpha=.82*Math.min(1,5*p,5*(1-p));
+    g.beginPath();g.moveTo(-1,0);g.quadraticCurveTo(.1,-1,1,0);g.quadraticCurveTo(-.12,1,-1,0);g.fill();
+    g.fillStyle='#a85b23';g.globalAlpha*=.63;g.fillRect(-.98,-.04,1.6,.105);g.restore()
+   }
+   g.globalCompositeOperation='screen';
+   for(const [u,v,z,k] of gold){
+    const p=wrap(u+t*(.045+.04*k)),x=800+v*1480-138*p+33*c(t*.8+z*24),y=725-p*352+18*s(t*1.4+k*10);
+    const a=s(p*pi)*(.58+.41*s(t*1.9+u*60));
+    glow(x,y,7+6*k,'#ffbd50',.65*a);g.fillStyle='#ffef9a';g.globalAlpha=a;
+    g.beginPath();g.arc(x,y,1+2*z,0,pi*2);g.fill()
+   }
+   g.globalAlpha=1
+  }
+  function loop(ms){
+   if(!last||ms-last>=32){
+    t+=last?Math.min(ms-last,66)/1000:0;last=ms;draw()
+   }
+   frame=requestAnimationFrame(loop)
+  }
+  function play(){
+   cancelAnimationFrame(frame);last=0;
+   const still=reduce.matches||document.body.classList.contains('pause');
+   if(visible&&!still&&!document.hidden)frame=requestAnimationFrame(loop)
+  }
+  const screen=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()});
+  const size=new ResizeObserver(fit),motion=new MutationObserver(play);
+  screen.observe(this);size.observe(canvas);motion.observe(document.body,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',play);reduce.addEventListener('change',play);
+  this.stop=()=>{screen.disconnect();size.disconnect();motion.disconnect();cancelAnimationFrame(frame);
+   document.removeEventListener('visibilitychange',play);reduce.removeEventListener('change',play)}
+ }
+ disconnectedCallback(){this.stop?.()}
+}
+if(window.customElements&&!customElements.get('journey-sky'))customElements.define('journey-sky',JourneySky);
+
  const chapters=[
  ['story','История Азерота','Почему все говорят о Солнечном Колодце','Начни с короткой истории мира. Позже герои из неё встретятся в заданиях. Здесь нет развязки Midnight.'],
  ['install','Перед входом','Как попасть в нужную версию игры','В Battle.net рядом живут несколько разных игр под одним знаком WoW. Начни с выбора версии и региона.'],
@@ -127,7 +247,7 @@ window.AtlasJourney=(()=>{
   const n=idx(slug),c=chapters[n],finished=done(),next=chapters.find(z=>!finished.includes(z[0]))||chapters[0];
   const initial=create()||SPECS.find(v=>v.cls==='hunter'&&v.id==='beast-mastery')||SPECS[0];
   return `<div class="jr-course localized-explicit">
-    <section class="jr-landscape"><div class="wrap"><div class="jr-overline">Первые шаги · World of Warcraft</div><h1>Добро пожаловать<br>в Азерот</h1>
+    <section class="jr-landscape"><journey-sky aria-hidden="true"><canvas></canvas></journey-sky><div class="wrap"><div class="jr-overline">Первые шаги · World of Warcraft</div><h1>Добро пожаловать<br>в Азерот</h1>
     <p>Узнай, с чего началась война, создай героя и пройди первое подземелье. Всё с нуля, в своём темпе.</p>
     <div class="btns"><a class="btn primary" href="#beginner/${next[0]}">${finished.length===chapters.length?'Начать с первой главы':finished.length?'Продолжить':'Начать с истории'} →</a><a href="#beginner/hero" class="btn secondary">Выбрать героя</a></div>
     </div></section>

@@ -1,4 +1,4 @@
-/* ATLAS Companion v19. This worker reads only explicit public guide snapshots.
+/* ATLASWOW Companion v19. This worker reads only explicit public guide snapshots.
    No incidental browsing or authenticated request is written to Cache Storage. */
 'use strict';
 const base=self.registration.scope,prefix='atlas.offline.v19:'+base;
@@ -41,7 +41,7 @@ self.addEventListener('fetch',ev=>{
    if(copy)return copy;
   }catch{}
   if(online)return online;
-  if(req.mode==='navigate')return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS · Нет сети</title><body style="background:#11131a;color:#fff4d9;font:18px/1.6 system-ui;padding:8vw"><h1>ATLAS</h1><p>Здесь ещё нет сохранённых гайдов. Подключись к сети, открой «Приложение» и сохрани нужную специализацию.</p><button onclick="location.reload()">Повторить</button></body></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+  if(req.mode==='navigate')return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLASWOW · Нет сети</title><body style="background:#11131a;color:#fff4d9;font:18px/1.6 system-ui;padding:8vw"><h1>ATLASWOW</h1><p>Здесь ещё нет сохранённых гайдов. Подключись к сети, открой «Приложение» и сохрани нужную специализацию.</p><button onclick="location.reload()">Повторить</button></body></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
   return Response.error();
  })());
 });

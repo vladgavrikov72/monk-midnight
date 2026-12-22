@@ -1,4 +1,4 @@
-/* ATLAS. One manual spell cast per macro, no input scripts. */
+/* ATLASWOW. One manual spell cast per macro, no input scripts. */
 window.AtlasMacros=(()=>{
  'use strict';
  const catalog={
@@ -1797,7 +1797,7 @@ window.AtlasMacros=(()=>{
    return ['book',a.scope==='Книга заклинаний'?'Книга заклинаний':'Сверь в игре']
  }
  function sheet(d,name){
-  return ['ATLAS   /   '+name+'   /   12.1.7 · ruRU','Открой /macro, создай отдельный макрос со значком вопроса и вставь две строки, начиная с #showtooltip. Перетащи значок на панель. Сверь таланты и названия в книге заклинаний.','Назначить живую цель фокусом под курсором или по текущей цели\n'+focus+'\n\nСнять фокус отдельной командой\n/clearfocus','Условия выбирают первую подходящую цель. Дальность, препятствия и готовность заклинания проверь сам.',...records(d).map((x,i)=>(i+1)+'. '+x.title+'   /   '+modes[x.m]+'\n'+x.spell.name+'   ·   '+x.aim+'\n'+x.use+'\n'+x.help+'\n\n'+x.code)].join('\n\n')
+  return ['ATLASWOW   /   '+name+'   /   12.1.7 · ruRU','Открой /macro, создай отдельный макрос со значком вопроса и вставь две строки, начиная с #showtooltip. Перетащи значок на панель. Сверь таланты и названия в книге заклинаний.','Назначить живую цель фокусом под курсором или по текущей цели\n'+focus+'\n\nСнять фокус отдельной командой\n/clearfocus','Условия выбирают первую подходящую цель. Дальность, препятствия и готовность заклинания проверь сам.',...records(d).map((x,i)=>(i+1)+'. '+x.title+'   /   '+modes[x.m]+'\n'+x.spell.name+'   ·   '+x.aim+'\n'+x.use+'\n'+x.help+'\n\n'+x.code)].join('\n\n')
  }
  const copyIcon='<svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>';
  const copy=(code,label='Скопировать')=>`<div class="mk-code"><pre tabindex="0"><code>${h(code)}</code></pre><button type="button" class="mk-copy" aria-label="${h(label)}" data-mk-copy>${copyIcon}<span aria-live="polite">Скопировать</span></button></div>`;

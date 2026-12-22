@@ -11,7 +11,7 @@ window.AtlasCompare=(()=>{
  const slots={mainhand:'Правая рука',offhand:'Левая рука',head:'Голова',neck:'Шея',shoulder:'Плечи',back:'Спина',chest:'Грудь',wrist:'Запястья',hands:'Кисти рук',waist:'Пояс',legs:'Ноги',feet:'Ступни',finger:'Кольца',trinket:'Аксессуары'};
  const slot=k=>String(k).replace(/[12]$/,'').replace(/_/g,'');
  const regions={eu:'Европа',us:'Америка и Океания',tw:'Тайвань',kr:'Корея'};
- const modes={input:'Вставить /aatlas или /simc',rio:'Запросить у Raider.IO',saved:'Сохранённая Оружейная',local:'Текущий импорт в ATLAS'};
+ const modes={input:'Вставить /aatlas или /simc',rio:'Запросить у Raider.IO',saved:'Сохранённая Оружейная',local:'Текущий импорт в ATLASWOW'};
  let root=null,last=null,controller=null,ticket=0,cleanup=()=>{};
  function source(i){
   const n=i?'Б':'А';
@@ -28,7 +28,7 @@ window.AtlasCompare=(()=>{
   return '<section id="pc-page" class="de localized-explicit">'+AtlasDesk.head('Все разделы','Сравнение героев','Сопоставь надетые вещи и таланты двух героев одной специализации или два набора одного персонажа.',s)+
    '<div class="wrap de-body"><div class="pc-top"><label>Специализация обоих героев<select id="pc-spec">'+list(Object.fromEntries(specs().map(x=>[slug(x),x.className+' · '+x.name])),slug(s))+'</select></label><a href="#app">Скачать /aatlas ↗</a><a href="#model">3D-примеры ↗</a></div>'+
    '<form id="pc-form"><div class="pc-pair">'+source(0)+source(1)+'</div><div class="de-row"><button type="submit" class="de-main">Сравнить героев</button><button type="button" class="de-btn" data-pc-swap>Поменять местами</button><button type="button" class="de-btn" data-pc-clear>Очистить</button></div></form>'+
-   '<p class="de-note">Текст выгрузок обрабатывается в этой вкладке. Для названий подгружаются части русского справочника ATLAS. Сравнение очищается при выходе из этих двух разделов.</p>'+
+   '<p class="de-note">Текст выгрузок обрабатывается в этой вкладке. Для названий подгружаются части русского справочника ATLASWOW. Сравнение очищается при выходе из этих двух разделов.</p>'+
    '<p id="pc-status" role="status"></p><div id="pc-results" tabindex="-1"></div></div></section>';
  }
  async function remote(x,s,signal){
@@ -432,7 +432,7 @@ window.AtlasCompare=(()=>{
  }
  function model(path){
   const id=Object.hasOwn(slots,slot(path))?slot(path):'mainhand';
-  return '<section class="de localized-explicit" id="pc-page" data-shape="'+id+'">'+AtlasDesk.head('Все разделы','Формы экипировки','Условные 3D-примеры по слотам. Каждая форма создана для ATLAS. Внешность конкретных предметов в игре может отличаться.')+
+  return '<section class="de localized-explicit" id="pc-page" data-shape="'+id+'">'+AtlasDesk.head('Все разделы','Формы экипировки','Условные 3D-примеры по слотам. Каждая форма создана для ATLASWOW. Внешность конкретных предметов в игре может отличаться.')+
    '<div class="wrap de-body"><div class="pc-top"><label>Слот<select id="pc-slot">'+list(slots,id)+'</select></label><a href="#compare">Сравнение героев ↗</a></div>'+
    '<div class="pc-atelier"><section class="pc-studio"><div class="pc-mask"><small>3D · Учебная форма</small><h2>'+names[id]+'</h2></div>'+
    '<canvas width="600" height="500" tabindex="0" aria-label="Объёмная модель · '+names[id]+'. Вращение стрелками, плюс и минус для масштаба, Home для сброса."></canvas>'+

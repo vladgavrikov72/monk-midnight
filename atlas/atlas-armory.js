@@ -357,7 +357,7 @@ window.AtlasArmory=(()=>{
  }
  function render(){
   return '<section class="wrap" id="atlasArmory"><div class="aaOpening">'+
-   '<div class="aaIntro"><span>ATLAS <i></i> ПЕРСОНАЖИ</span><h1>Оружейная</h1><p>Найди персонажа по нику и игровому миру. Проверь экипировку, ключи М+ и прогресс в рейдах.</p></div>'+
+   '<div class="aaIntro"><span>ATLASWOW <i></i> ПЕРСОНАЖИ</span><h1>Оружейная</h1><p>Найди персонажа по нику и игровому миру. Проверь экипировку, ключи М+ и прогресс в рейдах.</p></div>'+
    '<form id="aaFind" autocomplete="off" novalidate><div class="aaFields">'+
    '<label>Регион<select id="aaRegion">'+Object.entries(regions).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>'+
    '<div class="aaRealmBox"><label for="aaRealm">Игровой мир</label><input id="aaRealm" type="text" spellcheck="false" maxlength="80" placeholder="Например, Гордунни" role="combobox" aria-controls="aaRealms" aria-expanded="false" aria-autocomplete="list"><div role="listbox" aria-label="Игровые миры" id="aaRealms" hidden></div></div>'+

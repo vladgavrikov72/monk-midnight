@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "ATLAS · Гайды WoW Midnight",
-  "short_name": "ATLAS",
+  "name": "ATLASWOW · Гайды WoW Midnight",
+  "short_name": "ATLASWOW",
   "description": "Русские гайды по специализациям, варианты талантов и тренировки для WoW Midnight",
   "lang": "ru-RU",
   "start_url": "./#app",

@@ -1,9 +1,9 @@
-/* ATLAS appearance. Theme and sound preferences are local to the current browser.
+/* ATLASWOW appearance. Theme and sound preferences are local to the current browser.
    All interface cues are synthesised at the time of a user gesture. */
 window.AtlasStyle=(()=>{
  'use strict';
  const themes=[
-  ['atlas','ATLAS','#edcf96','#785c38','Золотой звон','',392,[0,7,12],.16,.52,.62],
+  ['atlas','ATLASWOW','#edcf96','#785c38','Золотой звон','',392,[0,7,12],.16,.52,.62],
   ['warrior','Воин','#eac18a','#934824','Стальной удар','arms',146.83,[0,12,7],.07,.24,1.31],
   ['paladin','Паладин','#ffb8d5','#9d415a','Перезвон','retribution',349.23,[0,4,12],.12,.63,.94],
   ['hunter','Охотник','#bfe991','#456530','Тетива','marksmanship',293.66,[12,7,2],.085,.27,1.12],
