@@ -20,7 +20,7 @@ window.Loadouts=(()=>{
      <div class="ld-head"><b>${title}</b><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" aria-label="Источник билда · ${title} · ${b.source}">${b.source} ↗</a></div>
      <h4>${esc(b.title)}</h4>
      <div class="ld-actions">${copy(s,m,'Скопировать билд')}<button type="button" class="ld-more" aria-controls="ld-details" aria-expanded="false" data-which="${m}">Таланты</button></div>
-     <details class="ld-raw"><summary>Строка импорта</summary><textarea rows="3" readonly aria-label="Импорт · ${title}" spellcheck="false">${b.code}</textarea></details></article>`
+     <button type="button" class="ld-train" data-lesson="${m}" data-lesson-key="${key(s)}">Тренироваться с этим билдом →</button><details class="ld-raw"><summary>Строка импорта</summary><textarea rows="3" readonly aria-label="Импорт · ${title}" spellcheck="false">${b.code}</textarea></details></article>`
    }).join('')}</div>
    <div class="ld-foot"><button type="button" class="ld-compare" data-which="diff" aria-controls="ld-details" aria-expanded="false">Сравнить билды</button>
     <span>В игре открой «Таланты» → список наборов → «Импорт». Вставь код и дай набору имя.</span></div>
@@ -61,7 +61,7 @@ window.Loadouts=(()=>{
   panel.textContent='Загружаем таланты…';
   try{
     if(!cache.has(spec)){
-      const res=await fetch('assets/loadouts/'+spec+'.json?v=9.0');
+      const res=await fetch('assets/loadouts/'+spec+'.json?v=10.0');
       if(!res.ok)throw Error('load');
       cache.set(spec,await res.json())
     }
