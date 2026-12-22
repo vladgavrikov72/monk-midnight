@@ -47,7 +47,7 @@ test('Raider.IO uses public profiles only and never caches them',async t=>{
   assert.deepEqual(data.profile.items.map(x=>x.slot),['head','main_hand','off_hand']);
   assert.equal(data.profile.avatar,media+'-avatar.jpg');assert.equal(data.profile.render,media+'-main-raw.png');
   assert.equal(data.profile.race,'Night Elf');assert.equal(data.profile.faction,'alliance');assert.equal(data.profile.ilvl,320);
-  assert.deepEqual(data.profile.items[0],{slot:'head',id:101,name:'Hat',ilvl:323,icon:'inv_helm-01',quality:4,enchant:1001,gems:[501,501],upgrade:null,maxUpgrade:null});
+  assert.deepEqual(data.profile.items[0],{slot:'head',id:101,name:'Hat',ilvl:323,icon:'inv_helm-01',quality:4,enchant:1001,enchantItem:555,enchantName:'',gems:[501,501],upgrade:null,maxUpgrade:null});
   assert.equal(data.profile.items[1].enchant,null);assert.deepEqual(data.profile.items[1].gems,[]);
   assert.equal(data.profile.items[2].gems,null);
  }
@@ -150,4 +150,14 @@ test('Request counter rejects the seventeenth lookup without an upstream call',a
  const {call,requests}=fixture(t);
  for(let i=0;i<16;i++)assert.equal((await call()).status,200);
  const limited=await call();assert.equal(limited.status,429);assert(limited.headers.has('retry-after'));assert.equal(requests.length,16)
+});
+
+test('Only show a scroll for one consistent enchantment and a valid item id',()=>{
+ const d=example(),head=d.gear.items.head;
+ const item=()=>normalizeRio(d,query).items[0];
+ head.enchants_detail[0].name='Fine enchant';
+ assert.equal(item().enchantName,'Fine enchant');assert.equal(item().enchantItem,555);
+ head.enchants=[1011];assert.equal(item().enchantItem,undefined);
+ head.enchants=[1001];head.enchants_detail.push({id:556});assert.equal(item().enchantItem,undefined);
+ head.enchants_detail=[{id:-1}];assert.equal(item().enchantItem,undefined)
 });

@@ -62,10 +62,12 @@ function equipment(rows){
   // An absent or contradictory field does not prove a missing enchantment.
   const enchant=positive(it.enchant);
   const agrees=it.enchants==null||(Array.isArray(it.enchants)&&it.enchants.length===1&&it.enchants[0]===enchant);
+  const detail=agrees&&enchant&&Array.isArray(it.enchants_detail)&&it.enchants_detail.length===1?it.enchants_detail[0]:null;
+  const scroll=positive(detail?.id);
   const gems=Array.isArray(it.gems)&&it.gems.length<=16&&it.gems.every(x=>positive(x))?[...it.gems]:null;
   const icon=typeof it.icon==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(it.icon)?it.icon.toLowerCase():'';
   const quality=Number.isInteger(it.item_quality)&&it.item_quality>=0&&it.item_quality<=8?it.item_quality:null;
-  items.push({slot:keys[raw]||raw,id:it.item_id,ilvl:positive(it.item_level,9999),name:label(it.name),icon,quality,enchant:agrees?enchant:null,gems,upgrade:null,maxUpgrade:null})
+  items.push({slot:keys[raw]||raw,id:it.item_id,ilvl:positive(it.item_level,9999),name:label(it.name),icon,quality,...(scroll?{enchantItem:scroll,enchantName:label(detail.name)}:{}),enchant:agrees?enchant:null,gems,upgrade:null,maxUpgrade:null})
  }
  if(!items.length)reject('INCOMPLETE');
  return items
