@@ -10,6 +10,18 @@ window.AtlasArmory=(()=>{
  const when=s=>Number.isFinite(new Date(s||'').getTime())?new Date(s).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'';
  const yesId=x=>Number.isSafeInteger(x)&&x>0&&x<2147483648;
  const svg={
+  helmet:'M4 13V9a8 8 0 0 1 16 0v9l-5 3V11l5-3M4 8l5 3v10l-5-3v-5M12 2v5',
+  necklace:'M3 3l2 7 7 4 7-4 2-7M12 14l3 3-3 5-3-5zM4 7l4 2M20 7l-4 2',
+  shoulder:'M2 14l4-9 10-2 6 8-7 4-6-3zM4 16l5-2 6 3 5-3M5 19l4-2 6 3 4-3',
+  cloak:'M8 3h8l2 4 3 13-9 2-9-2L6 7zM6 7h12M9 10L7 20m8-10 2 10',
+  bracer:'M4 4h16l-2 16H6zM5 8h14M6 16h12M12 9l2 3-2 3-2-3z',
+  glove:'M7 17l-5-7 2-2 4 4V4h3V2h3v2h3v2h3l-2 11zM8 17v4h10v-4',
+  belt:'M2 7l6 1v8l-6-1zM16 8l6-1v8l-6 1M8 7h8v10H8zM12 12h4',
+  pants:'M5 3h14l2 18h-6l-3-11-3 11H3zM5 7h14',
+  boot:'M9 3h11l-2 10 2 7-16 1-1-4 8-5zM10 7h9M4 18l15-1',
+  ring:'M7 5l2-3h6l2 3-5 5zM8 7a7.5 7.5 0 1 0 8 0M7 5h10',
+  trinket:'M12 1l4 5 5 3-2 8-7 6-7-6-2-8 5-3zM12 6l4 5-4 6-4-6z',
+  sword:'M8 13 17 3l5-1-1 5-10 9M6 11l7 7M9 15l-6 6m-1-2 3 3',
   search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
   external:'M14 4h6v6M20 4l-9 9M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5',
   shield:'M12 2l8.4 3v6c0 4.6-3 8.5-8.4 11-5.4-2.5-8.4-6.4-8.4-11V5zM12 7l2.7 4L12 15l-2.7-4z',
@@ -80,7 +92,58 @@ window.AtlasArmory=(()=>{
  }
  const slotOf=el=>el.dataset.aaSlot||el.dataset.aaEntry;
  const gearSelector='[data-aa-slot],[data-aa-entry]';
- const iconImage=name=>typeof name==='string'&&/^[a-z0-9_]{1,128}$/i.test(name)?'<img alt="" src="'+(/^\d+$/.test(name)?'https://render.worldofwarcraft.com/eu/icons/56/':'https://wow.zamimg.com/images/wow/icons/large/')+name+'.jpg" width="48" height="48" referrerpolicy="no-referrer">':'';
+ // Prefer the local artwork for this item ID. Some profile providers send a
+ // question mark (or an icon name missing from their CDN) for newer loot.
+ const localArt=new Map();
+ for(const boss of array(window.ATLAS_ENCOUNTER_EXTRA)){
+  for(const item of array(boss.loot)){
+   if(item.localIcon&&yesId(item.id)&&/^[a-z0-9_-]+$/i.test(item.icon))localArt.set(item.id,'assets/encounter-icons/'+item.icon+'.jpg')
+  }
+ }
+ let indexPromise;
+ function loadIconIndex(){
+  // Item.IconFileDataID or its default ItemModifiedAppearance → ItemAppearance
+  // in client 12.1.7.71586. The index contains only locally available files.
+  return indexPromise??=fetch('assets/armory-icons/index.json?v=71586',{signal:AbortSignal.timeout?.(3500),credentials:'omit'})
+   .then(r=>r.ok?r.json():Promise.reject()).then(index=>{
+    for(const [path,ids] of Object.entries(index)){
+     if(!/^(?:armory|encounter)-icons\/[a-z0-9_-]+\.jpg$/i.test(path))continue;
+     for(const id of array(ids))if(yesId(id))localArt.set(id,'assets/'+path)
+    }
+   }).catch(()=>{indexPromise=null})
+ }
+ const iconKey=value=>{
+  const k=yesId(value)?String(value):text(value).toLowerCase();
+  return /^[a-z0-9_-]{1,128}$/.test(k)&&!/(?:question[_-]?mark|^question$|placeholder|^unknown$|^null$|^undefined$|^0*(?:134400|0)$)/.test(k)?k:''
+ };
+ function equipArt(stage,items,signal){
+  const ready=loadIconIndex();
+  async function draw(slot){
+   const item=items[slot],id=item?.item_id;if(!yesId(id))return;
+   const frames=stage.querySelectorAll('[data-aa-slot="'+slot+'"] .aaIcon,[data-aa-entry="'+slot+'"] .aaIcon');
+   if(!frames.length)return;
+   if(!localArt.has(id))await ready;
+   if(signal.aborted)return;
+   const local=localArt.get(id),file=local?.match(/\/(\d+)\.jpg$/)?.[1];
+   const sources=[local];
+   for(const name of [item.icon,item.altIcon,file].map(iconKey).filter(Boolean)){
+    const numeric=/^\d+$/.test(name);
+    sources.push((numeric?'https://render.worldofwarcraft.com/eu/icons/56/':'https://wow.zamimg.com/images/wow/icons/large/')+name+'.jpg')
+   }
+   for(const src of new Set(sources.filter(Boolean))){
+    if(signal.aborted)return;
+    const image=new Image(48,48);
+    image.alt='';image.referrerPolicy='no-referrer';image.src=src;
+    try{await image.decode()}catch{continue}
+    if(signal.aborted)return;
+    for(const frame of frames)frame.prepend(image.cloneNode());
+    return
+   }
+  }
+  for(const slot of Object.keys(slots))draw(slot)
+ }
+ // The slot remains identifiable even with a missing item or a blocked CDN.
+ const slotGlyph={head:'helmet',neck:'necklace',shoulder:'shoulder',back:'cloak',chest:'gear',wrist:'bracer',hands:'glove',waist:'belt',legs:'pants',feet:'boot',finger1:'ring',finger2:'ring',trinket1:'trinket',trinket2:'trinket',mainhand:'sword',offhand:'shield'};
  // Each view keeps its own source. Never carry modifications from an earlier
  // item into the same slot of a newer equipment snapshot.
  const armoryEndpoint='https://monk-midnight-api.onrender.com/api/atlas/blizzard';
@@ -92,7 +155,7 @@ window.AtlasArmory=(()=>{
    if(!Object.hasOwn(slots,slot)||!yesId(item?.item_id)||!yesId(item.item_level)||
       !Array.isArray(item.gems)||!Array.isArray(item.enchants)||!(item.gems.concat(item.enchants)).every(yesId))return null;
    const prior=p.data.gear?.items?.[slot];
-   items[slot]={...item,sourceLabel:'Blizzard',icon:prior?.item_id===item.item_id?prior.icon:item.icon}
+   items[slot]={...item,sourceLabel:'Blizzard',altIcon:prior?.item_id===item.item_id?prior.icon:undefined}
   }
   return Object.keys(items).length?items:null
  }
@@ -108,6 +171,7 @@ window.AtlasArmory=(()=>{
    if(!other||other.item_id!==x.item_id||other.item_level!==x.item_level)continue;
    if(gear)matched++;
    x.sourceLabel='Raider.IO и Blizzard';x.name_ru=other.name;
+   x.icon=other.icon;x.altIcon=current.icon;
    const ench=dict.extras(x,'enchants').length,gem=dict.extras(x,'gems').length;
    if(!ench&&other.enchant){
     x.enchant=other.enchant;x.enchants=other.enchants;x.enchants_detail=other.enchants_detail;added++
@@ -196,7 +260,7 @@ window.AtlasArmory=(()=>{
    const {html,accessible}=itemText(slot,x);
    const attrs=summary?'class="aaEntry" data-aa-entry':'class="aaItem" data-aa-slot';
    return '<button type="button" '+attrs+'="'+slot+'" data-quality="'+(real&&num(x.item_quality)!==null?x.item_quality:0)+'" aria-label="'+esc(accessible)+'" aria-expanded="false" aria-controls="aaTip">'+
-    '<span class="aaIcon">'+icon('shield')+(real?iconImage(x.icon):'')+(ilvl?'<b>'+ilvl+'</b>':'')+'</span>'+
+    '<span class="aaIcon">'+icon(slotGlyph[slot]||'shield')+(ilvl?'<b>'+ilvl+'</b>':'')+'</span>'+
     '<span class="aaLabel">'+html+'</span></button>'
   };
   const equipped=Object.keys(slots).slice(0,16).filter(s=>yesId(p.items[s]?.item_id));
@@ -428,6 +492,7 @@ window.AtlasArmory=(()=>{
    }
    stage.dataset.translated='ru'
   };
+  equipArt(stage,p.items,signal);
   dict.load(p.items,signal,update);
   return close
  }

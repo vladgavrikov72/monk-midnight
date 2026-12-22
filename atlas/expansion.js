@@ -9,7 +9,7 @@ window.Expansion=(()=>{
  function render(id){
  const t=tracks.find(t=>t.id===id)||tracks[0], k=tracks.indexOf(t);
  return `<section class="quest localized-explicit" data-route="${t.id}">
- <div class="qtop" style="--qimage:url('assets/spec-art/${art[k]}.webp')"><div class="wrap"><div class="eyebrow">Midnight · Старт дополнения</div><h1>${titles[k]}</h1><p>${esc(t.lead)}</p></div></div>
+ <div class="qtop" style="--qimage:url('assets/spec-art/${art[k]}.webp')"><div class="wrap"><div class="eyebrow">Midnight · Старт дополнения</div><h1>${titles[k]}</h1><p>${esc(t.lead)}</p><a class="ac-entry" href="#create">Выбрать класс и расу →</a></div></div>
  <div class="wrap"><nav class="qnav" aria-label="Маршруты">${tracks.map((a,i)=>`<a href="#start/${a.id}" ${a===t?'aria-current="page"':''}><span>${captions[i]}</span><small data-routecount="${a.id}">${count(a)} / ${groups(a).length}</small></a>`).join('')}</nav>
  <div class="qgrid"><aside><div class="qsticky">
  <div class="qsummary"><div class="section-tag">Твой прогресс</div><strong id="stepcount" aria-live="polite"></strong><progress max="${groups(t).length}"></progress>

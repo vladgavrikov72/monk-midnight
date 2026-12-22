@@ -85,6 +85,9 @@
 .aaItem:hover,.aaItem[aria-expanded=true]{background:#ffffff0b}
 .aaIcon{position:relative;display:grid;place-items:center;flex:none;width:52px;aspect-ratio:1;border:1.5px solid var(--rarity);box-shadow:0 0 0 3px #070810;overflow:hidden;border-radius:7px;background:#181920;color:#817666}
 .aaItem:hover .aaIcon,.aaItem[aria-expanded=true] .aaIcon{box-shadow:0 0 0 2px #11112a,0 0 14px color-mix(in srgb,var(--rarity) 52%,transparent)}
+#atlasArmory .aaIcon>svg{width:53%;height:53%;color:color-mix(in srgb,var(--rarity) 68%,#b4a07f);stroke-linejoin:round;stroke-linecap:round}
+#atlasArmory .aaIcon>svg:not(:last-child){transform:translateY(-13%)}
+#atlasArmory .aaIcon>img+svg{visibility:hidden}
 .aaIcon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aaIcon b{position:absolute;bottom:0;inset-inline:0;color:white;text-shadow:0 1px 3px #000;text-align:center;padding:6px 1px 1px;background:linear-gradient(0deg,#000 0%,#000b 48%,transparent);font-size:.84rem;font-variant-numeric:tabular-nums}
 .aaLabel{min-width:0}
