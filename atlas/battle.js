@@ -284,12 +284,22 @@ function mount(s,m,d){
    try{await navigator.clipboard.writeText(txt);out.textContent='План скопирован.'}
    catch{out.textContent='Скопируй выделенный план вручную.';const field=document.createElement('textarea');field.rows=5;field.readOnly=true;field.value=txt;field.setAttribute('aria-label','План боя для копирования');out.append(field);field.focus();field.select()}
   }else if(cmd==='tank'){
-   const tr=document.getElementById('tankRoutesJump');
-   if(!tr){button.textContent='Раздел танка сейчас недоступен';return}
-   tr.open=true;tr.querySelector('[data-tr-choose="'+a.dungeon+'"]')?.click();
-   const input=tr.querySelector('[data-tr-pull]');
-   if(input){input.value=a.pull;input.dispatchEvent(new Event('input',{bubbles:true}))}
-   tr.scrollIntoView({block:'start'});
+   const {dungeon,pull}=a;
+   if(!document.getElementById('tankRoutesJump')&&!window.CodexGuide?.jump('tankRoutesJump')){
+    button.textContent='Раздел танка сейчас недоступен';return
+   }
+   queueMicrotask(()=>{
+    const tr=document.getElementById('tankRoutesJump');
+    if(!tr)return;
+    tr.open=true;tr.querySelector('[data-tr-choose="'+dungeon+'"]')?.click();
+    const input=tr.querySelector('[data-tr-pull]');
+    if(input){
+     input.value=pull;input.dispatchEvent(new Event('input',{bubbles:true}));
+     input.focus({preventScroll:true});
+     const el=tr.querySelector('.tr-chart'),top=document.querySelector('.top')?.offsetHeight||0,nav=document.querySelector('.cx-nav')?.offsetHeight||0;
+     if(el)window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-top-nav-14,behavior:'instant'})
+    }
+   });
   }else if(cmd==='everything')redraw({scope:'all'},'[data-ab-key="scope"]');
   else if(cmd==='prev'||cmd==='next')redraw({pull:a.pull+(cmd==='prev'?-1:1)},'[data-ab-do="'+cmd+'"]:not([disabled])') ;
   else if(cmd==='tofight'||cmd==='bossroute'){

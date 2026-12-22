@@ -245,6 +245,11 @@ window.CodexGuide=(()=>{
  function scrollGuide(where='guide'){
    const elem=document.getElementById(where);if(!elem)return;
    const gap=(document.querySelector('.top')?.offsetHeight||0)+12+(where.startsWith('cx-')?document.querySelector('.cx-nav').offsetHeight:0);
+   if(where.startsWith('cx-')){
+     elem.classList.add('cx-marked');
+     elem.setAttribute('tabindex','-1');elem.focus({preventScroll:true});
+     setTimeout(()=>elem.classList.remove('cx-marked'),3500)
+   }
    window.scrollTo({top:window.scrollY+elem.getBoundingClientRect().top-gap,behavior:'instant'})
  }
  function render(st,scroll){
