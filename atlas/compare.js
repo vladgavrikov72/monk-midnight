@@ -49,7 +49,7 @@ window.AtlasCompare=(()=>{
   if(!p||!p.spec||slug(p.spec)!==slug(s))fail('Профиль не подтверждает выбранную специализацию. Сверь её в Оружейной.');
   const items=Object.fromEntries(Forge.wornSlots.filter(k=>num(p.items?.[k]?.item_id)).map(k=>[k,p.items[k]]));
   if(!Object.keys(items).length)fail('В профиле нет экипировки.');
-  return {who:p.char,realm:world.name,source:'Raider.IO',at:d.last_crawled_at,items,talents:d.talent_loadout?.loadout_text||d.talent_loadout?.code||'',url:p.rio};
+  return {who:p.char,realm:world.name,source:'Raider.IO',at:d.last_crawled_at,items,talents:Forge.profileCode(d,s),url:p.rio};
  }
  async function profile(x,s,signal,i){
   try{

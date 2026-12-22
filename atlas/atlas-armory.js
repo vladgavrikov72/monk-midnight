@@ -188,7 +188,7 @@ window.AtlasArmory=(()=>{
   }
   return {mixed,all,matched,differ,added}
  }
- function verification(profile,signal,swap){
+ function verification(profile,signal,swap,onMatch){
   const box=document.querySelector('#aaVerify');if(!box)return;
   if(profile.data.officialOnly){
    box.dataset.source='blizzard';
@@ -204,7 +204,7 @@ window.AtlasArmory=(()=>{
    if(signal.aborted||!box.isConnected)return;
    status.textContent=msg+' Показана экипировка Raider.IO.';
    const retry=document.createElement('button');retry.type='button';retry.className='aaBtn';retry.textContent='Повторить';
-   retry.onclick=()=>{retry.remove();status.textContent='Сверяем предметы с Blizzard…';verification(profile,signal,swap)};
+   retry.onclick=()=>{retry.remove();status.textContent='Сверяем предметы с Blizzard…';verification(profile,signal,swap,onMatch)};
    box.append(retry)
   };
   fetch(armoryEndpoint+'?'+params,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'}).then(async response=>{
@@ -213,6 +213,7 @@ window.AtlasArmory=(()=>{
    const data=await response.json();if(signal.aborted||!box.isConnected)return;
    const items=checkedItems(profile,data);if(!items)throw Error('profile');
    const {mixed,all,matched,differ,added}=compare(profile,{items});
+   onMatch?.(mixed,matched);
    const summary='Сверено с Blizzard. Совпадений по ID и уровню — '+matched+' из '+all+'.'+(added?' Добавлено чар и камней из Blizzard — '+added+'.':'')+(differ?' Отличаются улучшения в '+differ+' слотах. Приоритет у Raider.IO.':'');
    const stamp=when(data.updatedAt||data.checkedAt);
    const actions=document.createElement('div');actions.className='aaChoice';
@@ -401,10 +402,18 @@ window.AtlasArmory=(()=>{
  const messages={400:'Не удалось распознать ник или мир. Проверь оба поля.',403:'Raider.IO ограничил доступ. Проверь видимость профиля.',404:'Персонаж не найден. Проверь регион, игровой мир, ник и видимость в Raider.IO.',429:'Raider.IO временно ограничил число запросов. Попробуй чуть позже.'};
  async function load(q,signal){
   const args=new URLSearchParams({...q,fields:'gear,raid_progression,mythic_plus_scores_by_season:current,mythic_plus_recent_runs,mythic_plus_best_runs'});
-  const response=await fetch('https://raider.io/api/v1/characters/profile?'+args,{signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'});
+  const query=fields=>fetch('https://raider.io/api/v1/characters/profile?'+new URLSearchParams({...q,fields}),{signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'});
+  const fields=args.get('fields');
+  let response=await query(fields+',talents');
+  if(response.status===400)response=await query(fields);
   if(!response.ok)throw Object.assign(makeError(messages[response.status]||'Raider.IO временно недоступен. Повтори попытку.'),{status:response.status});
   const data=await response.json();
   if(!project(data,q))throw makeError('Данные ответа не совпали с запросом. Проверь ник и игровой мир.');
+  // Keep the export string only. The verbose talent tree duplicates the guide.
+  if(data.talentLoadout){
+   const {loadout_spec_id,loadout_text}=data.talentLoadout;
+   data.talentLoadout={loadout_spec_id,loadout_text:typeof loadout_text==='string'?loadout_text.slice(0,610):''}
+  }
   return {data,q,at:Date.now()}
  }
  function stored(){
@@ -581,6 +590,18 @@ window.AtlasArmory=(()=>{
      img.onerror=()=>{img.hidden=true};if(img.complete)img.naturalWidth?img.onload():img.onerror()
     }
     closeCard=cards(root,profile,cardEvents.signal)
+   },(mixed,matched)=>{
+    // Never change a different hero or the timestamp of a saved Raider.IO profile.
+    if(!matched||!active()||current!==record)return;
+    const pin=stored();
+    if(!pin||pin.at!==record.at||identity(pin.q)!==identity(record.q))return;
+    const extra={};
+    for(const [slot,x] of Object.entries(mixed)){
+     if(x.sourceLabel!=='Raider.IO и Blizzard')continue;
+     const {item_id,item_level,gems,gems_detail,enchant,enchants,enchants_detail,socket_count}=x;
+     extra[slot]={item_id,item_level,gems,gems_detail,enchant,enchants,enchants_detail,socket_count}
+    }
+    write({...pin,compared:{at:Date.now(),extra}})
    });
    select(before||'gear');
    if(scroll){$('.aaWho h2')?.focus({preventScroll:true});root.scrollIntoView({block:'start'})}

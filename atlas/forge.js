@@ -18,10 +18,17 @@ window.Forge=(()=>{
  const fail=x=>{throw Error(x)};
  const same=(s,c,id)=>matches(c,s.cls,s.className)&&matches(id,s.id,s.name);
  const date=x=>{const d=new Date(x||'');return +d?d.toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'время неизвестно'};
+ function profileCode(d,s){
+  const t=d.talentLoadout||d.talent_loadout;
+  const code=t?.loadout_text||t?.code;
+  const spec=window.AtlasLoadouts?.[key(s)]?.raid?.specID;
+  if(t?.loadout_spec_id&&spec&&+t.loadout_spec_id!==+spec)return '';
+  return typeof code==='string'&&/^[A-Za-z0-9+/]{26,600}$/.test(code)?code:''
+ }
  function saved(s){
   const v=localStorage.getItem('atlas.armory.v1');
   if(!v||v.length>2e6)fail('Сначала сохрани героя в Оружейной либо вставь выгрузку SimulationCraft.');
-  const {q,data:d,at}=JSON.parse(v);
+  const {q,data:d,at,compared}=JSON.parse(v);
   if(!q||!d||!d.name||!q.realm||!q.region||norm(d.name)!==norm(q.name)||d.region!==q.region||!num(Math.floor(at/1e6))||at>Date.now()+60000)fail('Обнови профиль в Оружейной, его данные неполны.');
   const server=arr((typeof monkWorlds==='object'?monkWorlds:window.ATLAS_REALMS)?.[q.region]).find(x=>x.slug===q.realm);
   let canon=false;
@@ -29,9 +36,20 @@ window.Forge=(()=>{
   if(!canon&&![q.realm,server?.name,...arr(server?.aliases)].filter(Boolean).some(x=>norm(x)===norm(d.realm)))fail('Мир героя отличается от сохранённого. Снова открой Оружейную.');
   if(!same(s,d.class,d.active_spec_name))fail('Для героя «'+d.name+'» класс или специализация не совпадает с гайдом либо не указана. Открой подходящую специализацию или загрузи её через SimC.');
   const items={};
-  for(const k of wornSlots){let w=d.gear?.items?.[k];if(num(w?.item_id))items[k]=w}
+  let checked=0;
+  const fresh=compared?.at>=at&&compared.at<=Date.now()&&Date.now()-at<86400000;
+  for(const k of wornSlots){
+   const w=d.gear?.items?.[k];if(!num(w?.item_id))continue;
+   items[k]=w;
+   const e=fresh&&compared.extra?.[k];
+   if(e&&e.item_id===w.item_id&&e.item_level===w.item_level){
+    items[k]={...w};
+    for(const f of ['gems','gems_detail','enchant','enchants','enchants_detail','socket_count'])if(e[f]!=null)items[k][f]=e[f];
+    checked++;
+   }
+  }
   if(!Object.keys(items).length)fail('Нет сведений об экипировке. Обнови профиль или выбери SimC.');
-  return {who:d.name,realm:q.realm,region:q.region,items,source:d.officialOnly?'Blizzard':'Raider.IO',at:d.last_crawled_at||new Date(at).toISOString(),talents:d.talent_loadout?.loadout_text||d.talent_loadout?.code||''};
+  return {who:d.name,realm:q.realm,region:q.region,items,source:d.officialOnly?'Blizzard':checked?'Raider.IO и Blizzard':'Raider.IO',at:d.last_crawled_at||new Date(at).toISOString(),talents:profileCode(d,s)};
  }
  function parse(src,s){
   if(!src.trim()||src.length>120000)fail('Нужна выгрузка одного героя, до 120 000 символов.');
@@ -272,5 +290,5 @@ window.Forge=(()=>{
   };
   show();
  }
- return Object.freeze({render,mount,parse,saved,nodes,change,label,wornSlots,current:s=>session.get(key(s)),connect:(s,data)=>session.set(key(s),data)});
+ return Object.freeze({profileCode,render,mount,parse,saved,nodes,change,label,wornSlots,current:s=>session.get(key(s)),connect:(s,data)=>session.set(key(s),data)});
 })();
