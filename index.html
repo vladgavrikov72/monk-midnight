@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="site-kind" content="gaming"><meta name="page-type" content="software">
+<meta name="theme-color" content="#081314">
+<title>Ткач туманов • Гайд по монаху 12.1.7 и изменения 12.2 — Monk</title>
+<meta name="description" content="Ткач туманов в World of Warcraft Midnight. Таланты с кодами, ротация для М+ и рейдов, BiS-экипировка, топ игроков, макросы и предварительные изменения 12.2.">
+<link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
+<link rel="preload" href="assets/mist.webp" as="image">
+<link rel="preload" href="assets/fonts/lora-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="monk.css">
+<script defer src="library.js"></script><script defer src="importer.js"></script><script defer src="guide.js"></script>
+<script defer src="plan.js"></script><script defer src="atmosphere.js"></script>
+</head>
+<body data-spec="mistweaver">
+<a class="skip" href="#talents">К содержанию</a>
+<header class="nav"><div class="wrap bar">
+<div class="identity"><a class="brand" href="#overview"><img src="assets/lotus.svg" width="46" height="42" alt="">Monk</a><nav class="specnav" aria-label="Специализации монаха"><a href="index.html" aria-current="page" aria-label="Ткач туманов · Лекарь" data-tip="Ткач туманов · Лекарь"><img width="34" height="34" alt="" src="assets/mistweaver.jpg"></a><a href="brewmaster.html"  aria-label="Хмелевар · Танк" data-tip="Хмелевар · Танк"><img width="34" height="34" alt="" src="assets/brewmaster.jpg"></a><a href="windwalker.html"  aria-label="Танцующий с ветром · Боец" data-tip="Танцующий с ветром · Боец"><img width="34" height="34" alt="" src="assets/windwalker.jpg"></a></nav></div>
+<nav class="desk" aria-label="Основное меню">
+<a href="#overview" aria-current="location">Обзор</a><a href="#talents">Таланты</a><a href="#rotation">Ротация</a><a href="#gear">Экипировка</a><a href="#players">Топ игроков</a>
+<div class="popup"><button class="opener" aria-expanded="false" aria-controls="more">Ещё <i data-ic="chevron-down"></i></button><div class="popover" id="more" hidden></div></div>
+</nav>
+<div class="right">
+<div class="popup"><button class="patch opener" aria-expanded="false" aria-controls="versions" aria-label="Версии игры"><span class="live"></span><span id="current">12.1.7</span><i data-ic="chevron-down"></i></button>
+<div class="popover" id="versions" hidden><a href="#overview">12.1.7 <small>Основная игра</small></a><a href="#patch">12.2 <small>Eclipse · PTR</small></a></div></div>
+<button class="iconbtn" data-action="search" aria-label="Поиск по гайду" title="Поиск по гайду (/)"><i data-ic="search"></i></button>
+<button class="iconbtn burger" data-action="menu" aria-label="Открыть меню"><i data-ic="menu"></i></button>
+</div></div></header>
+<main>
+<section id="overview" class="hero">
+<div class="scene" aria-hidden="true"><canvas id="air"></canvas><img src="assets/mist.webp" alt="" fetchpriority="high"></div>
+<div class="wrap"><div class="hero-copy">
+<div class="kicker"><span class="filigree"></span> World of Warcraft <b></b> Midnight</div>
+<h1>Ткач туманов</h1>
+<p class="intro">PvE-гайд по монаху-лекарю для рейдов<br class="wide"> и эпохальных ключей</p>
+<div class="actions"><a href="#talents" class="btn primary"><i data-ic="network"></i>Выбрать билд</a><a href="#character" class="btn secondary"><i data-ic="user-round"></i>Мой персонаж</a></div>
+<div class="meta"><span><i data-ic="award"></i>Сезон 2</span><em></em><span><i data-ic="calendar-days"></i>22 декабря 2026</span><em></em><a href="#patch">Что нового в 12.2 <i data-ic="chevron-right"></i></a></div>
+</div></div>
+<button id="motion" type="button" aria-label="Приостановить анимацию" title="Приостановить анимацию" hidden></button>
+<div class="ornament" aria-hidden="true"><span></span><svg width="86" height="26" viewBox="0 0 86 26" fill="none" stroke="currentColor"><path d="M0 13h20l5-4 5 4-5 4-5-4m66 0H66l-5-4-5 4 5 4 5-4M30 13l13 11 13-11L43 2Z"/><path d="m37 13 6 6 6-6-6-6Z" fill="var(--jade)" stroke="none"/><path d="M14 13l-4 3-4-3 4-3zM80 13l-4 3-4-3 4-3z" fill="currentColor"/></svg><span></span></div>
+</section>
+<div class="wrap toc">
+<div class="row-title"><h2>Разделы гайда</h2><i></i></div>
+<nav class="quick" aria-label="Разделы гайда">
+<a href="#talents" class="card"><img src="assets/lotus.webp" alt=""><span><i data-ic="network"></i><strong>Таланты</strong><small>Билды и коды импорта</small></span></a>
+<a href="#rotation" class="card"><img src="assets/dragon.webp" alt=""><span><i data-ic="refresh-cw"></i><strong>Ротация</strong><small>Туманы и исцеление</small></span></a>
+<a href="#gear" class="card"><img src="assets/armor.webp" alt=""><span><i data-ic="shield"></i><strong>Экипировка</strong><small>BiS, чары и камни</small></span></a>
+</nav>
+<nav class="shortcuts" aria-label="Другие разделы"><a href="#encounters"><i data-ic="swords"></i>Подземелья и рейды</a><a href="#stats"><i data-ic="chart-no-axes-column"></i>Характеристики</a><a href="#supplies"><i data-ic="flask-round"></i>Расходники</a><a href="#players"><i data-ic="trophy"></i>Топ игроков</a><a href="#macros"><i data-ic="code-xml"></i>Макросы</a><a href="#addons"><i data-ic="layout-grid"></i>Аддоны</a></nav>
+</div>
+<section class="chapter wrap" id="character"><div class="heading"><h2>Мой персонаж</h2><div class="modes"></div></div><div id="mine"></div></section>
+<section class="chapter wrap" id="talents"><div class="heading"><h2>Билды и таланты</h2><div class="modes"></div></div><div id="buildContent"></div></section>
+<section class="chapter wrap" id="rotation"><div class="heading"><h2>Ротация и лечение</h2><div class="modes"></div></div><div id="steps"></div></section>
+<section class="chapter wrap" id="encounters"><div class="heading"><h2>Подземелья и рейды</h2><div class="modes"></div></div><div id="fights"></div></section>
+<section class="chapter wrap" id="stats"><div class="heading"><h2>Характеристики</h2><div class="modes"></div></div><div id="statBody"></div></section>
+<section class="chapter wrap" id="gear"><div class="heading"><h2>Экипировка BiS</h2><div class="modes"></div></div><div id="gearBody"></div></section>
+<section class="chapter wrap" id="supplies"><div class="heading"><h2>Чары, камни и расходники</h2></div><div id="supBody"></div></section>
+<section class="chapter wrap" id="players"><div class="heading"><h2>Топ игроков</h2></div><div id="playerBody"></div></section>
+<section class="chapter wrap" id="macros"><div class="heading"><h2>Макросы и интерфейс</h2></div><div id="macroBody"></div></section>
+<section class="chapter wrap" id="addons"><div class="heading"><h2>Аддоны и импорты</h2><a class="btn primary" href="Monk-AddOns.zip" download><i data-ic="layout-grid"></i>Скачать пак</a></div><div id="addonsBody"></div></section>
+<section class="chapter wrap" id="patch"><div class="heading"><h2>Патч 12.2 · Eclipse</h2><span class="badge">PTR · тестовый сервер</span></div><div id="patchBody"></div></section>
+<section class="chapter wrap" id="sources"><div class="heading"><h2>Гайды и источники</h2></div><div id="sourceBody"></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/lotus.svg" alt="" width="42" height="40">Monk</a><small>Независимый гайд сообщества. World of Warcraft и игровые иконки принадлежат Blizzard Entertainment.</small><a class="btn secondary" href="#overview">К началу</a></div></footer>
+<dialog id="dialog" aria-labelledby="modalName"><div class="dialogHead"><h2 id="modalName"></h2><button class="iconbtn" data-action="close" aria-label="Закрыть"><i data-ic="x"></i></button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><div id="hover" role="tooltip" hidden></div>
+</body></html>
