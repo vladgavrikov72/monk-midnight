@@ -1,0 +1,123 @@
+:root{--armArt:url(assets/mist.webp);--armEntry:url(assets/armor.webp)}
+body[data-spec=brewmaster]{--armArt:url(assets/brewmaster.webp);--armEntry:url(assets/brewmaster-gear.webp)}
+body[data-spec=windwalker]{--armArt:url(assets/windwalker.webp);--armEntry:url(assets/windwalker-gear.webp)}
+#monkOnline,.armory{--edge:color-mix(in srgb,var(--gold) 32%,var(--line));border:1px solid var(--edge);background-color:var(--deep);border-radius:12px}
+#monkOnline{background-image:linear-gradient(90deg,var(--deep) 2%,color-mix(in srgb,var(--deep) 85%,transparent) 40%,transparent 90%),linear-gradient(0deg,var(--deep) 22%,transparent 78%),var(--armEntry);background-size:cover;background-position:center,center,right top;padding:clamp(20px,3vw,40px)}
+#monkOnline .netTitle{width:min(65%,620px)}
+#monkOnline h3{font-size:clamp(2rem,4vw,3.8rem);margin:10px 0}
+#monkOnline .netTitle p{text-wrap:balance;color:var(--ink)}
+#monkOnline .netFields{margin-top:30px}
+#monkOnline .netFields label{color:var(--text);text-shadow:0 2px 6px #000}
+#monkOnline .armDemo{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--gold);font-size:.94rem}
+#monkOnline .saveHero{display:flex;flex-direction:row;align-items:flex-start;color:var(--ink);gap:10px;cursor:pointer;margin-block:19px 14px;width:fit-content}
+.saveHero input{width:18px;height:18px;flex-shrink:0;accent-color:var(--jade);margin:2px 0 0}
+.saveHero small{display:block;font-weight:500;font-size:.81rem}
+#netIntro>.remembered{margin:0 0 15px}
+.armory{position:relative;background:var(--deep);container-type:inline-size}
+.armTop{padding:18px 24px;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--edge);background:linear-gradient(100deg,color-mix(in srgb,var(--jade) 7%,transparent),transparent)}
+.armTop h3{font-size:clamp(1.48rem,2.4cqw,2rem);line-height:1.2}
+.armTop .together{align-items:center}
+.armTop h3 small{font:650 .78rem Manrope;letter-spacing:.04em;color:var(--gold)}
+.armPortrait{border:1px solid var(--gold);border-radius:50%;padding:3px;flex:none;background:var(--deep)}
+.armTop .armPortrait img{display:block;object-fit:cover;border-radius:50%;border:0}
+.armCommands{display:flex;gap:8px;flex-wrap:wrap}
+.armCommands .btn{min-height:38px;padding:8px 12px;gap:7px;line-height:1.4;font-size:.84rem;max-width:100%}
+.armCommands [data-sync=forget]{border-color:transparent;color:var(--muted)}
+.armCommands [data-sync=forget]:hover,.armCommands [data-again]{color:#ffb79b}
+.armStage{isolation:isolate;position:relative;display:grid;grid-template-columns:29% 42% 29%;grid-template-rows:auto auto;overflow:hidden;padding:clamp(14px,2.15cqw,28px);row-gap:15px}
+.armStage:before,.armStage:after{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none}
+.armStage:before{background-image:var(--armArt);background-size:cover;background-position:5% 48%;filter:blur(4px) saturate(.72);opacity:.28;transform:scale(1.07)}
+.armStage:after{z-index:-2;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--jade) 20%,transparent),transparent 52%),linear-gradient(90deg,var(--deep),transparent 42% 58%,var(--deep)),linear-gradient(0deg,var(--deep),transparent 50%)}
+.armCol{display:grid;gap:5px;grid-template-rows:repeat(7,minmax(58px,1fr));position:relative;min-width:0;z-index:1}
+.armScene{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;text-align:center;align-content:stretch;isolation:isolate}
+.armHeading{font-size:clamp(.8rem,1.22cqw,1rem);color:var(--gold);letter-spacing:.02em;line-height:1.4;text-wrap:balance;font-weight:700;position:relative;z-index:2;text-shadow:0 2px 8px #000}
+.armFigure{position:relative;isolation:isolate}
+.armFigure:before,.armFigure:after{position:absolute;content:"";height:92%;aspect-ratio:1;left:50%;top:50%;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);transform:translate(-50%,-50%);z-index:-1;box-shadow:0 0 44px color-mix(in srgb,var(--jade) 13%,transparent),inset 0 0 45px color-mix(in srgb,var(--jade) 12%,transparent)}
+.armFigure:after{height:97%;border-width:3px;border-style:double;opacity:.5}
+.armRender{height:116%;width:145%;position:absolute;left:50%;top:48%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 11px #000b);opacity:0;transition:opacity .28s}
+.armScene.hasRender .armRender{opacity:1}
+.armArt{position:absolute;inset:0 -17%;background:var(--armArt) 80% 45% / cover;mask-image:radial-gradient(ellipse closest-side,#000 38%,transparent 100%)}
+.armScene.hasRender :is(.armArt,.armCaption){display:none}
+.armCaption{position:absolute;inset:auto 0 7px;font-size:.73rem;color:var(--text);text-shadow:0 1px 5px #000}
+.armNumbers{display:flex;align-items:center;justify-content:center;gap:2.6cqw;line-height:1.35;color:var(--text);font-size:.8rem;position:relative;text-shadow:0 1px 10px #000}
+.armNumbers i{width:1px;height:32px;background:var(--edge)}
+.armNumbers b{display:block;font:600 clamp(1.5rem,3cqw,2.3rem)/1.12 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.armNumbers em{font-size:.6em;font-style:normal}
+.armSlot{display:flex;gap:clamp(8px,1.12cqw,15px);align-items:center;width:100%;padding:4px 6px;border-radius:8px;text-align:left;min-width:0}
+.armSlot,.armTip{--rarity:#d5a5ff}
+[data-quality="0"],[data-quality=empty]{--rarity:#a1aba9}
+[data-quality="1"]{--rarity:#f8f6ea}
+[data-quality="2"]{--rarity:#7ce690}
+[data-quality="3"]{--rarity:#75bcff}
+:is([data-quality="5"],[data-quality="6"]){--rarity:#ffc16d}
+.armRight .armSlot,.armHands .armSlot:last-child{flex-direction:row-reverse;text-align:right}
+.armIcon{display:grid;place-items:center;isolation:isolate;position:relative;width:clamp(48px,4.7cqw,56px);aspect-ratio:1;flex:none;border:1px solid var(--rarity);background:#070e11;color:var(--muted);box-shadow:0 0 0 2px #030607,0 2px 10px #0007;border-radius:6px;transition:transform .19s,box-shadow .19s}
+.armIcon img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);border-radius:5px}
+.armIcon b{position:absolute;bottom:0;right:0;padding:1px 4px;line-height:1.2;font-size:.74rem;border-radius:4px 0;background:#010609e8;color:#ffe4a0}
+.armIcon i{position:absolute;top:-3px;left:-3px;background:var(--jade);border:1px solid #08292a;width:10px;height:10px;transform:rotate(45deg);box-shadow:0 0 6px #000}
+.armLabels{min-width:0;display:grid;gap:3px}
+.armLabels small{font-size:.75rem;line-height:1.12;color:#c0cdc9}
+.armLabels strong{color:var(--rarity);line-height:1.24;font-size:clamp(.84rem,1.29cqw,1rem);text-wrap:balance;font-weight:700}
+.armSlot:is(:hover,[aria-expanded=true]){background:color-mix(in srgb,var(--rarity) 11%,transparent)}
+.armSlot:is(:hover,[aria-expanded=true]) .armIcon{transform:translateY(-2px);box-shadow:0 0 0 1px var(--rarity),0 0 16px color-mix(in srgb,var(--rarity) 32%,transparent)}
+.armHands{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:660px;width:100%;justify-self:center;align-items:stretch}
+.armHands .armSlot{background:#010a0b55;border:1px solid var(--line);padding:9px}
+.armBar,.armBar>span,.armBar button,.armRefs,.armLine,.armTipHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.armBar{border-top:1px solid var(--edge);padding:12px 24px;color:var(--muted);font-size:.88rem}
+.armBar>span,.armBar button{flex-wrap:nowrap}
+.armTip{z-index:26;position:fixed;max-height:calc(100dvh - var(--nav) - 22px);width:min(344px,100vw - 20px);padding:12px 16px 16px;border:1px solid var(--rarity);background:linear-gradient(#152035fa,#090e1b 65%);box-shadow:0 12px 32px #0009,inset 0 0 0 3px #070914;overflow-y:auto;overscroll-behavior:contain;border-radius:8px;font-size:.9rem;line-height:1.45;color:#dbe4ed;overflow-wrap:anywhere}
+.armTip h4 .link,.armTip h4{font:700 1.08rem/1.26 Manrope;color:var(--rarity)}
+.armTip :is(.armIL,.armSet){color:#ffe59c;margin:6px 0;font-weight:650}
+.armTip .armSet{color:#77f0c0}
+.armTipHeader{font-size:.8rem;color:#c2ccdb;margin-bottom:6px}
+.armTipHeader button{height:30px;width:30px}
+.armLine{margin-top:7px;align-items:baseline;display:grid;grid-template-columns:auto 1fr}
+.armLine span:last-child{text-align:right}
+.armCompare{border-top:1px solid #ffffff38;padding-top:10px;margin-top:12px;display:grid;gap:4px}
+.armCompare small{color:#bbc6d5}
+.armCompare b,.armTip .link{color:#78efc3}
+.armRefs{margin-top:15px}
+#syncAlert:not(:empty){display:block;color:var(--gold)}
+#growthHost,.gmMap,.chosenBuild{scroll-margin-top:12px}
+@container(max-width:890px){
+ .armStage{grid-template-columns:27% 46% 27%;padding:13px 10px}
+ .armLabels strong{display:none}.armLabels small{font-size:.82rem}.armHands .armLabels strong{display:block}
+ .armCol{gap:4px}.armTop,.armBar{padding:14px}
+}
+@container(max-width:600px){
+ .armStage{grid-template-columns:56px minmax(0,1fr) 56px;padding-inline:5px;row-gap:8px}
+ .armStage .armLabels{display:none}
+ .armSlot{justify-content:center;padding:3px 1px}
+ .armCol{grid-template-rows:repeat(7,1fr);gap:3px}
+ .armIcon{width:44px}
+ .armHands{max-width:225px}
+ .armHands .armSlot{padding:5px 0}
+ .armHands .armLabels{display:grid}
+ .armHands .armLabels strong{display:none}
+ .armHands .armLabels small{font-size:.73rem}
+ .armRender{width:170%;height:100%}
+ .armNumbers{font-size:.72rem;gap:8px}.armNumbers i{display:none}
+ .armNumbers span{flex:1}
+ .armFigure:before,.armFigure:after{height:auto;width:103%}
+ .armFigure:after{width:112%}
+ .armTop .armPortrait img{width:42px;height:42px}
+ .armBar{font-size:.82rem}.armBar button{width:100%;justify-content:center}
+ .armCommands .btn{font-size:.79rem;min-height:38px;padding:7px 8px}
+ .armCommands{gap:6px}
+}
+@media(max-width:740px){
+ #monkOnline{padding:20px 16px;background-image:linear-gradient(0deg,var(--deep) 61%,transparent),linear-gradient(90deg,var(--deep) 0%,transparent 110%),var(--armEntry);background-size:cover,cover,auto 37%;background-repeat:no-repeat}
+ #monkOnline .netTitle{width:90%}
+ #monkOnline .netTitle p{max-width:80%;font-size:.9rem}
+ #monkOnline .netFields{margin-top:18px}
+ #monkOnline .saveHero{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){.armIcon,.armRender{transition:none}}
+.armScene[data-size=short] .armRender{width:181%;height:145%;top:41%}
+.armTop .armCommands{justify-content:flex-start}
+@container(max-width:600px){
+ .armScene[data-size=short] .armRender{width:202%;height:123%;top:44%}
+ .armTop .armCommands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .armTop .armCommands>.btn{justify-content:center;padding-inline:3px}
+ .armTop .armCommands>.btn:last-child:nth-child(odd){grid-column:1/-1}
+}

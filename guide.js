@@ -1,5 +1,6 @@
 'use strict';
 const {builds,trees,spells,players:ladder,gear,tips,icons}=GUIDE;
+Object.assign(spells,MonkPriorities[GUIDE.spec].extra);
 const guideReferences=window.monkReferences;
 const players=ladder.players, spec=GUIDE.spec,mw=spec==='mistweaver',tank=spec==='brewmaster';
 const guideTitles={brewmaster:'Хмелевар',mistweaver:'Ткач туманов',windwalker:'Танцующий с ветром'};
@@ -106,24 +107,7 @@ function spellInfo(ids,node){
  }).join('');
  openDialog(node?'Таланты · '+current().title:'Способность',body)
 }
-const sequences=!mw?GUIDE.rotations:{
-'raid-standard':[[116680,115151,322118,124682,124682,115151,467307,116670],'Перед массовым уроном','Подготовь туманы и призови Юй-лун. Два раза примени «Окутывающий туман» на разные цели. Продли туманы ударом и используй мгновенное «Оживить».'],
-'raid-sheilun':[[116680,115151,322118,124682,124682,115151,467307,399491],'Юй-лун и точечное лечение','После раздачи туманов примени «Дар Шей-луна» на самом раненом игроке. Не трать облака на цель с полным здоровьем.'],
-'raid-harmony':[[116680,115151,322118,124682,124682,467307,116670],'Подготовка с Юй-лун','Усиль «Заживляющий туман» чаем. Готовь лечение к массовому урону, подлечи раненого через «Оживить». Сохраняй запас жизненной силы для следующего пика.'],
-'mplus-standard':[[116680,124682,325197,124682,107428,100784],'Сильный урон по группе','Перед ударом дай усиленный туман танку и призови Чи-Цзи. Наложи мгновенные туманы на раненых. Вернись к атакам. Если «Удар восходящего солнца» восстановился досрочно, используй его снова.'],
-'mplus-damage':[[116680,467307,467307,101546],'Урон по пачке','Встань лицом к группе противников. Два удара после чая активируют «Нефритовый топот» через «Императорский эликсир». Если союзнику угрожает смерть, прерви серию и подлечи его.'],
-'mplus-harmony':[[116680,100780,107428,100784],'Урон через «Мастера гармонии»','Используй запас жизненной силы после чая. Продолжай чередовать атаки, повторяя «Удар восходящего солнца» при досрочном восстановлении. Для сильного группового урона в этом билде есть Юй-лун.']
-};
-function renderSteps(){
- const b=current(),[ids,title,body]=sequences[b.id],raid=mode==='raid',harmony=b.id.endsWith('harmony'),attack=raid||b.id==='mplus-damage'?467307:107428,heal=b.spellIds.includes(399491)?399491:116670;
- const rows=!mw?sequences[b.id][3]:[
- ['Опасность для одного игрока',[[116849,'Перед смертельным ударом прикрой цель щитом.'],[heal,'Если здоровье продолжает падать, дай прямое лечение.'],[124682,'Поддерживай туман, пока урон не прекратится.']]],
- [raid?'Между волнами урона':'Обычный бой',[[115151,raid?'Расходуй заряды заранее, чтобы к массовому урону туманы уже действовали.':'Распредели туманы перед боем и обновляй их, пока подходишь к новой пачке.'],[attack,raid?'Продли туманы. После удара используй доступное мгновенное лечение.':'Используй при первой возможности, когда группе не грозит опасность.'],[100784,'Чередуй с «Лапой тигра», следи за сбросом времени восстановления.']]],
- ['Следующий пик урона',[[harmony?322118:443028,harmony?'Начни подготовку до попадания по группе.':'Используй отдельно от призыва Небожителя, чтобы закрыть следующую волну.'],[b.spellIds.includes(388615)?388615:115310,b.spellIds.includes(388615)?'Лечи весь рейд без массового снятия магии.':'Убедись, что снятие магии со всей группы сейчас безопасно.'],[115869,'В паузе восстанови ману. Прерви чай, если нужен срочный отхил.']]]
- ];
- $('#steps').innerHTML='<p class="sub">Пример для билда «'+b.title+'». '+(!mw?(tank?'Следи за «Пошатыванием» и зарядами отваров.':'Чередуй разные атаки, чтобы не терять бонус искусности.'):raid?'Согласуй мощные заклинания с другими лекарями.':'Не жди конца комбинации, если союзнику нужно срочное лечение.')+'</p><div class="panel combo"><h3>'+title+'</h3><div class="chain">'+ids.map((id,i)=>(i?ic('chevron-right'):'')+spellButton(id)).join('')+'</div><p>'+body+'</p><div class="credit">'+link(refs.rotation,'Ротация Method')+'<a class="link" href="#talents">Сменить билд</a></div></div>'+
- '<div class="tiles">'+rows.map(([t,r])=>'<div><h4>'+t+'</h4>'+r.map(([id,note])=>'<div class="priority">'+spellButton(id)+'<div>'+spellLink(id)+'<p>'+note+'</p></div></div>').join('')+'</div>').join('')+'</div>';
-}
+function renderSteps(){MonkRotation.render()}
 function renderFights(){
  const t=tips[mode][fight],list=tips[mode];
  $('#fights').innerHTML='<div class="fight-layout"><div class="fightgrid">'+list.map((x,i)=>'<button data-action="fight:'+i+'" aria-pressed="'+(i===fight)+'">'+pic(x)+esc(x.name)+'</button>').join('')+'</div><div class="panel encounter"><div class="overline">'+(t.zone||'М+ · Сезон 2')+'</div><h3>'+esc(t.name)+'</h3><p>'+esc(t.tip)+'</p><div class="credit">'+(t.spell?link(t.spell,t.mechanic):'')+link(t.url,'Тактика Method')+link(t.source,'Советы Wowhead')+'</div></div></div>';
@@ -172,12 +156,29 @@ const getPlayer=id=>id==='raidcase'?raidExample:players[Number(id)-1];
 const heroName=p=>p.hero.startsWith('Master')?'Мастер гармонии':p.hero.startsWith('Shado')?'Шадо-Пан':'Проводник Небожителей';
 const normalize=s=>String(s??'').toLocaleLowerCase().replace(/ё/g,'е').replace(/['’‘-]/g,'').trim();
 function renderPlayers(){
- $('#playerBody').innerHTML='<p class="sub">Рейтинг М+ по Murlok · 22 декабря 2026, '+slotTime+' МСК. Всего игроков — '+players.length+'. '+(guideReferences?.regions(players)||'EU, US, KR и TW')+'. '+groupStat+'</p>'+
+ $('#playerBody').innerHTML='<div class="tabs rankTabs" role="group" aria-label="Списки персонажей">'+
+ '<button type="button" aria-pressed="true" aria-controls="rankPublic" data-action="rankview:ranking">'+ic('trophy')+'Рейтинг М+</button>'+
+ '<button type="button" aria-pressed="false" aria-controls="rankLocal" data-action="rankview:local">'+ic('book-marked')+'Локальные профили</button></div>'+
+ '<div id="rankLocal" hidden></div><div id="rankPublic"><p class="sub">Рейтинг М+ по Murlok · 22 декабря 2026, '+slotTime+' МСК. Всего игроков — '+players.length+'. '+(guideReferences?.regions(players)||'EU, US, KR и TW')+'. '+groupStat+'</p>'+
  '<div class="controls filters"><label class="searchbox">'+ic('search')+'<input autocomplete="off" type="search" aria-label="Поиск по игрокам" id="playerQuery" placeholder="Ник или сервер"></label>'+
  '<select aria-label="Регион" id="region"><option value="all">Все регионы</option><option>EU</option><option>US</option><option>KR</option><option>TW</option></select><label><input type="checkbox" id="raidOnly"> Прогресс 8/8 эпох.</label></div><div id="ranking"></div>'+
  '<div class="credit">'+link(ladder.source,'Murlok')+link(ladder.sources.global,'Рейтинг Raider.IO')+link(ladder.sources.highKeys,'Высокие ключи Archon')+'</div>'+
- '<div class="panel raid-case"><div>'+portrait(raidExample)+'<div><div class="overline">Пример из рейда · '+esc(raidExample.region)+' · 8/8 эпох.</div><h3>'+esc(raidExample.name)+' · '+esc(raidExample.realmRu)+'</h3></div></div><p>'+raidBlurb+'</p><div class="controls">'+btn('player:raidcase','Посмотреть персонажа','user-round')+link(raidExample.warcraftLogs,'Warcraft Logs')+'</div></div>';
+ '<div class="panel raid-case"><div>'+portrait(raidExample)+'<div><div class="overline">Пример из рейда · '+esc(raidExample.region)+' · 8/8 эпох.</div><h3>'+esc(raidExample.name)+' · '+esc(raidExample.realmRu)+'</h3></div></div><p>'+raidBlurb+'</p><div class="controls">'+btn('player:raidcase','Посмотреть персонажа','user-round')+link(raidExample.warcraftLogs,'Warcraft Logs')+'</div></div></div>';
  renderRanking();
+}
+function chooseRanking(local){
+ $('#rankPublic').hidden=local;
+ $('#rankLocal').hidden=!local;
+ for(const b of $$('.rankTabs [aria-controls]'))b.setAttribute('aria-pressed',String(!document.getElementById(b.getAttribute('aria-controls')).hidden));
+ if(local)Journal.rankProfiles($('#rankLocal'))
+}
+function previewRank(p){
+ if(!p)return;
+ const snapshot=Journal.parse({spec,name:p.name,region:p.region,realm:p.realmRu||p.realm,talents:p.code,
+  items:p.items.map(it=>({...it,slot:slotsRU[it.slot]}))});
+ setProfile(snapshot,true);
+ jump('character');
+ $('#workTabs [aria-pressed=true]')?.focus({preventScroll:true})
 }
 function renderRanking(){
  const a=players.filter(x=>(region==='all'||x.region===region)&&(!raidOnly||x.mythicRaid===8)&&normalize([x.name,x.realmRu,x.realm,x.guild].join(' ')).includes(normalize(playerQuery)));
@@ -185,12 +186,14 @@ function renderRanking(){
 }
 function playerInfo(p){
  const source=guideReferences?.source(p)||'<div class="credit">'+(p.armory?link(p.armory,'Оружейная'):'')+(p.profile?link(p.profile,'Murlok')+link(p.build,'Таланты')+link(p.gear,'Экипировка'):link(p.warcraftLogs,'Warcraft Logs'))+'</div>';
+ const rioPath=(p.profile||'').match(/^https:\/\/murlok\.io\/character\/(eu|us|kr|tw)\/([^/]+)\//);
+ const rioLink=rioPath?link('https://raider.io/characters/'+rioPath[1]+'/'+rioPath[2]+'/'+encodeURIComponent(p.name),'Raider.IO'):'';
  const date=new Date(p.armoryUpdated).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'});
  const intro='<div class="together profile">'+portrait(p)+'<div><h3>'+esc(p.raceRu)+' · '+esc(p.realmRu)+'</h3><small>'+esc(p.region)+' · '+(p.guild?esc(p.guild)+' · ':'')+esc(p.ilvl)+' ilvl · '+(p.mythicRaid==null?'Рейд · нет данных':p.mythicRaid+'/8 эпох.')+(p.rank?' · '+p.score+' М+':'')+'</small></div></div>';
  const sline='<div class="pstats">'+Object.entries(statNames).map(([k,n])=>'<div><small>'+n+'</small><b>'+p.stats[k]+'</b></div>').join('')+'</div>';
  openDialog(p.name,intro+source+sline+
  '<h4>'+heroName(p)+'</h4><p class="small">'+(!p.armory?'Оружейная недоступна. Сборку и надетые вещи можно проверить в Murlok.':!p.code?'Строку импорта подтвердить не удалось. Посмотри таланты по ссылке Murlok выше.':'Активный билд из Оружейной на '+date+' может отличаться от билда в конкретном бою.')+'</p>'+
- (p.code?'<div class="controls">'+btn('pcopy:'+playerKey(p),'Скопировать билд','copy','primary')+'</div>':'')+
+ '<div class="controls">'+btn('previewrank:'+playerKey(p),'Открыть в Оружейной Monk','eye','primary')+rioLink+(p.code?btn('pcopy:'+playerKey(p),'Скопировать билд','copy'):'')+'</div>'+
  (p.rank?'':guideReferences?.talents(p)||'')+
  '<h4'+(p.rank?'':' id="raid-profile-gear" tabindex="-1"')+'>Экипировка · '+(p.rank?'Murlok':'Оружейная')+'</h4><div class="pitems">'+p.items.map(it=>'<div><small>'+esc(it.slot)+(it.ilvl?' · '+it.ilvl:'')+'</small>'+itemName(it)+'</div>').join('')+'</div>','large');
 }
@@ -337,6 +340,8 @@ function selectAction(el){
  case 'expand':limit=50;renderRanking();($$('#ranking button.prow')[5]||$('#ranking [data-action="collapse"]'))?.focus();break;
  case 'collapse':limit=5;renderRanking();jump('players');$('#playerQuery')?.focus({preventScroll:true});break;
  case 'player':playerInfo(getPlayer(v));break;
+ case 'rankview':chooseRanking(v==='local');break;
+ case 'previewrank':previewRank(getPlayer(v));break;
  case 'pcopy':copyText(getPlayer(v).code,'Код скопирован');break;
  case 'macro':copyText(macroText(macros[+v]),'Макрос скопирован');break;
  case 'addon':window.findAddon(+v);break;

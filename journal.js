@@ -44,7 +44,8 @@ const Journal=(()=>{
    localStorage.setItem(ns,raw);localStorage.removeItem(profileKey);
    if(!rows.length)localStorage.removeItem(ns)
   }catch{throw Error('Браузер заблокировал сохранение или недостаточно места.')}
-  buffer=rows;active=null
+  buffer=rows;active=null;
+  const host=$('#rankLocal');if(host&&!host.hidden)rankProfiles(host)
  }
  function latest(){return list()[0]?.p}
  const date=x=>x.time===1?'До обновления':stamp(x.time);
@@ -129,24 +130,65 @@ const Journal=(()=>{
    }catch(error){err(error.message)}
   }
  }
- function lookup(host){
-  const saved=list();
-  const opts=saved.map(x=>({p:x.p,label:date(x),type:'Сохранено'})).concat(players.map(x=>({p:x,label:'22.12.2026',type:'Рейтинг М+'})));
-  host.innerHTML='<div class="jrLookup"><h3>Локальные профили</h3><p class="small">Поиск по истории и '+players.length+' профилям М+ этой специализации. Снимок от 22 декабря 2026 года. Для запроса свежих данных открой «Найти монаха».</p><div class="jrForm"><label>Регион<select id="findArea"><option value="">Все</option>'+['eu','us','kr','tw','cn'].map(k=>'<option>'+k.toUpperCase()+'</option>').join('')+'</select></label><label>Игровой мир<input type="search" id="findRealm" maxlength="70" placeholder="Например, Гордунни"></label><label>Имя<input type="search" id="findName" placeholder="Ник монаха" maxlength="35"></label></div><div id="findList" aria-live="polite"></div></div>';
-  function show(){
-   const val=k=>normalize(host.querySelector('#find'+k).value).replaceAll(' ','');
-   const a=val('Area'),r=val('Realm'),n=val('Name');
-   const matches=opts.filter(({p})=>(!a||normalize(p.region)===a)&&(!r||[p.realm,p.realmRu].some(t=>normalize(t).replaceAll(' ','').includes(r)))&&normalize(p.name).includes(n));
-   host.querySelector('#findList').innerHTML=matches.slice(0,8).map(x=>'<button type="button" data-row="'+opts.indexOf(x)+'"><span><b>'+esc(x.p.name||'Монах')+'</b><small>'+esc([x.p.realmRu||x.p.realm,x.p.region?.toUpperCase()].filter(Boolean).join(' · '))+'</small></span><small>'+x.type+' · '+esc(x.label)+' '+ic('chevron-right')+'</small></button>').join('')||'<p>Такого персонажа нет в этой выборке. Вставь свой экспорт /simc.</p>';
+ const fold=v=>normalize(v).replaceAll(' ','');
+ const worlds=new Map();
+ function worldOf(p){
+  if(!worlds.size&&typeof monkWorlds!=='undefined'){
+   for(const [region,rows] of Object.entries(monkWorlds)){
+    for(const world of rows){
+     const terms=[world.name,world.slug,...world.aliases].map(fold);
+     const info={name:world.name,terms};
+     for(const term of terms)worlds.set(region+'/'+term,info)
+    }
+   }
   }
-  host.querySelector('.jrForm').oninput=show;host.querySelector('.jrForm').onchange=show;
-  host.querySelector('#findList').onclick=e=>{
-   const b=e.target.closest('[data-row]');if(!b)return;
-   const i=+b.dataset.row,{p}=opts[i];
-   if(i<saved.length)setProfile(parse(p),false);
-   else setProfile(parse({spec,name:p.name,region:p.region,realm:p.realmRu,talents:p.code,items:p.items.map(y=>({...y,slot:slotsRU[y.slot]}))}),true);
-   jump('character')
-  };show()
+  return worlds.get(fold(p.region)+'/'+fold(p.realm))
  }
- return {parse,save,latest,list,saved,history,lookup,diff,forget(){store(list().filter(x=>!same(x.p,profile)))}}
+ function rankProfiles(host){
+  if(!host.querySelector('.jrForm')){
+   host.innerHTML='<p class="sub">Выбери персонажа из истории или снимка рейтинга М+ от 22 декабря 2026 года. Записи из истории видны только в этом браузере и не влияют на рейтинг.</p>'+
+    '<div class="jrForm"><label>Регион<select id="findArea"><option value="">Все</option>'+['eu','us','kr','tw','cn'].map(k=>'<option>'+k.toUpperCase()+'</option>').join('')+'</select></label>'+
+    '<label>Игровой мир<input type="search" autocomplete="off" id="findRealm" maxlength="70" placeholder="Например, Гордунни"></label>'+
+    '<label>Имя<input type="search" autocomplete="off" id="findName" placeholder="Ник монаха" maxlength="35"></label></div>'+
+    '<div id="findList" aria-live="polite"></div>'
+  }
+  const results=host.querySelector('#findList');
+  function row(p,key,meta){
+   const realm=esc([p.realmRu||worldOf(p)?.name||p.realm,p.region?.toUpperCase()].filter(Boolean).join(' · '));
+   return '<button type="button" class="rankEntry" '+key+'><span class="rankIdentity">'+
+    (p.rank?portrait(p):'<span class="rankHistory">'+ic('clock-3')+'</span>')+
+    '<span><b>'+esc(p.name||'Монах')+'</b><small>'+realm+'</small></span></span>'+
+    '<small>'+esc(meta)+'</small>'+ic('chevron-right')+'</button>'
+  }
+  function show(all=false){
+   const val=k=>fold(host.querySelector('#find'+k).value);
+   const area=val('Area'),realm=val('Realm'),name=val('Name');
+   const match=p=>(!area||fold(p.region)===area)&&fold(p.name).includes(name)&&
+    (!realm||fold(p.realm).includes(realm)||fold(p.realmRu).includes(realm)||worldOf(p)?.terms.some(t=>t.includes(realm)));
+   const saved=list(),personal=saved.filter(x=>match(x.p)),sample=players.filter(match);
+   const group=(title,rows,render)=>rows.length?'<div class="rankGroup"><h3>'+title+' · '+rows.length+'</h3>'+rows.slice(0,all?rows.length:5).map(render).join('')+'</div>':'';
+   const more=personal.length>5||sample.length>5;
+   results.innerHTML=group('Сохранено в браузере',personal,x=>row(x.p,'data-snapshot="'+saved.indexOf(x)+'"',date(x)))+
+    group('Игроки М+',sample,p=>row(p,'data-action="previewrank:'+p.rank+'"',p.score+' М+ · '+p.ilvl+' ур. вещей'))+
+    (more?'<button class="link rankMore" type="button" aria-expanded="'+all+'">'+(all?'Свернуть список':'Показать все профили · '+(personal.length+sample.length))+ic(all?'chevron-up':'chevron-down')+'</button>':'')||
+    '<p class="small">Такого персонажа нет в этой выборке. Попробуй другую часть имени или сбрось фильтры.</p>'
+  }
+  host.querySelector('.jrForm').oninput=()=>show();
+  results.onclick=e=>{
+   const more=e.target.closest('.rankMore');
+   if(more){
+    const expand=more.getAttribute('aria-expanded')!=='true';
+    show(expand);
+    if(expand)results.querySelector('.rankEntry:nth-of-type(6)')?.focus();
+    else{jump('players');host.querySelector('#findName').focus({preventScroll:true})}
+    return
+   }
+   const b=e.target.closest('[data-snapshot]');if(!b)return;
+   const entry=list()[Number(b.dataset.snapshot)];if(!entry)return;
+   setProfile(parse(entry.p),false);jump('character');
+   $('#workTabs [aria-pressed=true]')?.focus({preventScroll:true})
+  };
+  show()
+ }
+ return {parse,save,latest,list,saved,history,rankProfiles,diff,forget(){store(list().filter(x=>!same(x.p,profile)))}}
 })();

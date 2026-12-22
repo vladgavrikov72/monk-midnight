@@ -43,6 +43,7 @@ const profileKey='monk.s2.'+spec;
 let profile=null,example=false,personalPage='farm',sourcing='best',intent='',report='',decoded=null;
 const planBtn=(key,t,icon='',cls='secondary')=>'<button class="btn '+cls+'" data-personal="'+key+'">'+(icon?ic(icon):'')+esc(t)+'</button>';
 function profileIntro(){
+ MonkArmory.clean();
  $('#mine').innerHTML=`<div id="netIntro"></div><div class="panel inputpanel">
  <div><h3>Импорт из игры · /simc</h3>
  <p>Сравни надетые вещи и таланты с гайдом. Получишь список боссов, заказов и покупок для своего монаха.</p>
@@ -55,7 +56,7 @@ function profileIntro(){
  <input type="file" id="filepick" hidden accept=".txt,.simc,.json">
  <div class="line">${planBtn('read','Разобрать профиль','user-round','primary')}${planBtn('file','Выбрать файл')}</div>
  <div class="err" role="alert" id="err"></div>
- <button class="link try" data-personal="example">Посмотреть пример · ${esc(players[0].name)} ${ic('chevron-right')}</button></div></div>`;
+ ${location.protocol==='file:'?planBtn('example','Посмотреть пример','eye'):''}</div></div>`;
  OnlineMonk.mount($('#netIntro'));
  const dz=$('#dropzone');
  dz.ondragover=e=>{e.preventDefault();dz.classList.add('drag')};
@@ -183,21 +184,21 @@ function renderPersonal(){
  if(!profile){if(!$('#paste'))profileIntro();studio();return}
  const p=profile,info=planGear(),r=selectRecommended(),b=r.best;
  const saved=Journal.saved();
- const infoLine=[p.spec?'':'Спек выбран по странице',p.realm,p.region.toUpperCase(),p.level?p.level+' ур.':'',p.items.length+' предм.',info.median?'Медиана ilvl '+info.median:''].filter(Boolean).map(esc).join(' · ');
  const diff=decoded?r.add.length||r.lose.length?detail('Что поменять в талантах','<h4>Взять или усилить</h4>'+talentList(r.add)+'<h4>Снять или ослабить</h4>'+talentList(r.lose)+'<p class="small">Переключая ветку героя, проверь весь набор. Используй код для импорта сразу всех изменений.</p>'):'<p class="ok">Таланты совпадают с этим билдом.</p>':'<p class="small">'+(p.talents?'Код не совпадает с полной структурой талантов 12.1.7.':'В профиле нет кода талантов.')+' Выбери задачу для своего спека.</p>';
- const head='<div class="line userline"><div class="together"><img src="assets/'+spec+'.jpg" alt="" width="50" height="50"><div><h3>'+esc(p.name||roleLabel)+(example?' · пример':'')+'</h3><small>'+infoLine+'</small></div></div><div class="line">'+(example||liveRecord?'':saved?planBtn('forget','Удалить эту запись'):planBtn('save','Сохранить в историю','check'))+planBtn('reset','Другой профиль','refresh-cw')+'</div></div>';
+ const head=MonkArmory.html(info,(example||liveRecord?'':saved?planBtn('forget','Удалить эту запись'):planBtn('save','Сохранить в историю','check'))+OnlineMonk.controls()+planBtn('reset','Другой профиль','users'));
  const names=info.names;
  const under=p.level&&p.level<90;
  baseReport=[roleLabel+' · '+(mode==='raid'?'Рейд':'М+')+' · 12.1.7',b.title,b.code,(under?'План на 90-й уровень. ': '')+info.tierText,...info.itemTips].join('\n');
  $('#mine').innerHTML=head+OnlineMonk.proof()+(under?'<p class="warning">Сначала прокачай монаха до 90-го уровня. Это ориентиры на максимальный уровень. Отложи покупку чар и крафт.</p>':'')+
+ '<div id="growthHost"></div>'+
  '<div class="overviewStats">'+[['Комплект',info.parts+' из 5'],['Целевые вещи',info.matched+' из '+info.count],['Без чар',info.needs],['Улучшения',info.estimate]].map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+
  '<div class="panel chosenBuild"><div><div class="overline">'+b.mode+' · '+b.hero+'</div><h3>'+b.title+'</h3><p>'+esc(b.description)+'</p><p class="small">'+r.why+'. '+(decoded?'Подсчёт по очкам талантов. ':'')+'Оценка без симуляции боя.</p></div>'+
- '<div><label for="intent">Задача</label><select id="intent"><option value="">Автоподбор</option>'+r.list.map(x=>'<option value="'+x.id+'" '+(x.id===intent?'selected':'')+'>'+x.title+'</option>').join('')+'</select><div class="line">'+planBtn('build','Копировать билд','copy','primary')+planBtn('tree','Дерево','network')+'</div></div><div class="diff">'+diff+'</div></div>'+
+ '<div><label for="intent">Задача</label><select id="intent"><option value="">Автоподбор</option>'+r.list.map(x=>'<option value="'+x.id+'" '+(x.id===intent?'selected':'')+'>'+x.title+'</option>').join('')+'</select><div class="line">'+planBtn('build','Копировать билд','copy','primary')+planBtn('tree','Дерево','network')+planBtn('myrotation','Моя ротация','swords')+'</div></div><div class="diff">'+diff+'</div></div>'+
  '<div class="line planTop"><h3>План экипировки</h3><select id="where" aria-label="Где собирать экипировку">'+[['best','Все источники'],['dropMythic',mw?'Добыча из ключей':'Ключи и крафт'],['dropRaid',mw?'Добыча из рейда':'Рейд и крафт']].map(([key,title])=>'<option value="'+key+'" '+(key===sourcing?'selected':'')+'>'+title+'</option>').join('')+'</select></div><p>'+info.tierText+'</p>'+
  '<div class="tabs ownTabs">'+Object.entries(names).map(([k,t])=>'<button aria-pressed="'+(k===personalPage)+'" data-personal="page:'+k+'">'+t+'</button>').join('')+'</div>'+
  '<div class="panel plans">'+info.text[personalPage]+'</div><p class="small section-note">Сравнение по ID надетых вещей. Альтернативы и уровень добычи могут изменить выбор. Для смены двуручного оружия сравни всю пару. '+(tank?'Симуляция урона не учитывает выживаемость. ':'')+link(gear.sources.qe,mw?'Сравнить лечение в QE Live':'Сравнить урон в Raidbots')+'</p>'+
  '<div class="line controls">'+planBtn('copy','Скопировать план','clipboard')+planBtn('download','Скачать план','scroll-text')+'</div>';
- studio()
+ MonkArmory.bind();MonkGrowth.render($('#growthHost'));studio()
 }
 function redraw(selector){
  const el=$(selector),prev=el?.getBoundingClientRect().top;
@@ -205,7 +206,7 @@ function redraw(selector){
  if(!el)return;
  const next=$(selector);if(next){window.scrollBy({top:next.getBoundingClientRect().top-prev,behavior:'instant'});next.focus({preventScroll:true})}
 }
-window.updateMonkPlan=()=>{intent='';renderPersonal()};
+window.updateMonkPlan=()=>{intent='';OnlineMonk.rememberMode();renderPersonal()};
 document.addEventListener('change',e=>{
  if(e.target.id==='intent'){intent=e.target.value;redraw('#intent')}
  if(e.target.id==='where'){sourcing=e.target.value;redraw('#where')}
@@ -221,8 +222,9 @@ document.addEventListener('click',e=>{
  const x=players[0];setProfile(readMonkProfile(JSON.stringify({spec,name:x.name,realm:x.realmRu,region:x.region,talents:x.code,items:x.items.map(y=>({...y,slot:slotsRU[y.slot]}))})),true);jump('character');break}
  case 'save':if(!liveRecord)Journal.save();break;
  case 'forget':try{Journal.forget();renderPersonal();notify('Запись удалена с устройства')}catch(e){notify(e.message)}break;
- case 'reset':liveRecord=null;OnlineMonk.clear();toolPage='overview';profile=null;decoded=null;report='';profileIntro();studio();($('#netName')||$('#paste')).focus({preventScroll:true});jump('character');break;
+ case 'reset':OnlineMonk.reset();break;
  case 'build':copyText(selectRecommended().best.code,'Код скопирован');break;
+ case 'myrotation':goBuild(selectRecommended().best.id);jump('rotation');break;
  case 'tree':{const b=selectRecommended().best;goBuild(b.id);location.hash='build-'+b.id;$('#talents').scrollIntoView();break}
  case 'page':personalPage=key;redraw('[data-personal="page:'+key+'"]');break;
  case 'craft':sup='craft';renderSupplies();break;
@@ -233,14 +235,14 @@ document.addEventListener('click',e=>{
 });
 try{
  const key='monk.switch.'+spec;
- const raw=OnlineMonk.restore()?null:sessionStorage.getItem(key)||Journal.latest();
+ const raw=sessionStorage.getItem(key)||(OnlineMonk.restore()?null:Journal.latest());
  if(raw){sessionStorage.removeItem(key);const data=Journal.parse(raw);if(!data.spec||data.spec===spec)setProfile(data,false)}
 }catch{}
-renderPersonal();
+renderPersonal();OnlineMonk.start();
 window.addEventListener('pagehide',()=>{
  if(liveRecord){profile=null;liveRecord=null;decoded=null;report='';baseReport='';toolPage='overview';$('#mine').replaceChildren();$('#personalTools').replaceChildren()}
 });
-window.addEventListener('pageshow',e=>{if(e.persisted&&!profile&&!$('#paste'))renderPersonal()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!profile&&!$('#paste')){OnlineMonk.restore();renderPersonal()}});
 
 const forRole=a=>a.roles.includes(spec);
 const kit=LIBRARY.wowup[spec],barConfig=LIBRARY.bars[spec];
