@@ -21,7 +21,7 @@ function studio(){
  if(profile){
   const source=sourcing==='best'?mode:sourcing;
   ctx={p:profile,mode,source,example,gear,decoded,data:matchGear(profile,gear[source]),build:selectRecommended().best,details(){
-   report=[baseReport,liveRecord?(liveRecord.source==='rio'?'Raider.IO':'Blizzard')+' · '+(liveRecord.updatedAt?'Экипировка от '+new Date(liveRecord.updatedAt).toLocaleString('ru-RU'):'Дата экипировки неизвестна'):'',MonkWeek.summary(ctx),MonkVault.summary(ctx),MonkBudget.summary(ctx),
+   report=[baseReport,liveRecord?'Raider.IO · '+(liveRecord.updatedAt?'Экипировка от '+new Date(liveRecord.updatedAt).toLocaleString('ru-RU'):'Дата экипировки неизвестна'):'',MonkWeek.summary(ctx),MonkVault.summary(ctx),MonkBudget.summary(ctx),
     'Срез гайда от 22.12.2026 · '+(example?'Пример. ':'')+'Сравнение по ID и очкам талантов. Неизвестные слоты и лимиты требуют проверки. Время и цены задаются вручную. '+(tank?'Учитывай защиту и выживаемость. ':'')+'Симуляция боя не выполнялась.'].filter(Boolean).join('\n\n');
    if(!simple){
     const bad=!!host.querySelector('.market [aria-invalid=true]');

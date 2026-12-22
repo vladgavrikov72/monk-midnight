@@ -49,7 +49,7 @@ function profileIntro(){
  <ol><li>Скачай <a class="link" href="Monk-AddOns.zip" download>пак аддонов</a> или установи ${link('https://www.curseforge.com/wow/addons/simulationcraft','Simulationcraft')}.</li>
  <li>В игре выбери нужный спек и введи <button class="cmd" data-personal="simc">/simc nobags ${ic('copy')}</button>.</li>
  <li>Скопируй весь текст и вставь сюда.</li></ol>
- <p class="small">Разбор идёт в браузере. Вход в Battle.net не нужен. Сохранить результат на устройстве можно после импорта.</p></div>
+ <p class="small">Если профиль закрыт или экипировка изменилась, используй этот способ. Браузер разберёт экспорт на устройстве. После импорта можно сохранить результат в историю.</p></div>
  <div id="dropzone"><label for="paste" class="overline">Профиль из игры</label>
  <textarea id="paste" autocapitalize="off" spellcheck="false" placeholder="Вставь текст /simc или перетащи файл .simc, .txt или .json"></textarea>
  <input type="file" id="filepick" hidden accept=".txt,.simc,.json">

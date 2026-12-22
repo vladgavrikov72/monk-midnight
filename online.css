@@ -1,10 +1,8 @@
 .netPanel{position:relative;overflow:visible;margin:0 0 24px;background:linear-gradient(112deg,color-mix(in srgb,var(--jade) 6%,transparent),transparent 68%),var(--panel);border-color:color-mix(in srgb,var(--jade) 19%,var(--line))}
-.netTitle,.netNote{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.netNote{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .netTitle h3{margin:0 0 6px;font-family:var(--face);font-weight:var(--weight);font-style:var(--shape);font-size:clamp(1.5rem,2.25vw,2.1rem);letter-spacing:-.02em}
 .netTitle p{margin:0;color:var(--text);font-size:1rem}
 .netPanel label,.netWorld{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:.88rem;font-weight:650;color:var(--muted)}
-.netPanel .netProvider{flex-direction:row;align-items:center;gap:12px;max-width:100%}
-.netProvider select{max-width:230px;font-size:.9rem}
 .netFields{display:grid;grid-template-columns:1fr 1.65fr 1.35fr auto;align-items:end;gap:14px;margin:24px 0 14px}
 .netFields .btn{min-height:50px}
 .netFields :is(input,select){min-width:0;width:100%;height:50px;background-color:var(--deep);color:var(--ink);border:1px solid color-mix(in srgb,var(--line),var(--muted) 32%);font-size:1rem;font-weight:550;border-radius:8px;line-height:1.35;padding:9px 13px}
@@ -28,5 +26,5 @@
 .netPanel[aria-busy=true] #netGo .ic{animation:monkbusy 2s linear infinite}
 @keyframes monkbusy{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.netPanel[aria-busy=true] #netGo .ic{animation:none}}
-@media(max-width:1020px){.netFields{grid-template-columns:1fr 1.4fr}.netTitle{align-items:flex-start}}
-@media(max-width:590px){.netFields{grid-template-columns:1fr;gap:12px;margin:18px 0 14px}.netPanel .netProvider{width:100%;justify-content:space-between}.netProvider select{max-width:68%;min-width:0;text-overflow:ellipsis}.netTitle p{font-size:.92rem}.netFields :is(input,select){height:46px}.netPanel{padding:16px}.netNote{font-size:.83rem}}
+@media(max-width:1020px){.netFields{grid-template-columns:1fr 1.4fr}}
+@media(max-width:590px){.netFields{grid-template-columns:1fr;gap:12px;margin:18px 0 14px}.netTitle p{font-size:.92rem}.netFields :is(input,select){height:46px}.netPanel{padding:16px}.netNote{font-size:.83rem}}
