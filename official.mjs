@@ -1,7 +1,7 @@
 // Read only the public Armory's embedded JSON. No cookies, account access,
 // client-side code or fallback to private endpoints. If Blizzard disallows
 // this request, defer to the documented OAuth character equipment API.
-const origin='https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site';
+const origins=new Set(['https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
 const base='https://worldofwarcraft.blizzard.com/ru-ru/worldsoul/';
 const maxBytes=4*1024*1024;
 const slots=new Map(Object.entries({
@@ -144,8 +144,9 @@ export function atlasOfficialRoute({validate,delayOf,fail,request=fetch,now=Date
   return work
  }
  return async(req,res,reply)=>{
-  if(req.headers.origin&&req.headers.origin!==origin)throw fail('WRONG_ORIGIN');
-  if(req.headers.origin)res.setHeader('Access-Control-Allow-Origin',origin);
+  const origin=req.headers.origin;
+  if(origin&&!origins.has(origin))throw fail('WRONG_ORIGIN');
+  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
   res.setHeader('Vary','Origin');
   res.setHeader('Access-Control-Expose-Headers','Retry-After');
   if(req.method==='OPTIONS'){

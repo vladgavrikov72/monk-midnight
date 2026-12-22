@@ -37,7 +37,7 @@ test('Atlas origin is scoped to logs, public API only accepts GET and preflight'
  const x=await local(t);
  assert.equal((await x.path('/v1/raider','OPTIONS')).status,403);
  assert.equal((await x.path(api,'POST')).status,405);
- for(const other of ['https://vladgavrikov72.github.io','null',origin+'.example.com']){
+ for(const other of ['https://vladgavrikov72.github.io.evil.example','https://other.github.io','http://vladgavrikov72.github.io','null',origin+'.example.com']){
   const res=await x.path(encoded(input),'GET',other);
   assert.equal(res.status,403);assert.equal(res.headers.get('access-control-allow-origin'),null)
  }
@@ -134,4 +134,14 @@ test('History never requests hidden report details, metadata survives an upstrea
  const bad=await local(t,(_url,params)=>params.body.includes('AtlasReportGear')?json({errors:[{}]}):success());
  assert.equal((await bad.call({gear:'latest'})).status,502);
  assert.equal((await (await bad.call()).json()).reports.length,1)
+});
+
+test('The Atlas mirror can read public logs without broadening the allowed origin',async t=>{
+ const x=await local(t),mirror='https://vladgavrikov72.github.io';
+ for(const method of ['OPTIONS','GET']){
+  const res=await x.path(encoded(input),method,mirror);
+  assert.equal(res.status,method==='OPTIONS'?204:200);
+  assert.equal(res.headers.get('access-control-allow-origin'),mirror);
+  assert.equal(res.headers.get('vary'),'Origin')
+ }
 });

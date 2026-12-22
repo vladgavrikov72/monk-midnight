@@ -87,7 +87,7 @@ test('Preflight, allowed browser origin and strict query validation',async()=>{
  const pre=await f.call({},{method:'OPTIONS',url:path});
  assert.equal(pre.status,204);assert.equal(pre.headers.get('access-control-allow-methods'),'GET, OPTIONS');
  assert.equal((await f.call({},{method:'POST'})).status,405);
- for(const other of ['null',origin+'.example.org','https://vladgavrikov72.github.io'])
+ for(const other of ['null',origin+'.example.org','https://vladgavrikov72.github.io.evil.example','https://other.github.io','http://vladgavrikov72.github.io'])
   await assert.rejects(f.call({},{headers:{origin:other}}),{code:'WRONG_ORIGIN'});
  for(const fields of [{realm:'../account'},{region:'zz'},{name:'two/words'},{token:'private'},{name:'a'.repeat(1200)}])
   await assert.rejects(f.call(fields),{code:'INVALID_INPUT'});
@@ -153,5 +153,15 @@ test('Respect provider cooldown and do not retry an access restriction',async()=
   await assert.rejects(restricted.call(),{code:'UNAVAILABLE'});
   await assert.rejects(restricted.call({name:'Аб'}),{code:'UNAVAILABLE'});
   assert.equal(restricted.calls.length,1)
+ }
+});
+
+test('The Atlas mirror can request public equipment and preflight with an exact origin',async()=>{
+ const x=fixture(),mirror='https://vladgavrikov72.github.io';
+ for(const method of ['OPTIONS','GET']){
+  const result=await x.call({},{method,headers:{origin:mirror}});
+  assert.equal(result.status,method==='OPTIONS'?204:200);
+  assert.equal(result.headers.get('access-control-allow-origin'),mirror);
+  assert.equal(result.headers.get('vary'),'Origin')
  }
 });
