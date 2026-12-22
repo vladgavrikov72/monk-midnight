@@ -110,3 +110,28 @@ test('Timeout and upstream errors remain generic',async t=>{
   assert.equal(res.status,status);assert.doesNotMatch(await res.text(),/fixture/)
  }
 });
+
+test('History uses only the newest public code for this player, with a separate bounded cache',async t=>{
+ const x=await local(t,(_url,params)=>{
+  const {query,variables}=JSON.parse(params.body);
+  if(!query.includes('AtlasReportGear'))return success([good,{...good,code:'UnlistedPrivate1',startTime:t0,visibility:'private'}]);
+  assert.deepEqual(variables,{code:good.code});
+  const player={name,server:realm,combatantInfo:{gear:[{id:271519,itemLevel:344,permanentEnchant:7961,gems:[{id:240890}]}]}};
+  return json({data:{reportData:{report:{...good,rankedCharacters:[{name,hidden:false,server:{slug:realm,region:{slug:region}}}],playerDetails:{playerDetails:{healers:[player]}}}}}})
+ });
+ for(const suffix of ['&gear=all','&gear=latest&gear=latest','&gear=latest&code=aaaaaaaa']){
+  assert.equal((await x.path(encoded(input)+suffix)).status,400)
+ }
+ assert.equal(x.calls.length,0);
+ assert.equal((await x.call()).status,200);
+ const snapshots=await Promise.all([x.call({gear:'latest'}),x.call({gear:'latest'})]);
+ for(const snapshot of snapshots)assert.deepEqual((await snapshot.json()).gear,{code:good.code,startTime:good.startTime,items:[{item_id:271519,item_level:344,gems:[240890],enchants:[7961]}]});
+ assert.equal(x.calls.length,3);assert.equal((await (await x.call()).json()).reports.length,1);
+});
+test('History never requests hidden report details, metadata survives an upstream failure',async t=>{
+ const hidden=await local(t,()=>success([good],{hidden:true}));
+ assert.equal((await (await hidden.call({gear:'latest'})).json()).gear,null);assert.equal(hidden.calls.length,2);
+ const bad=await local(t,(_url,params)=>params.body.includes('AtlasReportGear')?json({errors:[{}]}):success());
+ assert.equal((await bad.call({gear:'latest'})).status,502);
+ assert.equal((await (await bad.call()).json()).reports.length,1)
+});

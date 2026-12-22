@@ -1,3 +1,4 @@
+import {gearQuery, reportGear} from './wcl-gear.mjs';
 // https://www.archon.gg/wow/articles/help/API-documentation
 // Shared service credentials grant access only to the public v2 client endpoint.
 // The browser supplies an identity, never an access token or GraphQL document.
@@ -59,13 +60,12 @@ export function atlasLogsRoute({validate,smallJSON,delayOf,fail,request=fetch,no
   }).finally(()=>{getting=null});
   return getting
  }
- async function load(person){
-  const variables={...person,region:person.region.toUpperCase()};
+ async function authorized(query,variables){
   for(let turn=0;turn<2;turn++){
    const auth=await authorize();
    try{
     const body=await send('/api/v2/client','Bearer '+auth.value,'application/json',JSON.stringify({query,variables}));
-    return {source:'warcraftlogs',checkedAt:new Date(now()).toISOString(),reports:publicReports(body,person,fail)}
+    return body
    }catch(error){
     if(error.code!=='WCL_EXPIRED')throw error;
     if(token===auth)token=null
@@ -74,17 +74,28 @@ export function atlasLogsRoute({validate,smallJSON,delayOf,fail,request=fetch,no
   authUntil=now()+60000;
   throw fail('WCL_AUTH_FAILED')
  }
- function lookup(person){
-  const key=[person.region,person.realm,person.name].join('/');
+
+ async function load(person,latest){
+  const checkedAt=new Date(now()).toISOString();
+  if(latest){
+   const data=await authorized(gearQuery,{code:latest.code});
+   if(data?.errors?.length)throw fail('INVALID_RESPONSE');
+   return {source:'warcraftlogs',checkedAt,gear:reportGear(data,person,latest)}
+  }
+  const body=await authorized(query,{...person,region:person.region.toUpperCase()});
+  return {source:'warcraftlogs',checkedAt,reports:publicReports(body,person,fail)}
+ }
+ function lookup(person,latest){
+  const key=[person.region,person.realm,person.name,latest?.code||'',latest?.startTime||''].join('/');
   for(const [k,v]of cache)if(v.until<=now())cache.delete(k);
   if(cache.has(key))return cache.get(key).value;
   if(pending.has(key))return pending.get(key);
   if(now()<authUntil)throw fail('WCL_AUTH_FAILED');
   if(now()<tooManyUntil)throw fail('TOO_MANY',Math.ceil((tooManyUntil-now())/1000));
   if(pending.size>=4)throw fail('TOO_MANY',10);
-  const work=load(person).then(value=>{
+  const work=load(person,latest).then(value=>{
    if(cache.size>=240)cache.delete(cache.keys().next().value);
-   cache.set(key,{value,until:now()+(value.reports.length?300000:60000)});
+   cache.set(key,{value,until:now()+(value.reports?.length||value.gear?300000:60000)});
    return value
   }).finally(()=>pending.delete(key));
   pending.set(key,work);
@@ -103,10 +114,19 @@ export function atlasLogsRoute({validate,smallJSON,delayOf,fail,request=fetch,no
   limit(req);
   if(req.url.length>1024)throw fail('INVALID_INPUT');
   const params=new URL(req.url,'http://localhost').searchParams;
+  const history=params.get('gear')==='latest'&&params.getAll('gear').length===1;
+  if(history)params.delete('gear');
   if(params.size!==3)throw fail('INVALID_INPUT');
   const person=validate(Object.fromEntries(params));
   if(!basic)return reply(503,{error:'WCL_NOT_CONFIGURED'});
-  try{return reply(200,await lookup(person))}
+  try{
+   const listing=await lookup(person);
+   if(!history)return reply(200,listing);
+   // Clients cannot choose or provide an arbitrary report code.
+   const latest=listing.reports[0];
+   if(!latest)return reply(200,{source:listing.source,checkedAt:listing.checkedAt,gear:null});
+   return reply(200,await lookup(person,latest))
+  }
   catch(err){
    if(err.code==='WCL_AUTH_FAILED')return reply(503,{error:'WCL_AUTH_FAILED'});
    throw err
