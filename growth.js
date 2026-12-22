@@ -197,8 +197,10 @@ const MonkGrowth=(()=>{
    const mark=stage.auto?'':'<button type="button" class="btn secondary" data-gm-mark aria-pressed="'+stage.mark+'">'+ic(stage.mark?'refresh-cw':'check')+(stage.mark?'Снять отметку':'Отметить этап')+'</button>';
    const next=stages.find(x=>!x.auto&&!x.mark&&x!==stage);
    panel.setAttribute('aria-labelledby','gmStep-'+stage.id);
+   const route=stage.id==='build'?'overview:build':stage.id==='rank'?'gear:improve':stage.id==='ench'?'gear:shop':t.item?.kind==='craft'?'gear:craft':t.done?'gear:all':'gear:farm';
+   const label={'overview:build':'Сравнить таланты','gear:improve':'План улучшений','gear:shop':'Список покупок','gear:craft':'Заказы','gear:all':'Сравнить предметы','gear:farm':'Где добыть'}[route];
    panel.innerHTML='<div class="gmInfo"><div class="gmKicker">'+esc(verified)+' · '+esc(t.kind)+'</div><h4>'+t.title+'</h4>'+
-    '<p>'+t.lead+'</p><p class="gmMore">'+t.more+'</p><div class="gmSource">'+t.source+'</div></div>'+
+    '<p>'+t.lead+'</p><p class="gmMore">'+t.more+'</p><div class="gmSource">'+t.source+' · <button type="button" class="link" data-cab-go="'+route+'">'+label+' '+ic('chevron-right')+'</button></div></div>'+
     '<div class="gmActions">'+options+mark+(next?'<button type="button" class="link" data-gm-next>Следующий этап '+ic('chevron-right')+'</button>':'')+
     (!stage.auto?'<small>'+(key?'Отметка об этапе хранится в этом браузере.':'Отметка действует до смены профиля.')+'</small>':'')+'</div>';
    const el=focus==='step'?stops.querySelector('[aria-selected=true]'):focus?panel.querySelector('[data-gm-'+focus+']'):null;

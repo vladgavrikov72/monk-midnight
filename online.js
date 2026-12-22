@@ -36,7 +36,7 @@ const OnlineMonk=(()=>{
   if(!validKey(x?.token)||!q||!Object.hasOwn(lookup,q.region)||!find(q.region,q.realm)||typeof q.name!=='string'||!/^\p{L}[\p{L}\p{M}]{1,23}$/u.test(q.name))return null;
   try{const item=parse(x);return item?x:null}catch{return null}
  };
- let checking=false,nextTry=0;
+ let checking=false,nextTry=0,choosing=false;
  function parse(x){
   const {q,raw}=x,hero=raw?.profile,world=find(q.region,q.realm);
   if(!world||raw?.source!=='rio'||!iso(raw.fetchedAt)||!hero?.name||hero.name.toLowerCase()!==q.name.toLowerCase()||hero.region!==q.region||!Array.isArray(hero.items)||!Object.hasOwn(guideTitles,hero.spec))throw Error('INVALID_RESPONSE');
@@ -70,20 +70,22 @@ const OnlineMonk=(()=>{
    const pending=list().filter(v=>v!==t);write(removeKey,pending.length?pending:null);return true
   }catch{return false}
  }
- function target(key){return (key==='mistweaver'?'index':key)+'.html'+(mode==='raid'?'?mode=raid':'')+'#character'}
+ const inCabinet=()=>['#character','#armory'].includes(location.hash);
+ function target(key){return (key==='mistweaver'?'index':key)+'.html'+(mode==='raid'?'?mode=raid':'')+(toolPage==='armory'||location.hash==='#armory'?'#armory':'#character')}
  function display(x,scroll=true,replace=false){
   const {p,meta}=parse(x);
+  choosing=false;
   if(p.spec!==spec){
    try{sessionStorage.setItem(transferKey,JSON.stringify({time:Date.now(),x}))}
    catch{if(!x.token)throw Error('TRANSFER')}
    if(replace)location.replace(target(p.spec));else location.href=target(p.spec);
    return
   }
-  if(!scroll&&profile&&liveRecord?.token===meta.token){
+  if(!scroll&&profile&&liveRecord&&liveRecord.name===meta.name&&liveRecord.region===meta.region&&liveRecord.realm===meta.realm){
    for(const k of ['week','budget','vault'])p[k]=profile[k];
    profile=p;liveRecord=meta;decoded=monkTree(p.talents);renderPersonal()
   }else setProfile(p,false,meta);
-  if(scroll){jump('character');const el=$('.userline h3');if(el){el.tabIndex=-1;el.focus({preventScroll:true})}}
+  if(scroll){jump(toolPage==='armory'?'armory':'character');const el=$('.userline h3');if(el){el.tabIndex=-1;el.focus({preventScroll:true})}}
  }
  function cache(x){
   const old=get();
@@ -106,7 +108,7 @@ const OnlineMonk=(()=>{
    if(!location.search&&!location.hash.startsWith('#build-')&&kept.mode==='raid'&&mode!=='raid')switchMode('raid');
    display(kept,false);return true
   }
-  if(location.hash==='#character'||(!location.hash&&location.pathname.endsWith('/'))){
+  if(inCabinet()||(!location.hash&&location.pathname.endsWith('/'))){
    if(!location.search&&kept.mode==='raid')mode='raid';
    location.replace(target(kept.raw.profile.spec))
   }
@@ -135,7 +137,8 @@ const OnlineMonk=(()=>{
   return html
  }
  function reset(){
-  liveRecord=null;clear();toolPage='overview';profile=null;decoded=null;report='';baseReport='';profileIntro();studio();
+  choosing=true;
+  liveRecord=null;clear();MonkCabinet.pending='';toolPage='overview';profile=null;decoded=null;report='';baseReport='';profileIntro();studio();
   ($('#netRealm')||$('#paste')).focus({preventScroll:true});jump('character')
  }
  function rememberMode(){
@@ -167,7 +170,7 @@ const OnlineMonk=(()=>{
    const x={raw,q,token:id,mode,checked:Date.now()};parse(x);
    if(id)cache(x);
    if(!manual&&raw.fetchedAt===current.fetchedAt){say('');return}
-   if(raw.profile.spec!==spec&&!manual&&location.hash!=='#character'){
+   if(raw.profile.spec!==spec&&!manual&&!inCabinet()){
     say('У монаха изменилась специализация.');updateLink();return
    }
    display(x,false,!manual);if(manual&&(!save||x.token))notify(save?'Персонаж запомнен':'Экипировка и билд проверены')
@@ -189,9 +192,9 @@ const OnlineMonk=(()=>{
   window.addEventListener('pageshow',sync);
   setInterval(sync,60000);
   window.addEventListener('hashchange',()=>{
-   if(location.hash!=='#character'||!liveRecord?.token)return;
+   if(!inCabinet())return;
    const x=get();
-   if(x?.token===liveRecord.token&&x.raw.profile.spec!==spec)display(x,false,true)
+   if(x&&x.raw.profile.spec!==spec&&(x.token===liveRecord?.token||(!choosing&&!profile)))display(x,false,true)
   });
   window.addEventListener('storage',e=>{
    if(e.key!==savedKey&&e.key!==null)return;
@@ -208,7 +211,7 @@ const OnlineMonk=(()=>{
    }
    if(!x||x.token!==liveRecord.token){reset();return}
    if(x.raw.profile.spec===spec){if(x.raw.fetchedAt!==liveRecord.fetchedAt)display(x,false)}
-   else if(location.hash==='#character')display(x,false,true);
+   else if(inCabinet())display(x,false,true);
    else updateLink()
   });
   document.addEventListener('click',async e=>{
@@ -302,7 +305,7 @@ const OnlineMonk=(()=>{
    timer=setTimeout(()=>{if(pending===run)mark('Сервер запускается. Первый запрос может занять около минуты.')},4900);
    try{
     const raw=await request(id?'watch':'raider',id?{...q,token:id}:q,run.signal);
-    if(!alive()||pending!==run||toolPage!=='overview'){if(id)discard(id);return}
+    if(!alive()||pending!==run||!['overview','armory'].includes(toolPage)){if(id)discard(id);return}
     const x={q,raw,mode,token:id,checked:Date.now()};
     parse(x);
     if(id)cache(x);

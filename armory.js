@@ -25,7 +25,12 @@ const MonkArmory=(()=>{
    return '<button class="armSlot" data-piece="'+slot+'" data-quality="'+(rank??(cur?'known':'empty'))+'" aria-label="'+esc(title)+'" aria-expanded="false" aria-controls="armTip">'+icon+
      '<span class="armLabels"><small>'+slLabel(slot)+'</small><strong>'+esc(name)+'</strong></span></button>'
   }
-  return '<div class="armory"><div class="armTop line userline"><div class="together"><div class="armPortrait"><img src="'+esc(portraitUrl)+'" alt="" referrerpolicy="no-referrer" width="56" height="56"></div><div><h3>'+esc(p.name||'Монах')+(example?' <small>Пример</small>':'')+'</h3><small>'+esc([p.realm,p.region.toUpperCase()].filter(Boolean).join(' · ')||'Экспорт из игры')+'</small></div></div><div class="line armCommands">'+actions+'</div></div>'+
+  const who=[p.realm,p.region?.toUpperCase(),net?'':example?'Рейтинг':'Импорт'].filter(Boolean).join(' · ');
+  const head='<div class="cabHead"><div class="armTop userline"><div class="cabName"><div class="armPortrait"><img src="'+esc(portraitUrl)+'" alt="" referrerpolicy="no-referrer" width="72" height="72"></div><div>'+
+    '<div class="overline">'+esc(roleLabel)+' · '+(mode==='raid'?'Рейд':'М+')+'</div><h3>'+esc(p.name||'Монах')+(example?' <small>Пример</small>':'')+'</h3><span>'+esc(who)+'</span></div></div>'+
+    '<div class="cabLevel"><b>'+esc(ilvl||info.median||'—')+'</b><small>'+(ilvl?'Уровень вещей':'Медиана уровня')+'</small></div>'+
+    '<div class="line armCommands">'+actions+'</div></div>'+OnlineMonk.proof()+'</div>';
+  const body='<div class="armory">'+
    '<div class="armStage"><div class="armCol">'+left.map(cell).join('')+'</div>'+
    '<div class="armScene" data-size="'+(['Dwarf','Gnome','Dark Iron Dwarf','Goblin','Vulpera','Mechagnome','Earthen'].includes(net?.race)?'short':'full')+'"><div class="armHeading">'+esc(line)+'</div><div class="armFigure"><div class="armArt"></div>'+
     (net?.render?'<img class="armRender" src="'+esc(net.render)+'" alt="Облик персонажа '+esc(p.name)+'" referrerpolicy="no-referrer" fetchpriority="high">':'')+
@@ -33,7 +38,8 @@ const MonkArmory=(()=>{
    '<div class="armNumbers"><span><b>'+esc(ilvl||info.median||'—')+'</b>'+(ilvl?'Уровень вещей':'Медиана ур.')+'</span><i></i><span><b>'+info.parts+'<em> / 5</em></b>Комплект</span></div></div>'+
    '<div class="armCol armRight">'+right.map(cell).join('')+'</div><div class="armHands">'+hands.map(cell).join('')+'</div></div>'+
    '<div class="armBar"><span>'+ic('mouse-pointer-2')+'<span>Выбери предмет для сравнения с целью.</span></span><button type="button" class="link" data-arm-path>'+ic('network')+'Карта развития</button></div>'+
-   '<div class="armTip" role="dialog" aria-label="Сведения о предмете" id="armTip" hidden></div></div>'
+   '<div class="armTip" role="dialog" aria-label="Сведения о предмете" id="armTip" hidden></div></div>';
+  return {head,body}
  }
  function detailCard(slot){
   const set=sourcing==='best'?mode:sourcing;
@@ -105,7 +111,7 @@ const MonkArmory=(()=>{
   root.onclick=e=>{
    if(e.target.closest('[data-arm-close]'))dismiss();
    const aim=e.target.closest('[data-arm-aim]'),path=e.target.closest('[data-arm-path]');
-   if(aim||path){close();if(!aim||!MonkGrowth.selectSlot(aim.dataset.armAim))$('#growthHost').scrollIntoView({block:'start'})}
+   if(aim||path){close();MonkCabinet.go('growth');if(!aim||!MonkGrowth.selectSlot(aim.dataset.armAim))$('#growthHost').scrollIntoView({block:'start'})}
   };
   const outside=e=>{if(!tip.contains(e.target)&&!e.target.closest('[data-piece]'))close()};
   const escape=e=>{if(active&&e.key==='Escape')dismiss()};
@@ -115,5 +121,5 @@ const MonkArmory=(()=>{
   window.addEventListener('resize',position,{signal});window.addEventListener('scroll',scroll,{passive:true,signal});
   clean=()=>{close();abort.abort()}
  }
- return {html,bind,clean:()=>clean()}
+ return {html,bind,close:()=>close(),clean:()=>clean()}
 })();

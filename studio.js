@@ -5,17 +5,9 @@ function downloadMonk(name,data,type){
  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 function studio(){
- const bar=$('#workTabs'),mine=$('#mine'),host=$('#personalTools'),foot=$('#toolFoot');
- const tabs=profile?[['overview','user-round','Персонаж'],['history','clock-3','История'],['vault','gem','Хранилище'],['budget','chart-no-axes-column','Аукцион'],['week','calendar-days','Неделя']]:[['overview','user-round','Найти монаха'],['history','clock-3','История']];
- if(!tabs.some(t=>t[0]===toolPage))toolPage='overview';
- bar.innerHTML=tabs.map(([key,icon,label])=>'<button type="button" data-tool="'+key+'" aria-pressed="'+(toolPage===key)+'">'+ic(icon)+label+'</button>').join('');
- bar.onclick=e=>{
-  const b=e.target.closest('button[data-tool]');if(!b||toolPage===b.dataset.tool)return;
-  toolPage=b.dataset.tool;renderPersonal();
-  bar.querySelector('[aria-pressed=true]').focus({preventScroll:true})
- };
- const simple=toolPage==='overview';
- mine.hidden=!simple;host.hidden=simple;host.replaceChildren();
+ const host=$('#personalTools'),foot=$('#toolFoot');
+ const simple=MonkCabinet.paint();
+ host.hidden=simple;host.replaceChildren();
  foot.hidden=simple||!profile;foot.replaceChildren();
  let ctx=null;
  if(profile){

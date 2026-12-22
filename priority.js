@@ -13,7 +13,8 @@ const MonkRotation=(()=>{
   const scenarios=items.map((s,i)=>'<button type="button" class="rtSelect" data-situation="'+i+'" aria-pressed="'+(i===index)+'" aria-controls="rtPlan"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(s.name)+'</b>'+ic('chevron-right')+'</button>').join('');
   const head='<div class="rtTitle"><div><div class="overline">'+kind+' · '+esc(b.hero)+'</div><p class="sub">'+esc(b.title)+'</p></div><label>Билд<select id="rtBuild">'+builds.filter(x=>modeOf(x)===mode).map(x=>'<option value="'+esc(x.id)+'"'+(x===b?' selected':'')+'>'+esc(x.title)+'</option>').join('')+'</select></label></div>';
   const list=steps.map((x,i)=>'<li data-step="'+x.id+'"><span class="rtNum">'+(i+1)+'</span>'+spellButton(x.id)+'<div>'+spellLink(x.id)+'<p>'+esc(x.text)+'</p></div></li>').join('');
-  host.innerHTML=head+'<div class="rtLayout"><div class="rtOptions"><div role="group" aria-label="Ситуации в бою">'+scenarios+'</div><p>'+ic('info')+'<span>Действия перечислены по приоритету. Если условие не выполняется, переходи к следующему. '+rule+'</span></p></div>'+
+  const strip='<div class="dojoLaunch"><button id="dojoOpen" aria-haspopup="dialog"><span class="djEmblem">'+ic('swords')+'</span><span><b>Тренажёр ротации</b><small>Потренируйся на иконках или клавишах</small></span><span class="djPreview" aria-hidden="true">'+steps.slice(0,3).map(x=>pic(spells[x.id])).join('')+'</span>'+ic('chevron-right')+'</button><button type="button" class="djProcOpen" aria-haspopup="dialog">'+ic('zap')+'<span>Разобрать проки</span></button></div>';
+  host.innerHTML=head+strip+'<div class="rtLayout"><div class="rtOptions"><div role="group" aria-label="Ситуации в бою">'+scenarios+'</div><p>'+ic('info')+'<span>Действия перечислены по приоритету. Если условие не выполняется, переходи к следующему. '+rule+'</span></p></div>'+
    '<div class="rtPlan panel" id="rtPlan" aria-live="polite"><div class="rtStory"><span class="overline">'+esc(kind)+' · 12.1.7</span><h3>'+esc(row.name)+'</h3><p>'+esc(row.lead)+'</p></div>'+fallback+
    (list?'<ol>'+list+'</ol>':'<p class="warning">Для этого дерева нужна новая сверка. Проверь гайд ниже.</p>')+
    '<div class="line"><button class="link" data-action="copybuild">'+ic('copy')+' Копировать билд</button><a class="link" href="#talents">Показать таланты '+ic('chevron-right')+'</a></div></div></div>'+
@@ -32,5 +33,5 @@ const MonkRotation=(()=>{
    if(delta)window.scrollBy({top:delta,behavior:'instant'})
   })
  }
- return {render}
+ return {render,index:()=>selected[mode],choose:i=>{selected[mode]=i;render()}}
 })();

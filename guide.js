@@ -18,7 +18,7 @@ const detail=(title,body,open=false)=>'<details'+(open?' open':'')+'><summary>'+
 const statNames={haste:'Скорость',crit:'Критический удар',mastery:'Искусность',vers:'Универсальность'};
 const mBase='https://www.method.gg/guides/'+spec+'-monk', wBase='https://www.wowhead.com/guide/classes/monk/'+spec+'/';
 const refs={talent:builds[0].source,rotation:mBase+'/playstyle-and-rotation',macros:mBase+'/interface-and-macros',stats:wBase+'stat-priority-pve-healer',ptr:'https://us.forums.blizzard.com/en/wow/t/midnight-eclipse-ptr-development-notes/2437748',road:gear.sources.blizzard,logs:ladder.sources.raidStats};
-const sections={overview:['Обзор','book-open'],character:['Мой персонаж','user-round'],talents:['Билды и таланты','network'],rotation:[GUIDE.rot,'refresh-cw'],encounters:['Подземелья и рейды','swords'],stats:['Характеристики','chart-no-axes-column'],gear:['Экипировка BiS','shield'],supplies:['Чары и расходники','flask-round'],players:['Топ игроков','trophy'],macros:['Макросы','code-xml'],addons:['Аддоны и импорты','layout-grid'],updates:['Новости и билды','calendar-days'],patch:['Изменения 12.2','scroll-text'],sources:['Гайды и источники','book-marked']};
+const sections={overview:['Обзор','book-open'],character:['Личный кабинет','user-round'],armory:['Оружейная','shield-check'],trainer:['Тренажёр ротации','swords'],procs:['Тренировка проков','zap'],talents:['Билды и таланты','network'],rotation:[GUIDE.rot,'refresh-cw'],encounters:['Подземелья и рейды','swords'],stats:['Характеристики','chart-no-axes-column'],gear:['Экипировка BiS','shield'],supplies:['Чары и расходники','flask-round'],players:['Топ игроков','trophy'],macros:['Макросы','code-xml'],addons:['Аддоны и импорты','layout-grid'],updates:['Новости и билды','calendar-days'],patch:['Изменения 12.2','scroll-text'],sources:['Гайды и источники','book-marked']};
 const menu=extra=>Object.entries(sections).filter(([id])=>!extra||!$('.desk>a[href="#'+id+'"]')).map(([id,[label,icon]])=>'<a href="#'+id+'">'+ic(icon)+label+'</a>').join('');
 $$('[data-ic]').forEach(x=>x.outerHTML=ic(x.dataset.ic));
 $('#more').innerHTML=menu(true);
@@ -177,7 +177,7 @@ function previewRank(p){
  const snapshot=Journal.parse({spec,name:p.name,region:p.region,realm:p.realmRu||p.realm,talents:p.code,
   items:p.items.map(it=>({...it,slot:slotsRU[it.slot]}))});
  setProfile(snapshot,true);
- jump('character');
+ jump('armory');
  $('#workTabs [aria-pressed=true]')?.focus({preventScroll:true})
 }
 function renderRanking(){
@@ -278,6 +278,8 @@ function goBuild(id){
  if(modeOf(b)===mode){renderBuild();renderSteps()}else switchMode(modeOf(b))
 }
 const searchIndex=[
+ ['Мой персонаж','Личный кабинет','jump:character',ic('user-round'),'Моя экипировка профиль'],
+ ['Как работают проки','Тренажёр ротации','jump:procs',ic('zap'),'прок бафф срабатывание proc'],
  ...Object.entries(guideTitles).map(([id,t])=>[t,'Специализация монаха','changespec:'+id,'<img class="spIcon" alt="" src="assets/'+id+'.jpg">',id]),
  ...Object.entries(sections).map(([id,[label,icon]])=>[label,'Раздел гайда','jump:'+id,ic(icon),id]),
  ...LIBRARY.addons.filter(a=>a.roles.includes(spec)).map(a=>[a.name,'Аддоны · '+a.group,'addon:'+LIBRARY.addons.indexOf(a),ic('layout-grid'),'аддон '+a.purpose]),
@@ -307,7 +309,13 @@ function search(){
  results();$('#query').focus()
 }
 function jump(id){
- if(dialog.open)dialog.close();location.hash=id;$('#'+id).scrollIntoView({block:'start'})
+ if(dialog.open)dialog.close();
+ if(id==='trainer'||id==='procs'){window.MonkDojo.open(id);return}
+ if(id==='armory'||id==='character'){
+  window.MonkCabinet?.show(id==='armory'?'armory':'overview');
+  location.hash=id;$('#character').scrollIntoView({block:'start'});return
+ }
+ location.hash=id;$('#'+id).scrollIntoView({block:'start'})
 }
 function keepPosition(el,fn){
  const parent=el.closest('.chapter'),prev=parent?.getBoundingClientRect().top;const focus=el.dataset.action;
@@ -372,6 +380,7 @@ document.addEventListener('change',e=>{
  if(id==='raidOnly'||id==='region'){if(id==='region')region=value;else raidOnly=checked;limit=5;renderRanking()}
 });
 document.addEventListener('keydown',e=>{
+ if($('#dojo')?.open)return;
  if(e.key==='Escape'){closePop();$('#hover').hidden=true}
  if(e.key==='Enter'&&e.target.id==='query'&&!e.isComposing){e.preventDefault();$('#results button')?.click()}
  if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'))&&!dialog.open&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();search()}
@@ -394,9 +403,13 @@ function navUpdate(){
 let tick=false;
 window.addEventListener('scroll',()=>{$('#hover').hidden=true;if(!tick)requestAnimationFrame(()=>{navUpdate();tick=false});tick=true},{passive:true});
 function onHash(){
+ if(['#character','#armory'].includes(location.hash)){
+  window.MonkCabinet?.show(location.hash==='#armory'?'armory':'overview');
+  $('#character').scrollIntoView({block:'start',behavior:'instant'})
+ }
  const b=builds.find(x=>location.hash==='#build-'+x.id);
  if(b){goBuild(b.id);$('#talents').scrollIntoView({block:'start',behavior:'instant'})}
 }
 loadMode();renderSupplies();renderPlayers();renderMacros();renderPatch();renderLibrary();navUpdate();
 window.addEventListener('hashchange',onHash);
-window.addEventListener('load',()=>{onHash();const id=location.hash.slice(1);if(sections[id])document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'})});
+window.addEventListener('load',()=>{onHash();const id=location.hash.slice(1);if(sections[id]&&id!=='character')document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'})});
