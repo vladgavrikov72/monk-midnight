@@ -35,3 +35,41 @@ test('Only public fights and selected actor events, partial pages marked',async(
  const out=await load();assert.equal(out.events.length,2);assert.equal(out.events[0].timestamp,125);assert(out.partial);
  r.visibility='unlisted';await assert.rejects(load,/NOT_FOUND/);params.set('actor','test');await assert.rejects(load,/INVALID_INPUT/);
 });
+test('Public fight pages use independent time offsets, including equal timestamps, with no repeats of finished streams',async()=>{
+ const code='AbCd123489',params=new URLSearchParams({report:code,actor:30,fight:11});
+ const page=(time=0,nextPageTimestamp=null)=>({data:time?[{timestamp:time,type:'applybuff',targetID:30}]:[],nextPageTimestamp});
+ let n=0;
+ const run=async(q,v)=>{
+  assert.match(q,/allowUnlisted:false/);
+  const r={code,visibility:'public'};
+  if(n===0)Object.assign(r,{casts:page(),deaths:page(),buffs:page(50,90),hits:page(12,80)});
+  if(n===1){
+   assert.equal(v.buffsFrom,90);assert.equal(v.hitsFrom,80);
+   assert.doesNotMatch(q,/casts:|deaths:/);assert.match(q,/startTime:\$buffsFrom/);
+   Object.assign(r,{buffs:page(90,150),hits:page(90)})
+  }
+  if(n===2){assert.equal(v.buffsFrom,150);assert.doesNotMatch(q,/hits:/);r.buffs=page(155)}
+  n++;return {data:{reportData:{report:r}}}
+ };
+ const out=await fightReport(params,run,x=>new Error(x));
+ assert.equal(n,3);assert.equal(out.partial,false);
+ assert.deepEqual(out.events.map(e=>e.timestamp),[12,50,90,90,155])
+});
+test('Drop the entire response if visibility changes during pagination, cap excessive page counts',async()=>{
+ const code='AbCd123489',params=new URLSearchParams({report:code,actor:30,fight:11});
+ let n=0,mode='unlisted';
+ const run=async()=>{
+  const report={code,visibility:n?mode:'public',casts:{data:[]},deaths:{data:[]},hits:{data:[]},buffs:{data:[],nextPageTimestamp:++n}};
+  return {data:{reportData:{report}}}
+ };
+ await assert.rejects(fightReport(params,run,x=>new Error(x)),/NOT_FOUND/);
+ n=0;mode='public';assert.equal((await fightReport(params,run,x=>new Error(x))).partial,true);assert.equal(n,8)
+});
+test('ATLASWOW receives scoped CORS on every Atlas endpoint',async t=>{
+ const s=app({}).listen(0,'127.0.0.1');await once(s,'listening');t.after(()=>s.close());
+ const site='https://atlaswow.vladgavrikov72.chatgpt.site';
+ for(const route of ['/api/atlas/favorites','/api/atlas/logs','/api/atlas/blizzard']){
+  const resp=await fetch('http://127.0.0.1:'+s.address().port+route,{method:'OPTIONS',headers:{origin:site}});
+  assert.equal(resp.headers.get('access-control-allow-origin'),site,route)
+ }
+});

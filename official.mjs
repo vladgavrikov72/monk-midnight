@@ -1,7 +1,7 @@
 // Read only the public Armory's embedded JSON. No cookies, account access,
 // client-side code or fallback to private endpoints. If Blizzard disallows
 // this request, defer to the documented OAuth character equipment API.
-const origins=new Set(['https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
+const origins=new Set(['https://atlaswow.vladgavrikov72.chatgpt.site','https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
 const base='https://worldofwarcraft.blizzard.com/ru-ru/worldsoul/';
 const maxBytes=4*1024*1024;
 const slots=new Map(Object.entries({
