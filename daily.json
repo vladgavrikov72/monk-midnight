@@ -1,0 +1,840 @@
+{
+ "patch": "12.1.7",
+ "checkedAt": "2026-12-22T07:46:16.257Z",
+ "buildsOK": true,
+ "newsOK": true,
+ "builds": {
+  "mistweaver": {
+   "raid-standard": {
+    "code": "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghx2MwmFzYmZbGbYmZYmlttZGLMjmxMgBDGWmZmZYWGMYxEAAAAABYxyMLz2MDAAMgBYGwYYsMZMDA",
+    "changedAt": null
+   },
+   "raid-sheilun": {
+    "code": "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghx2MLDbWMjZmtZstsMjZYmlttZGLMjmxMgBDGWmZmZYWGMMLmAAAAAIALWmZZ2mZAAgBAYGwYYsIjZA",
+    "changedAt": null
+   },
+   "raid-harmony": {
+    "code": "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM2mB2sYGzMbzYDzMDzsstMzYhZ0MmBMYwYWmZmZY2GmhZZmAAAAAz20ysNzysBAAAAwMzAADwiMAA",
+    "changedAt": null
+   },
+   "mplus-standard": {
+    "code": "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMWmZZYxixMzsZsssND2Mz22yMjFmRzYGwgBjZZmZmhZbYGmlZCAAAAgAsYbmlZbmBAAAGgZADwiMmBA",
+    "changedAt": null
+   },
+   "mplus-damage": {
+    "code": "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgxMWGLjZz2MmZsYstsNjZ2Mz2yyMjFmRzYGwgBDLzMzMMbYGmlZCAAAAgAsYbmlZbmBAAAAMDYMwiMmBA",
+    "changedAt": null
+   },
+   "mplus-harmony": {
+    "code": "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM2mZZYxixMzsZsssND2Mzy2yMjFmRzYGwgBjZZmZmhZbYGmlZCAAAAMbTLz2MLzGAAAAAzMDAMALyAA",
+    "changedAt": null
+   }
+  },
+  "brewmaster": {
+   "raid-standard": {
+    "code": "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAwMbbGzwYWmxGzMjBAAAAAAYZBzEzMwMMzGDmZmZY2GmxMLPALbPwy2sNmBAAshAAAMbzSzMzsxwGAzMMNGAAwA",
+    "changedAt": null
+   },
+   "raid-damage": {
+    "code": "CwQAQnG51S19isUJoJoTeJ/IKDAAAwMLbGzYGWmxGmZMAAAAAAALLYEzMwMM2MjxMzMDz2YmxMLYZz22YGzCAAsNLTLz2MLDAwsNLNzMziZYDMzMzw0YAAAD",
+    "changedAt": null
+   },
+   "raid-harmony": {
+    "code": "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAgZbzYGGz2M2YmZMAAAAAAALLYEzMwMM2MjxMzMDz2YmxMLYZb22mthZBAAWmlplZbmlBAACghNwMDYaMAAgB",
+    "changedAt": null
+   },
+   "mplus-standard": {
+    "code": "CwQAQnG51S19isUJoJoTeJ/IKDAAAgZbzYGGzyMzGzMjBAAAAAAYZBzEzMwMM2MMmZmZY2YmxYZYZ7BW2mNMLAAwGCAAwsNLNzMzGDbAMzw0YAAAD",
+    "changedAt": null
+   },
+   "mplus-harmony": {
+    "code": "CwQAQnG51S19isUJoJoTeJ/IKDAAAgZbzYGGzyMzGzMjBAAAAAAYZBzEzMwMM2MMmZmZY2YmxYZYZ7BW2mNMLAAwysMtMbzsMAAz2s0MzMbMsBmZmZYaMAAgB",
+    "changedAt": null
+   }
+  },
+  "windwalker": {
+   "raid-standard": {
+    "code": "C0QAAAAAAAAAAAAAAAAAAAAAAMzYw2MmhlZGbzAAAAAAAAAAAAsMMaGzAGwMGmZmZY2GmhZZmAAWMz2MDzMzMAA2AgZZWamZmFAMwMDAjlBiB8B",
+    "changedAt": null
+   },
+   "mplus-standard": {
+    "code": "C0QAAAAAAAAAAAAAAAAAAAAAAMzYAMGbzMz2MAAAAAAAAAAAALDz0MmhhBMMMzMzwsNMDzyDMBAsYmtZmxMzMDAgNAYWmlmZmZBADMzAwYZgYAD",
+    "changedAt": null
+   },
+   "raid-conduit": {
+    "code": "C0QAAAAAAAAAAAAAAAAAAAAAAMzYM2GmhlZmZbGAAAAAAAAAAAglhRzYGwAmxwMzMDz2wMMLzEAwiZ2mZGzMzMAAWMzysNmgAAwAYGgxyAxMzs5BA",
+    "changedAt": null
+   },
+   "mplus-conduit": {
+    "code": "C0QAAAAAAAAAAAAAAAAAAAAAAMzYMgxYZmx2MAAAAAAAAAAAALDz0MmhhBMMMzMzwsxMDzyDMBAswsNmxMzMDAgFzsMbjJIAgZMAmBYsMQMzMbG",
+    "changedAt": null
+   }
+  }
+ },
+ "buildsAt": "2026-12-22T07:46:16.257Z",
+ "history": [],
+ "news": [
+  {
+   "title": "Bonus Rolls from Talebound Fix - Patch 12.1.7 Hotfixes for December 21st",
+   "url": "https://www.wowhead.com/news=384320/bonus-rolls-from-talebound-fix-patch-12-1-7-hotfixes-for-december-21st",
+   "publishedAt": "2026-12-22T01:19:52Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "gear",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "В 12.1.7 исправили дополнительные броски за Talebound · 21 декабря"
+  },
+  {
+   "title": "Traveling Raven Voidcache, Housing: Midnight 12.1.7 Hotfixes, December 21st",
+   "url": "https://www.icy-veins.com/wow/news/traveling-raven-voidcache-housing-midnight-12-1-7-hotfixes-december-21st/",
+   "publishedAt": "2026-12-22T01:18:11Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления 12.1.7 от 21 декабря · тайник Бездны у Странствующего ворона и жильё"
+  },
+  {
+   "title": "New Health Potions and Vantus Rune Profession Recipes in Patch 12.2",
+   "url": "https://www.wowhead.com/news=384225/new-health-potions-and-vantus-rune-profession-recipes-in-patch-12-2",
+   "publishedAt": "2026-12-20T19:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Новые рецепты зелий лечения и руны Ванти в 12.2"
+  },
+  {
+   "title": "Astalor Nemesis Boss Preview on Patch 12.2 PTR",
+   "url": "https://www.wowhead.com/news=384175/astalor-nemesis-boss-preview-on-patch-12-2-ptr",
+   "publishedAt": "2026-12-19T15:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Асталор на PTR 12.2 · первый взгляд на нового противника в вылазках"
+  },
+  {
+   "title": "Midnight Season 2 Rewards to Finish Before Season 3 and Patch 12.2",
+   "url": "https://www.icy-veins.com/wow/news/midnight-season-2-rewards-to-finish-before-season-3-and-patch-12-2/",
+   "publishedAt": "2026-12-17T18:42:54Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "season",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Какие награды второго сезона Midnight стоит получить до 12.2 и начала третьего сезона"
+  },
+  {
+   "title": "Midnight Season 2 Achievements and Rewards Being Removed Soon",
+   "url": "https://www.wowhead.com/news=384280/midnight-season-2-achievements-and-rewards-being-removed-soon",
+   "publishedAt": "2026-12-17T18:08:22Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "season"
+   ],
+   "specs": [],
+   "ru": "Какие достижения и награды второго сезона Midnight скоро станут недоступны"
+  },
+  {
+   "title": "Good, but Could be Better: Windwalker Monk Patch 12.2 Tier Set Review",
+   "url": "https://www.wowhead.com/news=384275/good-but-could-be-better-windwalker-monk-patch-12-2-tier-set-review",
+   "publishedAt": "2026-12-17T16:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "monk",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [
+    "windwalker"
+   ],
+   "ru": "Разбор комплекта Танцующего с ветром в 12.2"
+  },
+  {
+   "title": "One of the Strongest in a Long Time: Mistweaver Monk Tier Set Review for Patch 12.2",
+   "url": "https://www.wowhead.com/news=384259/one-of-the-strongest-in-a-long-time-mistweaver-monk-tier-set-review-for-patch-12",
+   "publishedAt": "2026-12-16T16:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "monk",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [
+    "mistweaver"
+   ],
+   "ru": "Разбор комплекта Ткача туманов в 12.2"
+  },
+  {
+   "title": "Free Nightfallen Exalted, Big Folio Rune Buffs, Talebound Tuning: Midnight 12.1.7 Hotfixes, December 15th",
+   "url": "https://www.icy-veins.com/wow/news/free-nightborne-exalted-big-folio-rune-buffs-talebound-tuning-midnight-12-1-7-hotfixes-december-15th/",
+   "publishedAt": "2026-12-15T23:16:12Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "balance",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления 12.1.7 от 15 декабря · превознесение у Помраченных, усиление рун и Talebound"
+  },
+  {
+   "title": "Big Housing Update, Class Tuning, Profession Tweaks: Midnight 12.2 PTR Development Notes, December 15th",
+   "url": "https://www.icy-veins.com/wow/news/big-housing-update-class-tuning-profession-tweaks-midnight-12-2-ptr-development-notes-december-15th/",
+   "publishedAt": "2026-12-15T23:08:29Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "PTR 12.2 от 15 декабря · изменения жилья, классов и профессий"
+  },
+  {
+   "title": "New Class Tuning & New Gathering Reagents - Patch 12.2 PTR Development Notes",
+   "url": "https://www.wowhead.com/news=384250/new-class-tuning-and-new-gathering-reagents-patch-12-2-ptr-development-notes",
+   "publishedAt": "2026-12-15T22:35:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "PTR 12.2 · баланс классов и новые материалы для собирательных профессий"
+  },
+  {
+   "title": "New Season 3 Dungeon Testing Starts Today in 12.2 PTR",
+   "url": "https://www.wowhead.com/news=384245/new-season-3-dungeon-dungeon-testing-starts-today-in-12-2-ptr",
+   "publishedAt": "2026-12-15T19:10:59Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "mythic",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "На PTR 12.2 начались испытания подземелий третьего сезона"
+  },
+  {
+   "title": "Omnium Folio Damage and Healing Massively Buffed with Weekly Reset",
+   "url": "https://www.wowhead.com/news=384240/omnium-folio-damage-and-healing-massively-buffed-with-weekly-reset",
+   "publishedAt": "2026-12-15T17:53:47Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "gear",
+    "balance"
+   ],
+   "specs": [],
+   "ru": "После еженедельного сброса усилили урон и исцеление фолианта омниума"
+  },
+  {
+   "title": "Will It Be Memorable or Boring? Brewmaster Monk Tier Set Review for Patch 12.2",
+   "url": "https://www.wowhead.com/news=384234/will-it-be-memorable-or-boring-brewmaster-monk-tier-set-review-for-patch-12-2",
+   "publishedAt": "2026-12-15T16:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "monk",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [
+    "brewmaster"
+   ],
+   "ru": "Разбор комплекта Хмелевара в 12.2"
+  },
+  {
+   "title": "WoW Just Pushed Patch 12.2 to February and is Rethinking Its 8-Week Patch Cadence",
+   "url": "https://www.icy-veins.com/wow/news/wow-just-pushed-patch-12-2-to-february-and-is-rethinking-its-8-week-patch-cadence/",
+   "publishedAt": "2026-12-14T18:05:21Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Blizzard перенесла 12.2 на февраль и пересматривает восьминедельный график обновлений"
+  },
+  {
+   "title": "Midnight Patch 12.2 Delayed to Ensure Polished Experience, Breaking Eight Week Patch Cadence",
+   "url": "https://www.wowhead.com/news=384222/midnight-patch-12-2-delayed-to-ensure-polished-experience-breaking-eight-week",
+   "publishedAt": "2026-12-14T18:02:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Выход 12.2 отложили ради доработки патча за пределами восьминедельного цикла"
+  },
+  {
+   "title": "A Chaotic Raid and Stable Mythic+: Most Popular and Top Damage Spec Logs, 12.1.7 Week 2",
+   "url": "https://www.icy-veins.com/wow/news/a-chaotic-raid-and-stable-mythic-most-popular-and-top-damage-spec-logs-12-1-7-week-2/",
+   "publishedAt": "2026-12-14T17:53:44Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "raid",
+    "mythic",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Вторая неделя 12.1.7 · популярность и урон специализаций по логам рейда и М+"
+  },
+  {
+   "title": "New Reusable Augment in Patch 12.2 Costs 100k Gold",
+   "url": "https://www.wowhead.com/news=384162/new-reusable-augment-in-patch-12-2-costs-100k-gold",
+   "publishedAt": "2026-12-11T16:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Новая многоразовая руна усиления в 12.2 стоит 100 000 золотых"
+  },
+  {
+   "title": "Loot Disappearing Issue Resolved and Undercoin Reimbursements Live",
+   "url": "https://www.icy-veins.com/wow/news/loot-disappearing-issue-resolved-and-undercoin-reimbursements-live/",
+   "publishedAt": "2026-12-11T02:32:37Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear"
+   ],
+   "specs": [],
+   "ru": "Пропажу добычи исправили, игрокам возвращают подземные монеты"
+  },
+  {
+   "title": "Class Tuning: Midnight 12.2 PTR Development Notes, December 10th",
+   "url": "https://www.icy-veins.com/wow/news/midnight-12-2-ptr-development-notes-december-10th/",
+   "publishedAt": "2026-12-10T18:04:26Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "PTR 12.2 от 10 декабря · изменения баланса классов"
+  },
+  {
+   "title": "Loot Disappearing Issue Is Getting Fixed",
+   "url": "https://www.icy-veins.com/wow/news/loot-disappearing-issue-is-eu-only-getting-fixed/",
+   "publishedAt": "2026-12-09T19:15:03Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear"
+   ],
+   "specs": [],
+   "ru": "Разработчики исправляют ошибку с пропажей добычи"
+  },
+  {
+   "title": "DPS Rune Procs Fixed, Many Talebound Fixes: Midnight 12.1.7 Hotfixes, December 8th",
+   "url": "https://www.icy-veins.com/wow/news/dps-rune-procs-fixed-many-talebound-fixes-midnight-12-1-7-hotfixes-december-8th/",
+   "publishedAt": "2026-12-09T01:24:27Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления 12.1.7 от 8 декабря · срабатывание рун урона и изменения Talebound"
+  },
+  {
+   "title": "Class Tuning, Bloody Tokens Removed, Conquest Adjustments: Midnight 12.2 PTR Development Notes, December 8th",
+   "url": "https://www.icy-veins.com/wow/news/class-tuning-bloody-tokens-removed-conquest-adjustments-midnight-12-2-ptr-development-notes-december-8th/",
+   "publishedAt": "2026-12-08T22:11:07Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "PTR 12.2 от 8 декабря · баланс классов, отмена кровавых жетонов и изменения очков завоевания"
+  },
+  {
+   "title": "New Delve Difficulty Settings, Rewards, Title: Astalor’s Challenge",
+   "url": "https://www.icy-veins.com/wow/news/new-delve-difficulty-settings-rewards-title-astalors-challenge/",
+   "publishedAt": "2026-12-08T18:08:48Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve"
+   ],
+   "specs": [],
+   "ru": "Испытание Асталора · настройки сложности вылазок, награды и звание"
+  },
+  {
+   "title": "Full Revamps, New Models and Routes: Midnight Season 3 Mythic+ PTR Dungeon Changes, December 8th",
+   "url": "https://www.icy-veins.com/wow/news/full-revamps-new-models-and-routes-midnight-season-3-mythic-ptr-dungeon-changes-december-8th/",
+   "publishedAt": "2026-12-08T17:30:57Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "mythic",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "М+ третьего сезона на PTR · изменения подземелий, моделей и маршрутов от 8 декабря"
+  },
+  {
+   "title": "Settings Fixes, Omnium Folio, Lorewalking, Class, Anti-Aliasing Improvements: Midnight 12.1.7 Weekly Hotfix Summary , December 1 – 7",
+   "url": "https://www.icy-veins.com/wow/news/settings-fixes-omnium-folio-lorewalking-class-anti-aliasing-improvements-midnight-12-1-7-weekly-hotfix-summary-december-1-7/",
+   "publishedAt": "2026-12-08T17:21:01Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления 12.1.7 за 1–7 декабря · настройки, фолиант омниума, экскурсы в историю, классы и сглаживание"
+  },
+  {
+   "title": "Warning: Keybinding, Macros, Edit Mode Setting to Be Restored to pre-12.1.7",
+   "url": "https://www.icy-veins.com/wow/news/warning-keybinding-macros-edit-mode-setting-to-be-restored-to-pre-12-1-7/",
+   "publishedAt": "2026-12-08T03:19:22Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Назначения клавиш, макросы и настройки интерфейса вернут к состоянию до 12.1.7"
+  },
+  {
+   "title": "Midnight 12.1.7 Hotfixes, December 7th",
+   "url": "https://www.icy-veins.com/wow/news/midnight-12-1-7-hotfixes-december-7th/",
+   "publishedAt": "2026-12-08T02:54:53Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления для Midnight 12.1.7 от 7 декабря"
+  },
+  {
+   "title": "Midnight 12.1.7 Known Issues List, December 7th",
+   "url": "https://www.icy-veins.com/wow/news/midnight-12-17-known-issues-list-december-7th/",
+   "publishedAt": "2026-12-08T01:39:18Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Известные ошибки Midnight 12.1.7 на 7 декабря"
+  },
+  {
+   "title": "Delves: Midnight 12.2 PTR Development Notes, December 7th",
+   "url": "https://www.icy-veins.com/wow/news/delves-midnight-12-2-ptr-development-notes-december-7th/",
+   "publishedAt": "2026-12-07T19:22:00Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "PTR 12.2 от 7 декабря · изменения в вылазках"
+  },
+  {
+   "title": "This Is the Mythic+ Title Your Spec Can Earn in WoW Midnight Season 3",
+   "url": "https://www.icy-veins.com/wow/news/this-is-the-mythic-title-your-spec-can-earn-in-wow-midnight-season-3/",
+   "publishedAt": "2026-12-07T19:16:06Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "mythic",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Какое звание за М+ можно получить в третьем сезоне Midnight на своей специализации"
+  },
+  {
+   "title": "Reusable Augment Rune Returns in 12.2 – For 100k Gold",
+   "url": "https://www.icy-veins.com/wow/news/reusable-augment-rune-returns-in-12-2-for-100k-gold/",
+   "publishedAt": "2026-12-04T18:42:50Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "В 12.2 вернётся многоразовая руна усиления за 100 000 золотых"
+  },
+  {
+   "title": "The First Legendary Weapon In WoW Midnight Has Been Spotted, And It’s For Casters",
+   "url": "https://www.icy-veins.com/wow/news/the-first-legendary-weapon-in-wow-midnight-has-been-spotted-and-its-for-casters/",
+   "publishedAt": "2026-12-04T18:13:45Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear"
+   ],
+   "specs": [],
+   "ru": "В Midnight обнаружили первое легендарное оружие для заклинателей"
+  },
+  {
+   "title": "World of Warcraft Patch 12.2 Datamining Reveals Xal’atath’s Empowered Final Boss Form",
+   "url": "https://www.icy-veins.com/wow/news/world-of-warcraft-patch-12-2-datamining-reveals-xalataths-empowered-final-boss-form/",
+   "publishedAt": "2026-12-04T18:04:53Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "В данных 12.2 нашли усиленный облик Ксал’атат для финального боя"
+  },
+  {
+   "title": "New Azerite Covered World Boss Noctinaxx Confirmed in WoW Patch 12.2",
+   "url": "https://www.icy-veins.com/wow/news/new-azerite-covered-world-boss-noctinaxx-confirmed-in-wow-patch-12-2/",
+   "publishedAt": "2026-12-04T01:37:47Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "raid",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "В 12.2 появится новый мировой босс Noctinaxx в азеритовой броне"
+  },
+  {
+   "title": "UI, Macro and Keybind Loss Bug Should Be Fixed Now",
+   "url": "https://www.icy-veins.com/wow/news/ui-macro-and-keybind-loss-bug-should-be-fixed-now/",
+   "publishedAt": "2026-12-04T00:41:30Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve"
+   ],
+   "specs": [],
+   "ru": "Ошибку со сбросом интерфейса, макросов и назначений клавиш, вероятно, исправили"
+  },
+  {
+   "title": "Midnight Season 3 Pushes Your Gear 45 Item Levels Higher Across Every Source",
+   "url": "https://www.icy-veins.com/wow/news/midnight-season-3-pushes-your-gear-45-item-levels-higher-across-every-source/",
+   "publishedAt": "2026-12-04T00:37:39Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "В третьем сезоне Midnight уровень предметов из всех источников вырастет на 45"
+  },
+  {
+   "title": "Every Worldcore Raid Boss Coming in WoW Patch 12.2, Including a New Lair Boss Encounter",
+   "url": "https://www.icy-veins.com/wow/news/every-worldcore-raid-boss-coming-in-wow-patch-12-2-including-a-new-lair-boss-encounter/",
+   "publishedAt": "2026-12-03T21:45:39Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "raid",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Все боссы рейда «Ядро мира» и новый босс логова в 12.2"
+  },
+  {
+   "title": "Every Class Change in WoW Patch 12.2, Led by a Massive Druid Talent Overhaul",
+   "url": "https://www.icy-veins.com/wow/news/every-class-change-in-wow-patch-12-2-led-by-a-massive-druid-talent-overhaul/",
+   "publishedAt": "2026-12-03T19:52:28Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "talents",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Изменения всех классов в 12.2 и переработка талантов друида"
+  },
+  {
+   "title": "Class Tuning, Patron Orders, Much More: Midnight 12.2 PTR Development Notes, December 3rd",
+   "url": "https://www.icy-veins.com/wow/news/class-tuning-midnight-12-2-ptr-development-notes-december-3rd/",
+   "publishedAt": "2026-12-03T18:16:55Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "PTR 12.2 от 3 декабря · баланс классов и заказы от покровителей"
+  },
+  {
+   "title": "All Midnight Season 3/Worldcore Class Tier Set Bonuses",
+   "url": "https://www.icy-veins.com/wow/news/all-midnight-season-3-worldcore-class-tier-set-bonuses/",
+   "publishedAt": "2026-12-03T18:12:06Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Все бонусы классовых комплектов рейда «Ядро мира» в третьем сезоне Midnight"
+  },
+  {
+   "title": "Parry and Dodge Stats Are Back, Disconnects: Midnight 12.1.7 Hotfixes, December 2nd",
+   "url": "https://www.icy-veins.com/wow/news/parry-and-dodge-stats-are-back-disconnects-midnight-12-1-7-hotfixes-december-2nd/",
+   "publishedAt": "2026-12-03T02:42:19Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления 12.1.7 от 2 декабря · возврат показателей парирования и уклонения, разрывы соединения"
+  },
+  {
+   "title": "Midnight Season 3 Returning Dungeon Changes: Magisters’ Terrace, Sanguine Depths, and Uldaman: Legacy of Tyr",
+   "url": "https://www.icy-veins.com/wow/news/midnight-season-3-returning-dungeon-changes-magisters-terrace-sanguine-depths-and-uldaman-legacy-of-tyr/",
+   "publishedAt": "2026-12-02T22:28:51Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "mythic",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Третий сезон Midnight · изменения Террасы Магистров, Кровавых катакомб и Ульдамана"
+  },
+  {
+   "title": "Patch 12.1.7: Echoes of the Worldcore Known Issues List",
+   "url": "https://www.icy-veins.com/wow/news/patch-12-1-7-echoes-of-the-worldcore-known-issues-list/",
+   "publishedAt": "2026-12-02T01:08:09Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Известные ошибки обновления 12.1.7 «Эхо Ядра мира»"
+  },
+  {
+   "title": "Xal’atath is the Final Boss of Midnight",
+   "url": "https://www.icy-veins.com/wow/news/xalatath-is-the-final-boss-of-midnight/",
+   "publishedAt": "2026-12-01T21:59:08Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve"
+   ],
+   "specs": [],
+   "ru": "Ксал’атат станет финальным боссом Midnight"
+  },
+  {
+   "title": "Patch 12.2 Worldcore Raid testing Schedule, December 3 – 11",
+   "url": "https://www.icy-veins.com/wow/news/patch-12-2-worldcore-raid-testing-schedule-december-3-11/",
+   "publishedAt": "2026-12-01T19:33:37Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "raid",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Расписание испытаний рейда «Ядро мира» в 12.2 · 3–11 декабря"
+  },
+  {
+   "title": "Your Endgame Gearing Will Change in Midnight Season 3 With Fabled Gear",
+   "url": "https://www.icy-veins.com/wow/news/your-endgame-gearing-will-change-in-midnight-season-3-with-fabled-gear/",
+   "publishedAt": "2026-12-01T19:13:38Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Как экипировка Fabled изменит подбор вещей на максимальном уровне в третьем сезоне Midnight"
+  },
+  {
+   "title": "WoW Players Will Face Astalor Bloodsworn as the Season 3 Delve Nemesis",
+   "url": "https://www.icy-veins.com/wow/news/wow-players-will-face-astalor-bloodsword-as-the-season-3-delve-nemesis/",
+   "publishedAt": "2026-12-01T19:04:52Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve"
+   ],
+   "specs": [],
+   "ru": "Асталор Кровавая Клятва станет главным противником в вылазках третьего сезона"
+  },
+  {
+   "title": "Your Spec, Not Your Overall Rank, Now Decides Mythic+ Titles in Midnight Season 3",
+   "url": "https://www.icy-veins.com/wow/news/your-spec-not-your-overall-rank-now-decides-mythic-titles-in-midnight-season-3/",
+   "publishedAt": "2026-12-01T18:47:23Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "mythic",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "В третьем сезоне Midnight звания за М+ будут зависеть от рейтинга специализации"
+  },
+  {
+   "title": "All Eclipse Tier Sets in Action (Official Video Preview)",
+   "url": "https://www.icy-veins.com/wow/news/all-eclipse-tier-sets-in-action-official-video-preview/",
+   "publishedAt": "2026-12-01T17:43:10Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Все комплекты Eclipse в действии · официальное видео"
+  },
+  {
+   "title": "Midnight 12.2: Eclipse Content Overview",
+   "url": "https://www.icy-veins.com/wow/news/midnight-12-2-eclipse-content-overview/",
+   "publishedAt": "2026-12-01T17:11:21Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Обзор обновления Midnight 12.2 «Затмение»"
+  },
+  {
+   "title": "New Stats on Fabled Item Category: Midnight Season 3 Reward Updates",
+   "url": "https://www.icy-veins.com/wow/news/new-stats-on-fabled-item-category-midnight-season-3-reward-updates/",
+   "publishedAt": "2026-12-01T17:06:17Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "season",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": "Новые характеристики предметов Fabled и награды третьего сезона Midnight"
+  },
+  {
+   "title": "Midnight 12.1.7: Echoes of the Worldcore Content Update Notes",
+   "url": "https://www.icy-veins.com/wow/news/midnight-12-1-7-echoes-of-the-worldcore-content-update-notes/",
+   "publishedAt": "2026-11-30T19:36:39Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Описание обновления Midnight 12.1.7 «Эхо Ядра мира»"
+  },
+  {
+   "title": "The Omnium Folio Expands With New Runes in Patch 12.1.7",
+   "url": "https://www.icy-veins.com/wow/news/the-omnium-folio-expands-with-new-runes-in-patch-12-1-7/",
+   "publishedAt": "2026-11-30T00:29:18Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Новые руны фолианта омниума в обновлении 12.1.7"
+  },
+  {
+   "title": "Ascendant Venomstone Drop Buffs: Midnight 12.1.5 Hotfixes, November 24th",
+   "url": "https://www.icy-veins.com/wow/news/ascendant-venomstone-drop-buffs-midnight-12-1-5-hotfixes-november-24th/",
+   "publishedAt": "2026-11-25T00:39:55Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "gear",
+    "balance",
+    "hotfix",
+    "patch"
+   ],
+   "specs": [],
+   "ru": "Исправления 12.1.5 от 24 ноября · вознесённые ядокамни выпадают чаще"
+  },
+  {
+   "title": "Mythic Raid Gear Rewards Removed From Talebound",
+   "url": "https://www.icy-veins.com/wow/news/mythic-raid-gear-rewards-removed-from-talebound/",
+   "publishedAt": "2026-11-24T00:29:34Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "raid",
+    "gear"
+   ],
+   "specs": [],
+   "ru": "Из наград Talebound убрали экипировку эпохального рейда"
+  }
+ ],
+ "newsAt": "2026-12-22T07:46:16.257Z",
+ "refreshed": {
+  "Icy Veins": "2026-12-22T07:46:16.257Z",
+  "Wowhead": "2026-12-22T07:46:16.257Z"
+ }
+}
