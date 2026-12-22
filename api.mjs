@@ -1,6 +1,7 @@
 // Public WoW Retail character profiles only. Never accept player login data.
 import {createServer} from 'node:http';
 import {normalize} from './blizzard-normalize.mjs';
+import {raiderClient} from './rio.mjs';
 const domains=new Set(['https://vladgavrikov72.github.io','https://monk-midnight.vladgavrikov72.chatgpt.site']);
 const regions=new Map([['eu','ru_RU'],['us','en_US'],['kr','ko_KR'],['tw','zh_TW']]);
 const codes={
@@ -96,6 +97,7 @@ async function readInput(req){
 }
 export function app(opts={}){
  const api=client(opts);
+ const rio=raiderClient({request:opts.request,now:opts.now,validate,smallJSON,delayOf,fail});
  let limit=new Map(),end=0,total=0,running=0;
  const allow=req=>{
   if(Date.now()>=end){limit=new Map();end=Date.now()+60000;total=0}
@@ -116,7 +118,8 @@ export function app(opts={}){
    if(origin&&!domains.has(origin))throw fail('WRONG_ORIGIN');
    if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
    if(req.method==='GET'&&req.url==='/healthz')return reply(200,{ok:true,blizzardConfigured:api.configured});
-   if(req.url!=='/v1/character')return reply(404,{error:'NOT_FOUND'});
+   const provider=req.url==='/v1/character'?api:req.url==='/v1/raider'?rio:null;
+   if(!provider)return reply(404,{error:'NOT_FOUND'});
    if(req.method==='OPTIONS'){
     res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Access-Control-Max-Age','600');
@@ -129,7 +132,7 @@ export function app(opts={}){
    res.once('close',()=>controller.abort());
    const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(17000)]);
    running++;
-   try{return reply(200,await api.lookup(payload,signal))}finally{running--}
+   try{return reply(200,await provider.lookup(payload,signal))}finally{running--}
   }catch(e){
    const code=Object.hasOwn(codes,e?.code)?e.code:e?.name==='TimeoutError'?'TIMEOUT':'UNAVAILABLE';
    const retryAfter=code==='TOO_MANY'?(e.retryAfter||60):undefined;
