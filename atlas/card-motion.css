@@ -1,0 +1,19 @@
+#classGrid .card-image > .card-fx {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+#classGrid .spec-mini a:is(:hover,:focus-visible,:active) .spec-icon {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+body.pause #classGrid .card-fx { visibility: hidden }
+@media (prefers-reduced-motion: reduce){
+  #classGrid .card-image > .card-fx { display: none }
+  #classGrid .class-card, #classGrid .card-paint { transition: none }
+  #classGrid .class-card:is(:hover,:focus-within) { transform: none }
+}

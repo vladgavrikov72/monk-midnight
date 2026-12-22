@@ -1,0 +1,82 @@
+.kr {
+  --kr-gold: var(--jr-gold,#f0d4a9);
+  --kr-muted: var(--jr-soft,#c2c2d0);
+  --kr-line: var(--jr-line,#cdb48933);
+  container: atlasRoutes / inline-size;
+  min-width: 0;
+  margin-block: 22px 26px;
+  color: #f5f2eb;
+  font: 500 .9rem/1.48 Manrope,system-ui,sans-serif;
+}
+.kr .kr-heading,.kr-actions,.kr-credit,.kr-source,.kr a,.kr button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kr .kr-heading {
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 1.15rem;
+}
+.kr .kr-heading span {font: 500 .91rem/1.4 Manrope,system-ui,sans-serif;color: var(--kr-muted)}
+.kr .kr-heading svg {color: var(--kr-gold);width: 22px;height: 22px}
+.kr .kr-feature {
+  border: 1px solid #d5b68b49;
+  border-radius: 10px;
+  padding: clamp(14px,3cqi,23px);
+  background: linear-gradient(110deg,#7256382d,#211e1929),#151619;
+}
+.kr .kr-actions {justify-content: space-between}
+.kr .kr-info,.kr .kr-meta {display: grid;min-width: 0;gap: 3px}
+.kr .kr-info strong {font-size: 1.04rem;line-height: 1.35}
+.kr :is(.kr-info,.kr-meta) span,.kr .kr-hint {font-size: .84rem;color: var(--kr-muted)}
+.kr .kr-info i {color: var(--kr-gold);margin-inline: 3px;font-style: normal}
+.kr a,.kr button {gap: 6px;min-height: 40px;line-height: 1.3;flex: none;justify-content: center;color: var(--kr-gold);font-weight: 700}
+.kr a svg {height: 15px;width: 15px;flex-shrink: 0}
+.kr a:hover,.kr summary:hover {color: #fff5e0;text-decoration: underline;text-underline-offset: .22em}
+.kr button {border: 1px solid var(--kr-line);border-radius: 7px;background: transparent;font-size: .88rem;cursor: pointer}
+.kr button.kr-mdt {color: #251b0c;background: #e2c69a;gap: 9px;padding: 12px 18px;font-weight: 800;min-height: 45px}
+.kr button.kr-mdt:hover {background: #ffe3b6}
+.kr button:disabled {opacity: .68;cursor: progress}
+.kr .kr-credit {margin-top: 12px;flex-wrap: wrap;gap: 0 19px;font-size: .81rem;padding-top: 7px;border-top: 1px solid var(--kr-line)}
+.kr .kr-credit a {color: var(--kr-gold);min-height: 34px}
+.kr .kr-credit details {margin-inline-start: auto;color: var(--kr-muted)}
+.kr summary {padding-block: 7px;cursor: pointer;font-weight: 700}
+.kr .kr-credit details[open] {flex-basis: 100%}
+.kr .kr-credit details p {color: #eee9dd;margin: 1px 0 4px;font-size: .88rem;line-height: 1.6}
+.kr code {color: var(--kr-gold)}
+.kr .kr-source {flex-wrap: wrap;margin: 18px 0 4px;gap: 0 14px;justify-content: space-between}
+.kr .kr-source strong {font-size: 1rem}
+.kr .kr-source a {font-size: .84rem}
+.kr .kr-list {padding: 0;margin: 0;list-style: none}
+.kr .kr-item {border-top: 1px solid var(--line,#ffffff17);list-style: none;margin: 0;padding: 13px 0}
+.kr .kr-item:last-child {border-bottom: 1px solid var(--line,#ffffff17)}
+.kr .kr-item .kr-actions {display: grid;grid-template-columns: 102px 1fr auto auto;gap: clamp(10px,2.4cqi,24px)}
+.kr .kr-level {color: #80dcba;font-size: 1.06rem;font-weight: 800;font-variant-numeric: tabular-nums;white-space: nowrap;letter-spacing: -.025em}
+.kr .kr-item:nth-child(2) .kr-level {color: #99c3ff}
+.kr .kr-item:nth-child(3) .kr-level {color: #d3afff}
+.kr .kr-meta {gap: 1px;font-size: .94rem}
+.kr .kr-link {width: 42px;height: 42px;color: var(--kr-gold)}
+.kr .kr-link:hover {border-color: var(--kr-gold);background: #d5b68b14}
+.kr .kr-hint {margin: 12px 0 0}
+.kr .kr-feedback:not(:empty) {margin-top: 10px;color: #f1debe;font-size: .86rem}
+.kr .kr-feedback textarea {display: block;margin-top: 6px;width: 100%;min-height: 65px;color: white;background: #0e0e14;border: 1px solid #dfc39480;padding: 8px;resize: vertical;border-radius: 6px}
+@container atlasRoutes (max-width: 530px){
+  .kr .kr-feature .kr-actions {align-items: stretch;flex-direction: column}
+  .kr .kr-credit details {margin-inline-start: 0}
+  .kr .kr-item .kr-actions {grid-template-columns: 1fr auto auto;gap: 0 11px}
+  .kr .kr-item .kr-level {grid-column: 1;font-size: .94rem}
+  .kr .kr-item .kr-meta {grid-column: 1;grid-row: 2;font-size: .87rem;overflow-wrap: anywhere}
+  .kr .kr-item .kr-actions :is(a,button) {grid-row: 1/3;font-size: .84rem}
+}
+@container atlasRoutes (max-width: 314px){
+  .kr .kr-info strong {font-size: .95rem}
+  .kr .kr-info span {font-size: .77rem}
+  .kr button.kr-mdt {font-size: .83rem;padding: 10px 6px}
+  .kr .kr-item .kr-actions {gap: 1px 7px}
+  .kr .kr-item .kr-level {grid-column: 1/-1}
+  .kr .kr-item .kr-actions :is(a,button) {grid-row: 2}
+  .kr .kr-credit {gap: 0 10px}
+  .kr .kr-heading span {width: 100%}
+}

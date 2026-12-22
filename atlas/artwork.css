@@ -1,0 +1,42 @@
+
+/* One continuous illustration on the landing page. */
+.hero .artFrame{position:absolute;inset:0;isolation:isolate}
+.hero .artFrame img,.hero .specFx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero .specFx{z-index:1}
+.hero-home .artFrame img{object-position:88% 40%}
+.hero.detail .artFrame{left:29%;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.hero.detail .artFrame img{object-position:50% 27%}
+.hero .scene:before{z-index:2;background:linear-gradient(90deg,#080b12e8 0%,#090d15b3 30%,#0a0e144d 55%,transparent 73%),linear-gradient(0deg,#0d0e13 0%,#0d0e1370 12%,transparent 48%)}
+.hero.detail .scene:before{background:linear-gradient(90deg,#0d0e13 8%,#0d0e13bd 32%,#0d0e1347 52%,transparent 68%),linear-gradient(0deg,#0d0e13 0%,#0d0e1380 12%,transparent 48%)}
+.hero-copy p,.hero-copy h1,.hero-copy .eyebrow,.hero-meta,.crumbs{text-shadow:0 2px 12px #08080b90}
+.detail .hero-copy p{max-width:min(465px,44vw)}
+.hero .hero-copy .spec-choice{background:#15171dec}
+.hero .hero-copy .spec-choice[aria-current]{background:color-mix(in srgb,var(--accent) 15%,#101116)}
+.card-paint{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 25%;display:block;transition:filter .25s}
+.class-card .card-image:after{background:linear-gradient(0deg,#191a22 0%,transparent 36%)}
+.class-card .card-image{height:clamp(145px,13.4vw,197px)}
+.class-card .class-card-body{display:flex;flex-direction:column}
+.class-card .spec-mini{margin-top:auto;padding-top:12px}
+.class-card:hover .card-paint{filter:brightness(1.09)}
+.top-right .star-link{display:none}
+@media(min-width:1740px){.hero-home{min-height:min(38vw,810px)}.hero.detail .artFrame{left:30%;right:auto;width:70%;mask-image:linear-gradient(90deg,transparent,#000 40%)}.hero.detail{min-height:36vw}.hero.detail .hero-content{min-height:32vw}.hero.detail .artFrame img{object-position:50% 23%}}
+@media(max-width:1210px){.top .top-inner{gap:12px;padding-inline:20px}.top .top-inner>nav{gap:16px}.top nav a{white-space:nowrap;font-size:.83rem}.top .version{display:none}}
+@media(min-width:751px) and (max-width:970px){.top .top-inner{padding-inline:13px}.top .brand-small{display:none}.top .top-inner>nav{gap:12px}.top .top-inner>nav a{font-size:.77rem}.top .brand{gap:6px;font-size:1.04rem}.top .brand img{width:29px;height:29px}.top .top-right{gap:3px}.hero.detail .artFrame{left:33%}.hero .hero-copy h1{font-size:clamp(3.2rem,7.4vw,5.1rem)}.hero-home .artFrame img{object-position:84% center}.hero .hero-copy p{max-width:46vw}.hero-home .scene:before{background:linear-gradient(90deg,#070911e8,#080910a3 39%,transparent 75%),linear-gradient(0deg,#0d0e13,transparent 58%)}}
+@media(max-width:750px){
+ .top-right .star-link{display:grid;place-items:center;line-height:1;font-size:1.35rem}
+ .phone-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .phone-nav a{font-size:clamp(.63rem,2.85vw,.74rem);padding-inline:0}
+ .hero-home .artFrame,.hero.detail .artFrame{inset:0 0 auto;height:clamp(330px,74vw,450px);mask-image:linear-gradient(180deg,black 45%,transparent 100%)}
+ .hero-home .artFrame img{object-position:90% top}
+ .hero.detail .artFrame img{object-position:50% 10%}
+ .hero .scene:before,.hero.detail .scene:before{background:linear-gradient(180deg,#0d0e1326,transparent 17%,#0d0e1354 39%,#0d0e13 68%)}
+ .hero.hero-home .hero-copy,.hero.detail .hero-copy{margin-top:clamp(192px,44vw,290px)}
+ .hero.detail .hero-copy{margin-top:clamp(156px,34vw,242px)}
+ .hero.detail .hero-copy p{max-width:100%}
+ .class-card .card-image{height:auto;min-height:245px}
+ .class-card .card-image:after{background:linear-gradient(90deg,transparent 68%,#191a2280)}
+ .class-card .spec-mini{padding-top:2px}
+ .class-card[data-class="warlock"] .card-paint,.class-card[data-class="rogue"] .card-paint{object-position:54% center}
+}
+@media(max-width:365px){.phone-nav a{font-size:.57rem}.top .top-inner{padding-inline:10px}.top-right{gap:5px}}
+

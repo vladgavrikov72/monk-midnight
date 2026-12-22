@@ -1,0 +1,42 @@
+.hero.hero-home{--ink:#090d1d;--light:#ecd6a5}
+.hero-home .artFrame img{object-position:68% 50%}
+.hero.hero-home .scene:before{background:linear-gradient(90deg,#050912b0,#070c1e96 27%,transparent 66%),linear-gradient(0deg,#07091ab5,transparent 26%)}
+.hero-home .midnight-mark{position:absolute;left:70%;top:47%;width:min(46vw,681px);margin:0;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 10px 24px #02061b9e)}
+.hero-home .midnight-mark>img{animation:mark-hover 7s ease-in-out infinite;will-change:transform}
+@keyframes mark-hover{
+ 0%,100%{transform:perspective(1400px) translate3d(0,1%,0) rotateY(-4deg) rotateX(1deg)}
+ 50%{transform:perspective(1400px) translate3d(0,-1%,27px) rotateY(4deg) rotateX(-2deg)}
+}
+.hero-home .midnight-mark>i{width:105%;animation-duration:16s}
+.hero-home .midnight-mark>b{width:69%;animation-duration:12s}
+.hero-home .midnight-mark:before{background:repeating-conic-gradient(#7672f036 0deg,transparent 11deg,#7ccfff44 16deg,transparent 17deg 40deg);opacity:.69}
+.hero-home .midnight-mark:after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(112deg,transparent 37%,#e0f6ff33 43%,#efffffbe 46%,#d1e6ff55 49%,transparent 55%) 155% 0 / 365% 100% no-repeat;mask:url(assets/midnight-logo.png) center / contain no-repeat;mix-blend-mode:screen;animation:mark-sweep 6.8s ease-in-out infinite}
+@keyframes mark-sweep{0%,21%{background-position:110% 0}66%,100%{background-position:-25% 0}}
+.hero.hero-home .hero-content{padding-block:52px 63px}
+.hero.hero-home .eyebrow{letter-spacing:.19em;font-size:.73rem}
+.hero.hero-home h1{margin-top:22px}
+.hero-home .hero-meta a{color:#f7d894}
+@media(min-width:751px) and (max-width:1070px){
+ .hero-home .midnight-mark{left:73%;width:48vw;top:44%}
+ .hero-home .hero-copy{width:49%}
+ .hero-home .hero-copy h1{font-size:clamp(3.35rem,6.65vw,4.35rem)}
+ .hero-home .hero-copy p{font-size:1rem}
+ .hero-home .btns{gap:7px}
+ .hero-home .btn{font-size:.8rem;padding:10px 11px}
+}
+@media(min-width:1850px){.hero-home .midnight-mark{left:calc(50% + 340px);width:736px}}
+@media(max-width:750px){
+ .hero.hero-home .artFrame{inset:0 0 auto;height:clamp(284px,77vw,445px);mask-image:linear-gradient(180deg,black 70%,transparent)}
+ .hero.hero-home .scene:before{background:linear-gradient(0deg,#090d1d 6%,transparent 68%)}
+ .hero-home .artFrame img{object-position:80% center}
+ .hero.hero-home .midnight-mark{left:50%;top:clamp(132px,35vw,201px);width:clamp(248px,79vw,427px);margin:0}
+ .hero.hero-home .hero-content{padding-block:0 35px;min-height:0}
+ .hero.hero-home .hero-copy{margin-top:clamp(257px,70vw,405px);text-align:center;max-width:530px;align-self:center}
+ .hero.hero-home .hero-copy h1{margin:0}
+ .hero-home .eyebrow{display:none}
+ .hero-home .hero-copy .btns,.hero-home .hero-meta{justify-content:center}
+ .hero-home .hero-copy p{margin:14px auto 19px}
+}
+@media(max-width:370px){.hero-home .btns .btn{min-width:0;padding:9px 7px;font-size:.75rem}}
+.hero.hero-home{overflow-x:clip}
+.hero-home .midnight-mark{isolation:isolate}
