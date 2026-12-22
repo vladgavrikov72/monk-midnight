@@ -43,15 +43,23 @@ window.AtlasMentor=(()=>{
   if(num&&!who&&boss)boss=arena.filter(x=>x.room===boss.room)[num-1];
   const specific=spells.filter(x=>x.name?.length>4&&a.includes(normalize(x.name))).sort((a,b)=>b.name.length-a.name.length)[0];
   const heal=s.role==='heal',tank=s.role==='tank';
-  if(isBoss||boss&&['fight','boss'].includes(topic)&&!/прокач/.test(a))topic='boss';
+  if(/макрос|macro/.test(a))topic='macro';
+  else if(isBoss||boss&&['fight','boss'].includes(topic)&&!/прокач/.test(a))topic='boss';
   else if(/прок|срабатыван/.test(a))topic='proc';
   else if(specific&&(!topic||/описан|что дела|работает/.test(a)))topic='spell';
   else if(/прокача|качаться|прокачк/.test(a))topic='level';
-  if(/прокач/.test(a)&&!isBoss)topic='level';
+  if(topic!=='macro'&&/прокач/.test(a)&&!isBoss)topic='level';
   if(!topic||topic==='spell'){
    const found=specific||relevant(q,spells,x=>x.name)[0];
    if(found){title=found.name;text.push(found.desc||found.scope);if(found.cd)text.push('Базовое восстановление · '+found.cd+' с.');ref(guide('skills'),'Книга способностей')}
    else{title='Уточни вопрос';text.push('Укажи название способности, ситуацию в бою или цель. Например, «Какой ресурс беречь на большой группе?» или «Что купить для экипировки?»');ref('#beginner/dictionary','Игровые термины')}
+  }else if(topic==='macro'){
+   const rows=AtlasMacros.records(book);
+   const fit=specific?rows.filter(x=>x.spell.id===specific.id):/фокус|сбив|прерв/.test(a)?rows.filter(x=>['focushelp','focus','interrupt'].includes(x.t)):/курсор|мыш/.test(a)?rows.filter(x=>['ally','allyself','enemy','ground','dead'].includes(x.t)):rows.filter(x=>x.m===m||x.m==='both');
+   title='Макросы · '+s.name;
+   text.push(fit.length?'Выбери макрос в гайде, сверь свой билд и скопируй обе строки в отдельную кнопку через /macro.':'Для этой задачи готовой кнопки нет. Используй генератор и проверь тип цели в книге заклинаний.');
+   fit.slice(0,3).forEach(x=>cards.push([x.spell.name+' · '+x.aim,x.use]));
+   ref(guide('macros'),'Макросы и проверка талантов');ref('#studio/'+k,'Собрать свой')
   }else if(topic==='boss'){
    if(!boss){title='Уточни место боя';text.push('Выбери босса в поле над вопросом и задай вопрос ещё раз. В разных подземельях порядок боссов отличается.');ref('#arena','Все боссы')}
    else{
@@ -109,7 +117,7 @@ window.AtlasMentor=(()=>{
     <div class="de-row"><button type="submit" class="de-main" disabled>Спросить</button><button type="button" id="mn-reset">Очистить</button></div></form>
     <p role="status" id="mn-load">Подбираю гайд…</p><div id="mn-answers" aria-live="polite"></div></section>
     <aside class="de-box"><div class="de-eye">${c.s.className} · ${c.s.name}</div><h3>С чего начать</h3>
-     ${['Какие проки нельзя пропускать?','Что фармить в первую очередь?','Какой билд выбрать?','Что нажимать на большой группе?','Какие ошибки видно в логах?','Как быстро прокачаться?'].map(t=>`<button class="mn-chip" disabled>${t}</button>`).join('')}
+     ${['Какие проки нельзя пропускать?','Что фармить в первую очередь?','Какой билд выбрать?','Какие макросы пригодятся?','Что нажимать на большой группе?','Какие ошибки видно в логах?','Как быстро прокачаться?'].map(t=>`<button class="mn-chip" disabled>${t}</button>`).join('')}
      <p class="de-note">Локальная модель распознаёт тему вопроса и подбирает ответы из гайда, плана экипировки и последнего разбора боя. История видна до смены страницы. Свободной генерации текста и отправки вопроса на сервер нет.</p></aside></div></div></section>`
  }
  async function mount(path){

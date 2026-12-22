@@ -4,7 +4,7 @@ window.AtlasDesk=(()=>{
  ['Личный кабинет',['plan','Мой герой','План развития','AtlasPlanner'],['armory','Оружейная','Поиск и экипировка'],['farm','Что фармить','Приоритеты и покупки','AtlasPlanner'],['week','Календарь','Дела и хранилище','AtlasPlanner'],['review','Разбор боя','Отчёт и ошибки','AtlasReview'],['mentor','Наставник','Вопросы по игре','AtlasMentor']],
  ['Боевые задачи',['arena','Карты и боссы','Маршруты и тренировки','AtlasArena'],['logs','Рейды и М+','Механики и добыча'],['meta','Рейтинги','Мета и лидеры','AtlasMeta'],['team','Состав группы','Роли и способности','AtlasStudio'],['compare','Сравнение героев','Два комплекта','AtlasCompare'],['model','Оружие и броня','Модели в 3D','AtlasCompare'],['screen','Второй экран','Подсказки в бою','AtlasStudio'],['saved','Избранное','Сохранённые гайды']],
  ['Путь в Азероте',['beginner','Новичку','Десять уроков'],['create','Создание героя','Расы и классы'],['quiz','Мой класс','Подбор по стилю игры','AtlasStudio'],['lore','Энциклопедия','Мир и герои','AtlasLore'],['start','Старт дополнения','Чек-листы сезона'],['news','Новости','Свежие публикации']],
- ['Мастерская',['trades','Профессии','Ремесло и торговля','AtlasTrades'],['addons','Аддоны','Каталог модификаций'],['studio','Интерфейс и макросы','Настройка панелей','AtlasStudio'],['collection','Коллекции','Маунты и облики','AtlasStudio'],['style','Оформление','Темы, фон и звук','AtlasStyle'],['app','Приложение','Офлайн, аддон и синхронизация','AtlasCompanion']]
+ ['Мастерская',['trades','Профессии','Ремесло и торговля','AtlasTrades'],['addons','Аддоны','Каталог модификаций'],['macros','Макросы по специализации','Копирование и проверка талантов'],['studio','Интерфейс и макросы','Настройка панелей','AtlasStudio'],['collection','Коллекции','Маунты и облики','AtlasStudio'],['style','Оформление','Темы, фон и звук','AtlasStyle'],['app','Приложение','Офлайн, аддон и синхронизация','AtlasCompanion']]
  ];
  const pages=new Map(sections.flatMap(([, ...a])=>a.map(x=>[x[0],x])));let last;
  const key=s=>s.cls+'/'+s.id;
@@ -68,9 +68,9 @@ window.AtlasDesk=(()=>{
   const ctx=current();
   return `<section class="de localized-explicit">${head('Путеводитель','Все разделы','Собери группу, подготовься к бою или продолжи изучать мир.')}
    <div class="wrap de-body"><div class="de-short">${icon(ctx.s)}<div><small>${ctx.hero?esc(ctx.hero.who):ctx.s.className}</small><strong>${ctx.s.name}</strong></div>
-    <a class="de-main" href="${ctx.guide('train')}">Тренировка</a><a href="${ctx.guide('talent')}">Билды</a><a href="#classes">Все классы →</a></div>
+    <a class="de-main" href="${ctx.guide('train')}">Тренировка</a><a href="${ctx.guide('talent')}">Билды</a><a href="${ctx.guide('macros')}">Макросы</a><a href="#classes">Все классы →</a></div>
    <label class="de-find">Найти раздел<input type="search" id="de-search" placeholder="Например, маршруты" maxlength="100"></label>
-   ${sections.map(([title,...a],i)=>`<section class="de-cluster"><h2>${title}</h2><div class="de-links">${a.map(([r,t,d])=>`<a href="#${r}"><strong>${t}</strong><span>${d}</span></a>`).join('')}</div></section>`).join('')}<p role="status" id="de-empty" hidden>По этому запросу разделов нет.</p></div></section>`
+   ${sections.map(([title,...a],i)=>`<section class="de-cluster"><h2>${title}</h2><div class="de-links">${a.map(([r,t,d])=>`<a href="${r==='macros'?ctx.guide('macros'):'#'+r}"><strong>${t}</strong><span>${d}</span></a>`).join('')}</div></section>`).join('')}<p role="status" id="de-empty" hidden>По этому запросу разделов нет.</p></div></section>`
  }
  function route(h){
   const [type,...parts]=h.split('/'),path=parts.join('/'),item=pages.get(type);

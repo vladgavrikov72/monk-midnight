@@ -3,7 +3,7 @@ window.CodexGuide=(()=>{
  'use strict';
  const situations={single:'Одна цель',two:'Две цели',three:'Три цели',pack:'Большая группа',focus:'Важная цель',wave:'Новая волна',move:'Движение',danger:'Угроза группе'};
  const cuts={raid:'Рейд',keys:'Ключи М+'},experience={begin:'Новичок',advanced:'Опытный'};
- const labels={fight:'Ротация',level:'Прокачка',proc:'Проки',talent:'Билды',train:'Тренажёр',skills:'Способности',gear:'Экипировка',battle:'Тактика',routes:'Маршруты М+',video:'Видео',info:'Источники'};
+ const labels={fight:'Ротация',level:'Прокачка',proc:'Проки',talent:'Билды',train:'Тренажёр',macros:'Макросы',skills:'Способности',gear:'Экипировка',battle:'Тактика',routes:'Маршруты М+',video:'Видео',info:'Источники'};
  const tabFor={loadoutJump:'talent',tankRoutesJump:'routes',trainerJump:'train',forgeJump:'gear',rotationJump:'fight',passiveJump:'skills',videoJump:'video',battleJump:'battle',consumablesJump:'gear'};
  const badge=FieldBook.badge,cache=new Map();
  let active,sequence=0,tip,trigger,pinned=false,hide;
@@ -34,7 +34,7 @@ window.CodexGuide=(()=>{
    <div id="cx-controls">${controls(st)}</div>
    <div id="cx-section" tabindex="-1"><p role="status">Открываем гайд…</p></div>
    <div class="cx-notes"><details><summary>Мои заметки · ${s.name}</summary><label>Сохраняются в этом браузере для выбранной специализации<textarea id="cx-memo" maxlength="4000" rows="4" placeholder="Например, кому отдать защиту перед второй волной">${esc(getStore('note-'+slug(s),''))}</textarea></label></details>
-    <div><a href="#plan/${slug(s)}">План развития →</a><a href="#mentor/${slug(s)}">Спросить наставника →</a><a href="#arena">Карты и боссы →</a><a href="#beginner">Новичку ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
+    <div><a href="#plan/${slug(s)}">План развития →</a><button type="button" class="cx-text" data-cx-tab="macros">Макросы →</button><a href="#mentor/${slug(s)}">Спросить наставника →</a><a href="#arena">Карты и боссы →</a><a href="#beginner">Новичку ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
    </div></section>`
  }
  function opts(obj,k){return Object.entries(obj).map(([v,n])=>`<option value="${v}" ${v===k?'selected':''}>${n}</option>`).join('')}
@@ -262,9 +262,10 @@ window.CodexGuide=(()=>{
    const n=document.querySelector('.cx-nav'),b=n.querySelector('[aria-current]');
    n.style.setProperty('--cx-top',document.querySelector('.top').offsetHeight+'px');
    n.scrollLeft=Math.max(0,b.offsetLeft-(n.clientWidth-b.offsetWidth)/2);
-   container.innerHTML=({fight,proc,level:()=>AtlasClimb.render(st),talent:()=>Loadouts.section(s,mode)+AtlasVariants.render(st)+window.AtlasTree.render(st),train:()=>'<div id="trainerJump"></div>',skills,gear:()=>Forge.render(s,mode),battle:()=>AtlasBattle.render(s,mode,st.data),routes:()=>TankRoutes.render(s,mode,st.depth),video:()=>videoSection(s),info})[section](st);
+   container.innerHTML=({fight,proc,level:()=>AtlasClimb.render(st),talent:()=>Loadouts.section(s,mode)+AtlasVariants.render(st)+window.AtlasTree.render(st),train:()=>'<div id="trainerJump"></div>',skills,macros:()=>AtlasMacros.render(st),gear:()=>Forge.render(s,mode),battle:()=>AtlasBattle.render(s,mode,st.data),routes:()=>TankRoutes.render(s,mode,st.depth),video:()=>videoSection(s),info})[section](st);
    if(section==='train'){AtlasPractice.mount(container.firstElementChild,st);delete st.lesson;delete st.which}
    if(section==='skills')listSkills(st);
+   if(section==='macros')AtlasMacros.mount(st);
    if(section==='gear')Forge.mount(s,mode);
    if(section==='battle')AtlasBattle.mount(s,mode,st.data);
    if(section==='talent'){AtlasTree.mount(st);AtlasVariants.mount(st)}

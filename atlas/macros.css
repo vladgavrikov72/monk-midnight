@@ -1,0 +1,36 @@
+.mk{color:#eceaf0;line-height:1.55}.mk-title,.mk-tools,.mk-links,.mk-card header,.mk-filter,.mk-tags,.mk-code,.mk-copy,.mk-spell{display:flex;align-items:center;gap:12px}
+.mk-title,.mk-tools,.mk-card header,.mk-code{justify-content:space-between}
+.mk-title,.mk-tools,.mk-links,.mk-filter,.mk-tags,.mk-code{flex-wrap:wrap}
+.mk-title .cx-section-title{margin:0}.mk-title h2{color:#fff4da}
+.mk :is(select,button,summary){cursor:pointer}.mk :is(button,a,summary):focus-visible{outline:2px solid var(--cx-ink);outline-offset:3px}
+.mk .mk-links :is(button,a),.mk .mk-filter button,.mk .mk-star{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;color:#eddfca;background:#191b23;border:1px solid #ffffff22;border-radius:7px;font-size:.92rem;font-weight:650;text-decoration:none}
+.mk .mk-star{font-family:Arial,sans-serif;font-size:1.45rem;padding:0;width:42px;flex-shrink:0}.mk .mk-star[aria-pressed=true]{color:#ffdc91;border-color:#deb17177}
+.mk .mk-links :is(button,a):hover,.mk .mk-filter button:hover,.mk .mk-star:hover{border-color:var(--cx-ink)}
+.mk .mk-filter{gap:4px;padding:4px;border:1px solid #ffffff16;background:#0d0e13;border-radius:9px}
+.mk .mk-filter button{background:none;border:0;color:#d9d8de;min-height:38px}
+.mk .mk-filter button[aria-pressed=true],.mk button.mk-copy{background:var(--cx-ink);color:#10121b;font-weight:800}
+.mk button.mk-copy{border:none;border-radius:6px;min-height:40px;padding:8px 13px;font-size:.9rem;gap:7px}
+.mk button.mk-copy:hover{filter:brightness(1.09)}
+.mk summary{font-weight:680;color:#e7ce9e;font-size:.92rem;width:fit-content;padding:9px 0}
+.mk .mk-start{margin:15px 0 18px;padding:4px 17px;border-radius:9px;border:1px solid #d5b17744;background:#c9a2710d}
+.mk .mk-start[open]{padding-bottom:12px}.mk .mk-start li{margin:8px 0}.mk .mk-start ol{padding-left:22px}
+.mk .mk-tools{align-items:flex-end}.mk-tools label{min-width:0;flex:1 1 270px;max-width:640px;color:#cac9d2;font-size:.88rem}
+.mk-tools select{display:block;width:100%;margin-top:5px;border:1px solid #ffffff30;color:#fff4da;border-radius:7px;background:#161821;min-height:48px;padding:8px 13px;text-overflow:ellipsis}
+.mk .mk-note{color:#c1bfca;font-size:.92rem;margin:14px 0 19px}
+.mk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mk-card{display:flex;flex-direction:column;min-width:0;background:linear-gradient(120deg,var(--cx-mist),#191b23 64%);border:1px solid var(--cx-line);border-radius:12px;padding:clamp(16px,1.65vw,24px)}
+.mk .mk-spell{min-width:0;text-align:left;background:none;border:0;padding:0}.mk .mk-spell:hover small{text-decoration:underline}
+.mk-spell img{width:47px;height:47px;border-radius:9px;border:1px solid var(--cx-line)}
+.mk .mk-spell b,.mk .mk-spell small{display:block}.mk .mk-spell b{color:#fff6e3;font-size:clamp(1.15rem,1.42vw,1.35rem);line-height:1.25}
+.mk .mk-spell small{color:var(--cx-ink);font-weight:700;font-size:.88rem;margin-bottom:3px}
+.mk-tags{margin-top:15px;color:#dedde4;font-size:.82rem;gap:4px 10px}.mk-tags span+span{border-left:1px solid #ffffff3b;padding-left:10px}
+.mk-card[data-fit=yes] .mk-tags span:last-child{color:#91e7bd}.mk-card[data-fit=no] .mk-tags span:last-child{color:#f5bd7c}
+.mk-card p{color:#dedee5;margin:12px 0 18px;font-size:1rem}
+.mk-card details p{margin:3px 0 6px;font-size:.93rem}.mk-card details{margin-top:5px}
+.mk-code{width:100%;box-sizing:border-box;margin-top:auto;border-radius:8px;background:#0d0f15;border:1px solid #ffffff1a;padding:13px;gap:12px}
+.mk-code pre{display:block;flex:1 1 100%;min-width:0;margin:0;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:500 .9rem/1.58 ui-monospace,Menlo,Consolas,monospace;color:#e8e9f4;user-select:all;cursor:text}
+.mk-code code{font:inherit}.mk-code pre::first-line{color:var(--cx-ink)}
+.mk-empty{grid-column:1/-1;padding:20px;border:1px dashed #ffffff44}
+#pl [data-build-check]{margin:12px 0;padding:9px 0;border-top:1px solid #ffffff20}
+@media(max-width:900px){.mk-list{grid-template-columns:minmax(0,1fr)}.mk-tools label{max-width:none}}
+@media(max-width:530px){.mk .mk-filter{width:100%;display:grid;grid-template-columns:.9fr 1.4fr 1fr}.mk .mk-filter button{font-size:.88rem;padding:7px 3px}.mk .mk-copy{width:100%;justify-content:center}.mk .mk-links{gap:6px}.mk .mk-links :is(a,button){padding:9px;font-size:.85rem}.mk-code pre{font-size:.82rem}.mk-card header{align-items:flex-start}.mk .mk-title h2{font-size:2rem}.mk .mk-star{width:38px}.mk .mk-start{padding-inline:12px}.mk .mk-spell{align-items:flex-start;gap:9px}.mk .mk-spell img{width:39px;height:39px}.mk .mk-spell b{font-size:1.07rem}.mk-card{padding:13px}.mk .mk-spell small{font-size:.83rem}}
