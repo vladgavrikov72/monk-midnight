@@ -1,5 +1,5 @@
 // Raider.IO's public Retail endpoint. Never forward cookies, client-supplied URLs
-// or Blizzard credentials. Only the upstream rate-limit deadline survives a request.
+// or credentials. Only the upstream rate-limit deadline survives a request.
 const specs=new Map([['brewmaster',[268,'TANK']],['windwalker',[269,'DPS']],['mistweaver',[270,'HEALING']]]);
 const slots='head neck shoulder back chest wrist hands waist legs feet finger1 finger2 trinket1 trinket2 mainhand offhand'.split(' ');
 const keys={mainhand:'main_hand',offhand:'off_hand'};

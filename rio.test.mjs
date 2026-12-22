@@ -21,7 +21,7 @@ function example(){
 function fixture(t,respond=()=>Response.json(example())){
  const requests=[];let time=Date.parse(at);
  const request=async(url,opts)=>{requests.push({url,opts});return respond(url,opts,requests.length)};
- const server=app({env:{},request,now:()=>time}).listen(0,'127.0.0.1');
+ const server=app({request,now:()=>time}).listen(0,'127.0.0.1');
  t.after(()=>server.close());
  const call=async(body=input,{endpoint='/v1/raider',headers={},method='POST',signal}={})=>{
   if(!server.listening)await once(server,'listening');
@@ -34,7 +34,7 @@ function fixture(t,respond=()=>Response.json(example())){
  };
  return {requests,call,advance:n=>{time+=n*1000}}
 }
-test('Raider.IO profile is independent of Blizzard OAuth and is never cached',async t=>{
+test('Raider.IO uses public profiles only and never caches them',async t=>{
  const {call,requests}=fixture(t);
  for(let i=0;i<2;i++){
   const {status,data,headers}=await call();
@@ -53,8 +53,6 @@ test('Raider.IO profile is independent of Blizzard OAuth and is never cached',as
  assert.deepEqual(Object.fromEntries(u.searchParams),{region:'eu',realm:input.realm,name:input.name,fields:'gear,talents'});
  assert.deepEqual(opts.headers,{Accept:'application/json'});assert.equal(opts.credentials,'omit');
  assert.equal(opts.redirect,'error');assert.equal(opts.cache,'no-store');assert(opts.signal instanceof AbortSignal);
- assert.equal((await call(input,{endpoint:'/v1/character'})).data.error,'NOT_CONFIGURED');
- assert.equal(requests.length,2)
 });
 test('Both origins, method, preflight, input size and validation use common guards',async t=>{
  const {call,requests}=fixture(t);
@@ -98,7 +96,7 @@ test('Raider.IO 429 is respected independently and stops upstream retries',async
  const {call,requests,advance}=fixture(t,(_url,_opts,n)=>n===1?new Response('not-for-client',{status:429,headers:{'Retry-After':'18'}}):Response.json(example()));
  const first=await call();assert.equal(first.status,429);assert.equal(first.headers.get('retry-after'),'18');
  advance(4);assert.deepEqual((await call()).data,{error:'TOO_MANY',retryAfter:14});assert.equal(requests.length,1);
- assert.equal((await call(input,{endpoint:'/v1/character'})).data.error,'NOT_CONFIGURED');
+ assert.equal((await call(input,{endpoint:'/v1/character'})).status,404);
  advance(14);assert.equal((await call()).status,200);assert.equal(requests.length,2)
 });
 for(const [status,expected,code] of [[400,400,'INVALID_INPUT'],[403,403,'PRIVATE'],[404,404,'NOT_FOUND'],[503,502,'UNAVAILABLE']]){
@@ -117,8 +115,8 @@ test('Bound both declared and actual response size and isolate malformed respons
  });
  for(const expected of ['INVALID_RESPONSE','INVALID_RESPONSE','INVALID_RESPONSE','TIMEOUT','UNAVAILABLE'])assert.equal((await call()).data.error,expected)
 });
-test('Shared request counter prevents alternating routes to exceed the limit',async t=>{
+test('Request counter rejects the seventeenth lookup without an upstream call',async t=>{
  const {call,requests}=fixture(t);
- for(let i=0;i<8;i++){await call();await call(input,{endpoint:'/v1/character'})}
- const limited=await call();assert.equal(limited.status,429);assert(limited.headers.has('retry-after'));assert.equal(requests.length,8)
+ for(let i=0;i<16;i++)assert.equal((await call()).status,200);
+ const limited=await call();assert.equal(limited.status,429);assert(limited.headers.has('retry-after'));assert.equal(requests.length,16)
 });
