@@ -116,3 +116,28 @@ h1,h2,.class-card h3,.rotation-step b{font-family:AtlasDisplay,Lora,Georgia,seri
 .enc-jump{grid-template-columns:1fr auto auto}.enc-jump{scroll-margin-top:100px}.jump-top{border:0;background:transparent;color:#e5c992;font:inherit;font-size:.81rem;min-height:44px;text-decoration:underline;text-underline-offset:3px;padding:0 6px;cursor:pointer}.jump-top:focus-visible{outline:2px solid #e5c992}@media(max-width:480px){.enc-jump{grid-template-columns:1fr 1fr}.enc-jump select{grid-column:1/-1}.enc-jump .btn{width:auto}.enc-jump label{grid-column:1/-1}}
 
 .enc-count{text-align:center;color:#e4cda0;font-weight:600;font-size:.92rem;margin:14px auto 16px;max-width:560px;line-height:1.55}.enc-count:empty{display:none}
+
+/* ATLASWOW · community */
+.aw-support{max-width:1120px;padding-block:clamp(20px,3vw,42px) clamp(38px,5vw,68px);text-align:center}
+.aw-support>img{display:block;width:100%;height:auto;max-height:clamp(264px,36vh,350px);object-fit:cover;object-position:50% 50%;border:1px solid #d5b68b38;border-radius:12px;margin:0 auto clamp(20px,2.4vw,36px)}
+.aw-support h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.08;letter-spacing:-.02em;color:#fff4db;text-wrap:balance}
+.aw-support p{max-width:680px;margin:14px auto 0;color:#e0e0e6;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
+.aw-support .btns{margin:24px auto 0;justify-content:center;align-items:center}
+.aw-support .btn.primary{background:#e8c794;border-color:#ffe2ae;color:#281a0b}
+.aw-support .btn.primary:hover{background:#f4dbae;color:#231708}
+.aw-support p.aw-free{font-size:.94rem;color:#b9bbc8;margin-top:18px;text-wrap:balance}
+@media(max-width:600px){
+  .aw-support>img{height:clamp(150px,43vw,216px);max-height:none}
+  .aw-support .btns{max-width:360px;gap:10px}
+  .aw-support .btns .btn{width:100%}
+  .aw-support p{font-size:1rem}
+}
+/* Boosty stays in the same position when the patch label is hidden. */
+.top .top-right .aw-boosty{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid #ca885b85;border-radius:9px;color:#ffe1b4;background:linear-gradient(115deg,#49271d9c,#39261e66);font-size:.92rem;font-weight:800;line-height:1;text-decoration:none}
+.top .aw-boosty svg{color:#ff9156;flex:none}
+.top .top-right .aw-boosty:is(:hover,:focus-visible){border-color:#ffb274;color:#fff4db;background:#66341e70}
+@media(min-width:1280px){.top .top-inner .top-right .version{display:inline-flex}.top .top-right .aw-boosty{margin-inline-end:12px}}
+@media(min-width:1091px) and (max-width:1180px){.top .top-right .aw-boosty{padding-inline:10px;gap:5px}}
+@media(max-width:570px){.top .top-right .aw-boosty{padding-inline:8px;font-size:.875rem}.top .aw-boosty svg{display:none}}
+@media(max-width:389px){.top .top-right .aw-boosty{padding-inline:0;width:36px}.top .aw-boosty svg{display:block}.top .aw-boosty>span{display:none}}
+@media(max-width:340px){.top .top-right .aw-boosty{width:33px;min-height:35px}}
