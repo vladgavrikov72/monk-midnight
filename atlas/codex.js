@@ -24,7 +24,7 @@ window.CodexGuide=(()=>{
   return `<section class="hero detail spec-hero cx-hero localized-explicit" style="--accent:${c.color}">${scene(c,s)}<div>${crumb(c,s)}</div>
    <div class="hero-content wrap"><div class="hero-copy"><div class="eyebrow">${icon(s)}${c.name} · ${roles[s.role]}</div>
     <h1>${s.name}</h1>
-    <div class="cx-version"><span>Midnight 12.1.7</span><span>2-й сезон</span><span>22.12.2026 · EU</span></div>
+    <div class="cx-version"><span>Midnight 12.1.7</span><span>2-й сезон</span><a class="cx-leaders" href="#meta/keys/${slug(s)}">Топ-5 игроков М+</a></div>
     <p id="cx-tagline">${esc(s.begin)}</p>
     <div class="btns"><a class="btn primary" href="#guide">Открыть гайд</a><button type="button" class="btn secondary" data-cx-tab="level">Прокачка 1–90</button>${Loadouts.feature(s,st.mode)}<button type="button" class="btn secondary cx-play" data-cx-tab="train">${badge('play')} Тренировка</button></div>
     ${choices(c,s)}</div></div>

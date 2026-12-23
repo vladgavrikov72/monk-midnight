@@ -191,7 +191,7 @@ if(window.customElements&&!customElements.get('journey-sky'))customElements.defi
  const btn=(url,copy)=>`<a class="btn primary" href="${url}">${copy} →</a>`;
  const notes=(t,d)=>`<aside class="jr-aside"><b>${t}</b><p>${d}</p></aside>`;
  const read=(id,initial)=>({
- story:()=>`<div class="jr-story">${story.map(([time,name,small,more,pic],i)=>`<section><div class="jr-time">${time}</div><h3>${name}</h3><p>${small}</p><details><summary>Читать подробнее</summary><div class="jr-art"><img alt="" loading="lazy" src="assets/spec-art/${pic}.webp"><p>${more}</p></div></details></section>`).join('')}</div>
+ story:()=>`<div class="btns"><a class="btn secondary" href="#lore/story">Читать историю Азерота</a><a class="de-link" href="#lore/world">Карта мира</a></div><div class="jr-story">${story.map(([time,name,small,more,pic],i)=>`<section><div class="jr-time">${time}</div><h3>${name}</h3><p>${small}</p><details><summary>Читать подробнее</summary><div class="jr-art"><img alt="" loading="lazy" src="assets/spec-art/${pic}.webp"><p>${more}</p></div></details></section>`).join('')}</div>
  ${notes('Как связаны история и задания','Дополнения выходили годами. Первая кампания проведёт тебя по выбранным главам. Старые события можно изучать в хронологии и вернуться к ним в игре позже.')}
  <div class="jr-refs">${ref('https://worldofwarcraft.blizzard.com/ru-ru/story/timeline/chapter-1','Хронология Blizzard')}${ref('https://worldofwarcraft.blizzard.com/en-us/news/24264003','История Солнечного Колодца')}</div>`,
  install:()=>list([

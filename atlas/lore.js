@@ -1,24 +1,17 @@
-/* Atlas • Illustrated guide to Azeroth. Land outlines are schematic. */
+/* Atlas • Illustrated guide to Azeroth. Midnight world map. */
 (()=>{
  'use strict';
  const groups={world:'Карта мира',heroes:'Герои',races:'Расы',classes:'Классы',weapons:'Оружие',timeline:'Хронология'};
- const sub={world:'Выбери землю на схеме или в списке. Расстояния и очертания условны.',heroes:'Откуда пришли герои, какие решения приняли и с кем связаны их истории.',races:'Родные земли, традиции и судьбы всех игровых народов.',classes:'Школы, ордена и учителя тринадцати классов Азерота.',weapons:'Легендарные предметы, сюжетные реликвии и артефакты Legion. Категория указана у каждого оружия.',timeline:'Первые войны, основная игра и дополнения в порядке выхода. Годы относятся к изданиям игр.'};
+ const sub={world:'Выбери регион на игровой карте Азерота или в списке под ней.',heroes:'Откуда пришли герои, какие решения приняли и с кем связаны их истории.',races:'Родные земли, традиции и судьбы всех игровых народов.',classes:'Школы, ордена и учителя тринадцати классов Азерота.',weapons:'Легендарные предметы, сюжетные реликвии и артефакты Legion. Категория указана у каждого оружия.',timeline:'Первые войны, основная игра и дополнения в порядке выхода. Годы относятся к изданиям игр.'};
  const esc=t=>String(t??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
  const key='atlas.lore.18a';
  const btn=(act,label,attr='')=>`<button type="button" data-lr="${act}" ${attr}>${label}</button>`;
  const ext=(url,txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${txt} ↗</a>`;
  const clean=t=>String(t).toLowerCase().replace(/ё/g,'е').replace(/[\s'’ʼ-]/g,'');
  const lands={
-  kalimdor:[168,242,'M92 88L158 98 181 79 207 94 225 130 210 156 238 162 231 204 203 207 227 260 219 301 230 328 215 354 221 389 193 420 146 404 136 383 99 367 89 331 107 300 88 284 96 263 72 234 68 191 92 174 60 150 69 121 102 126Z M42 113l20 -26 23 10 -12 23Z M248 221l15 -5 5 18 -10 3Z'],
-  'eastern-kingdoms':[829,301,'M824 132L849 121 881 144 858 171 882 201 867 226 874 251 842 267 856 293 837 302 858 333 848 367 867 391 847 413 814 423 791 470 760 449 773 397 741 378 753 354 736 335 763 315 794 321 808 295 795 264 742 243 738 214 723 197 748 170 791 183 812 166Z M879 247l19 11 -9 24 -14 -7Z'],
-  northrend:[455,91,'M303 113L323 79 355 78 394 40 410 55 451 31 492 44 518 35 538 65 583 92 574 126 547 125 518 144 483 134 452 145 427 135 407 162 387 143 359 154 330 138 311 148Z M549 56l10 -12 17 20 -14 10Z'],
-  pandaria:[476,489,'M347 491L362 453 394 445 407 420 451 431 480 415 525 432 562 431 587 462 565 479 587 505 547 511 520 545 483 536 455 556 428 534 400 539Z M560 536l25 -3 -12 16Z'],
-  'broken-isles':[564,215,'M517 182L562 159 585 172 589 199 605 217 601 241 565 234 545 260 514 245 526 222 505 207Z M602 254l22 -15 12 10 -13 16Z'],
-  zandalar:[368,348,'M308 345L314 318 336 295 376 303 399 291 424 328 408 370 372 392 353 374 317 377Z M427 355l13 -12 3 19 -15 10Z'],
-  'kul-tiras':[670,309,'M617 321L641 275 670 286 703 271 717 294 702 313 698 342 667 338 658 354 631 341Z M718 312l16 -4 -6 15Z'],
-  'dragon-isles':[700,87,'M631 78L645 60 675 53 703 27 719 40 747 41 751 67 781 73 765 100 732 111 711 134 683 121 659 132 651 108Z M771 33l20 -9 13 17 -18 13Z'],
-  'khaz-algar':[267,442,'M242 420L273 403 300 419 311 448 279 474 235 459 225 441Z M227 475l10 -8 13 11 -7 18Z'],
-  maelstrom:[421,234,'']
+ kalimdor:[237,445,225,1],'eastern-kingdoms':[1120,550,266,2],northrend:[635,120,255,1],pandaria:[618,692,232,1],
+ 'broken-isles':[717,294,194,2],zandalar:[719,544,226,1],'kul-tiras':[916,365,160,2],
+ 'dragon-isles':[1075,147,203,2],'khaz-algar':[345,768,210,2],maelstrom:[574,465,170,1]
  };
  let data,promise,root,events,state,settings,uid=0,local=true,index;
  const get=q=>root?.querySelector(q);
@@ -48,7 +41,7 @@
   if(!Array.isArray(settings.favs))settings.favs=[];
   if(!Array.isArray(settings.read))settings.read=[];
   let [group,slug]=String(path).split('/');
-  if(!Object.hasOwn(groups,group))group='world';
+  if(group==='story')return window.AtlasStory(root,data,slug);if(!Object.hasOwn(groups,group))group='world';
   if(!Object.hasOwn(data,slug)||data[slug].group!==group)slug=index.find(k=>data[k].group===group);
   state={group,slug,show:false,query:'',scope:'',filter:''};
   events=new AbortController();
@@ -84,7 +77,7 @@
    <div class="lr-header"><div><div class="lr-kicker">Азерот · История и география</div><h1>Энциклопедия</h1></div>
     <div><label class="lr-toggle"><input data-setting="spoiler" type="checkbox" ${!settings.spoilers?'checked':''}> Без спойлеров</label>
     <div class="lr-count"></div></div></div>
-   <nav class="lr-tabs" aria-label="Разделы энциклопедии">${Object.entries(groups).map(([v,t])=>`<a href="#lore/${v}" ${v===group?'aria-current="page"':''}>${t}</a>`).join('')}<a href="#beginner/dictionary">Словарь ↗</a></nav>
+   <nav class="lr-tabs" aria-label="Разделы энциклопедии"><a href="#lore/story">История Азерота</a>${Object.entries(groups).map(([v,t])=>`<a href="#lore/${v}" ${v===group?'aria-current="page"':''}>${t}</a>`).join('')}<a href="#beginner/dictionary">Словарь ↗</a></nav>
    <div class="lr-bar"><input class="lr-find" type="search" aria-label="Поиск по энциклопедии" placeholder="Поиск по 104 статьям" maxlength="80">
    ${btn('favs','Закладки','aria-pressed="false"')}${btn('read','Прочитано','aria-pressed="false"')}</div>
    <div class="lr-results" hidden></div>
@@ -140,35 +133,16 @@
    <p class="lr-subscript">${settings.spoilers?'Открыты сюжетные продолжения.':'Без спойлеров скрывает развязку этой статьи. Вводные к поздним эпохам и внешние материалы могут раскрывать ранние события.'}</p>`
  }
  function map(){
-  const active=state.slug;
-  const line=Object.values(lands).map(t=>t[2]).join(' ');
-  return `<div class="lr-map"><svg viewBox="0 0 960 592" role="group" aria-label="Азерот. Выберите регион">
-  <defs>
-   <radialGradient id="lrSea"><stop stop-color="#21464d"/><stop offset="1" stop-color="#0e202e"/></radialGradient>
-   <linearGradient id="lrGround" x1="0%" y1="0%" x2="95%" y2="85%"><stop stop-color="#637b66"/><stop offset=".58" stop-color="#354c42"/><stop offset="1" stop-color="#716345"/></linearGradient>
-   <pattern id="lrLines" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#adcec9" stroke-opacity=".14" fill="none"/></pattern>
-   <pattern id="lrMtn" width="44" height="49" patternUnits="userSpaceOnUse"><path d="M3 16L11 7 19 16M14 16L22 4 32 16M27 37L33 29 39 37" stroke="#dcc394" stroke-width="1.4" fill="none" opacity=".21"/></pattern>
-  </defs>
-  <rect width="960" height="592" fill="url(#lrSea)"/><rect width="960" height="592" fill="url(#lrLines)"/>
-  <g stroke="#86c0c5" fill="none" opacity=".13" stroke-linejoin="round"><path d="${line}" stroke-width="25"/><path d="${line}" stroke-width="11"/></g>
-  <g fill="#e1c798" transform="translate(883 510)" opacity=".8"><circle r="37" fill="none" stroke="#d7c6a4" stroke-width="2"/><path d="M0 -46L10 -10L39 0L10 9L0 44L-10 9L-39 0L-10 -10Z"/><path fill="#18313a" d="M0 -36L3 -4L28 0L3 3L0 34L-3 3L-28 0L-3 -4Z"/><text y="-52" text-anchor="middle" font-size="17">С</text></g>
-  <text x="598" y="389" text-anchor="middle" font-size="18" fill="#abcfcc" letter-spacing="3" font-family="Lora,serif" font-style="italic">Великое море</text>
-  ${Object.entries(lands).map(([k,[x,y,path]])=>{
-   const hot=active===k;
-   return `<a href="${href(k)}" data-lr-link="${k}" aria-label="${esc(data[k].title)}" ${hot?'aria-current="page"':''}><title>${esc(data[k].title)}</title>
-   ${path?`<path class="lr-coast" d="${path}" fill="${hot?'#98733f':'url(#lrGround)'}" stroke="${hot?'#ffe4a3':'#bcb58b'}" stroke-width="${hot?4:2}" stroke-linejoin="round"/><path d="${path}" fill="url(#lrMtn)"/>`:`<g transform="translate(${x} ${y})" fill="none" stroke="#5fb8c8" stroke-width="4">${[0,90,180,270].map(a=>`<path d="M-52 -7C-40 -58 12 -52 16 -18Q16 0 0 0" transform="rotate(${a})"/>`).join('')}</g>`}
-   </a>`
-  }).join('')}
-  ${Object.entries(lands).map(([k,[x,y]])=>{
-   const hot=active===k,name=data[k].title;
-   return `<a href="${href(k)}" data-lr-link="${k}" tabindex="-1" aria-hidden="true"><g transform="translate(${x} ${y})">
-    <circle r="16" stroke="${hot?'#ffe8b8':'#ddc69b'}" stroke-width="2" fill="#13212a"/><path d="M0 -10L8 0L0 10L-8 0Z" fill="${hot?'#ffcd68':'#addfce'}"/>
-    <text text-anchor="middle" y="39" font-size="${name.length>17?17:19}" font-family="Lora,serif" font-weight="600" fill="${hot?'#ffdc8a':'#fff3cf'}" style="paint-order:stroke;stroke:#0b1c22;stroke-width:6;stroke-linejoin:round">${esc(name)}</text>
-    </g></a>`
-  }).join('')}
-  <rect x="10" y="10" width="940" height="572" stroke="#bda16e" stroke-opacity=".55" fill="none" pointer-events="none"/>
-  </svg></div>
-  <div class="lr-landtabs">${Object.keys(lands).map(k=>jump(k)).join('')}</div>`
+  return `<div class="lr-map"><svg viewBox="0 0 1280 853" role="group" aria-label="Игровая карта Азерота">
+  <image href="assets/lore/azeroth.jpg" width="1280" height="853"/>
+  ${Object.entries(lands).map(([k,[x,y,w,lines]])=>{
+   const name=esc(data[k].title),words=lines===2?name.split(' '):[name],height=lines===2?85:53;
+   return `<a href="${href(k)}" data-lr-link="${k}" aria-label="${name}" ${k===state.slug?'aria-current="page"':''}>
+   <g transform="translate(${x} ${y})"><rect x="${-w/2}" y="${-height/2}" width="${w}" height="${height}" rx="14" fill="#17232b" fill-opacity=".95" stroke="#e1bf80" stroke-width="2"/>
+   ${words.map((word,i)=>`<text fill="#fff1cd" text-anchor="middle" y="${9+32*(i-(words.length-1)/2)}" font-family="Lora,serif" font-weight="700" font-size="${Math.min(26,(w-12)/(word.length*.67))}">${word}</text>`).join('')}</g></a>`
+  }).join('')}</svg></div>
+  <div class="lr-landtabs">${Object.keys(lands).map(k=>jump(k)).join('')}</div>
+  <div class="lr-subscript">© Blizzard Entertainment · Midnight · ${ext('https://warcraft.wiki.gg/wiki/File:WorldMap-World.jpg','Источник карты')} · ${ext('assets/lore/azeroth.jpg','Оригинал')}</div>`
  }
  function results(){
   const box=get('.lr-results'),q=clean(state.query);

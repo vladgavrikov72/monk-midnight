@@ -85,3 +85,21 @@
  #atlas-meta input,#atlas-meta select{font-size:16px}
  .mx-tabs a{flex:auto}
 }
+.mx-lane{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--mxline)}
+.mx-lane>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(204px,100%),1fr));gap:7px}
+.mx-lane .mx-grade{width:46px;height:60px;font:700 29px/60px Lora,serif;background:linear-gradient(120deg,currentColor -300%,#ffffff05)}
+.mx-tile{display:flex;gap:10px;align-items:center;padding:11px 9px;border-radius:10px;background:linear-gradient(115deg,color-mix(in srgb,var(--mc) 10%,#11121a),#191a20);border:1px solid color-mix(in srgb,var(--mc) 24%,transparent);font-size:14px;color:#eee!important;line-height:1.28}
+.mx-tile:hover,.mx-tile:focus-visible{border-color:var(--mc);background:#262830}
+.mx-tile b{display:block;color:var(--mc);font-weight:750;margin-bottom:3px}
+.mx-champion{padding:18px;margin-block:12px;border:1px solid var(--mxline);border-left:3px solid var(--mc);border-radius:12px;background:linear-gradient(112deg,color-mix(in srgb,var(--mc) 8%,#15151e),#14151c 70%)}
+.mx-champion .mx-top{margin-top:0}
+.mx-champion .mx-top strong{color:#f9d79c;font-size:19px}
+.mx-champion .mx-id b{font-size:1.25rem}
+.mx-champion [data-kitbox]:not([hidden]){padding-top:16px;border-top:1px solid var(--mxline);margin-top:16px}
+.mx-champion textarea{display:block;width:100%;margin:12px 0;padding:12px;border-radius:8px;min-height:84px;background:#11141b;color:#fce9bf;overflow-wrap:anywhere}
+.mx-gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin:12px 0}
+.mx-gear>div{background:#12131c;border-radius:7px;padding:10px;font-size:14px}
+#atlas-meta .mx-gear a{color:#daacff}
+#atlas-meta summary{padding:14px 0;cursor:pointer;color:var(--mxink)}
+.cx-version .cx-leaders{color:#ffdc95;text-decoration:underline;text-underline-offset:4px;padding-block:6px}
+@media(max-width:600px){.mx-lane{grid-template-columns:31px 1fr;gap:7px}.mx-lane .mx-grade{width:31px;font-size:19px}.mx-lane>div{grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}.mx-tile{display:grid;padding:9px;gap:6px}.mx-champion{padding:13px}.mx-champion .mx-links>*{flex:1 1 124px}.mx-champion .mx-top .mx-id{flex-basis:100%}}

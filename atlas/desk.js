@@ -147,7 +147,7 @@ window.AtlasDesk=(()=>{
   if(type==='logs'||type==='addons'||type==='saved'||type==='beginner'){
    const dock=document.createElement('nav');dock.className='de-dock wrap localized-explicit';dock.setAttribute('aria-label','Связанные страницы');
    dock.innerHTML=({logs:['arena','review','meta','team'],saved:['plan','app','style'],addons:['app','studio'],beginner:['lore','quiz']})[type].map(k=>`<a href="#${k}">${pages.get(k)[1]}</a>`).join('');
-   if(type==='beginner')document.querySelector('.jr-landscape .btns')?.insertAdjacentHTML('beforeend','<a class="de-link" href="#lore">Карта мира и лор →</a>');
+   if(type==='beginner')document.querySelector('.jr-landscape .btns')?.insertAdjacentHTML('beforeend','<a class="de-link" href="#lore/story">История Азерота по главам →</a>');
    else document.getElementById('view').prepend(dock)
   }
   window.AtlasStyle?.apply?.(type);
