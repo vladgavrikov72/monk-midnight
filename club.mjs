@@ -9,7 +9,7 @@ export function club({request=fetch,content=process.env.ATLAS_MATERIALS,now=Date
  const prune=()=>{for(const m of [pending,tickets,sessions])for(const [k,v] of m)if(now()>=v.until)m.delete(k)}
  let bundles
  try{bundles=JSON.parse(gunzipSync(Buffer.from(content,'base64')))}catch{}
- const ready=Array.isArray(bundles)&&bundles.length===3&&bundles.every(Array.isArray)
+ const ready=Array.isArray(bundles)&&bundles.length===3&&Array.isArray(bundles[0])&&!!bundles[1]?.maps&&!!bundles[1]?.notes&&Array.isArray(bundles[2])
  return async(req,res,reply)=>{
   const url=new URL(req.url,site),op=url.pathname.slice(root.length),origin=req.headers.origin
   const redirect=location=>{res.writeHead(303,{Location:location});res.end()}

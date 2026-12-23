@@ -6,7 +6,7 @@ test('No member data if materials missing',async()=>{await club({content:''})({u
 test('PKCE, single exchange, tiers, revocation and expiry',async()=>{
  let time=0,roles=[],status=200
  const origin='https://atlaswow.ru'
- const app=club({content:gzipSync('[[1],[2],[3]]').toString('base64'),now:()=>time,request:async(url,opts)=>{
+ const app=club({content:gzipSync('[[1],{"maps":[],"notes":[]},[3]]').toString('base64'),now:()=>time,request:async(url,opts)=>{
  if(url.endsWith('/token')){assert.equal(opts.body.get('code_verifier').length,43);return Response.json({access_token:'test',expires_in:3600})}
  assert.equal(opts.headers.Authorization,'Bearer test')
  return Response.json({roles},{status})
