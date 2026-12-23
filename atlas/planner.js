@@ -61,7 +61,6 @@ window.AtlasPlanner=(()=>{
   display()
  }
  function todo(t){return `<label class="de-task"><input type="checkbox" data-mark="${txt(t[0])}"><div><strong>${txt(t[1])}</strong><p>${txt(t[2])}</p>${t[3]?`<a href="${t[3]}">${t[4]||'Открыть'} →</a>`:''}</div></label>`}
- const tabs=(c,type)=>`<nav class="de-dock">${Object.entries({...titles,review:'Разбор боя',mentor:'Наставник'}).filter(([k])=>k!==type).map(([v,n])=>`<a href="#${v}/${c.k}">${n}</a>`).join('')}</nav>`;
  let timer;
  function plan(root,c,d){
   const h=c.hero,b=c.book.guide,k=c.k,m=c.m;
@@ -154,7 +153,7 @@ window.AtlasPlanner=(()=>{
   clearInterval(timer);timer=setInterval(tick,1000);tick()
  }
  function render(path,type){
-  const c=AtlasDesk.current(path);return `<section class="de localized-explicit" id="pl" style="--ink:color-mix(in srgb,${classBy(c.s.cls).color} 68%,white)">${AtlasDesk.head('Личный кабинет',titles[type],c.s.className+' · '+c.s.name,c.s)}<div class="wrap de-body">${AtlasDesk.picker(c)}${tabs(c,type)}<div id="pl-out" role="region" aria-label="${titles[type]}"><p role="status">Готовим рекомендации…</p></div></div></section>`
+  const c=AtlasDesk.current(path);return `<section class="de localized-explicit" id="pl" style="--ink:color-mix(in srgb,${classBy(c.s.cls).color} 68%,white)">${AtlasDesk.head('Личный кабинет',titles[type],c.s.className+' · '+c.s.name,c.s)}<div class="wrap de-body">${AtlasDesk.picker(c)}<div id="pl-out" role="region" aria-label="${titles[type]}"><p role="status">Готовим рекомендации…</p></div></div></section>`
  }
  async function mount(path,type){
   const c=AtlasDesk.current(path),root=document.querySelector('#pl'),out=root.querySelector('#pl-out');

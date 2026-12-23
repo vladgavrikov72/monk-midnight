@@ -126,7 +126,7 @@ function mount(path=''){
  if(state.m==='raid'||cache)return;
  const source='assets/meta/rankings.json';
  const urls=[source];
- if(location.hostname.endsWith('.chatgpt.site'))urls.push('https://vladgavrikov72.github.io/monk-midnight/atlas/'+source);
+ if((location.hostname.endsWith('.chatgpt.site')||location.hostname==='atlaswow.ru'))urls.push('https://vladgavrikov72.github.io/monk-midnight/atlas/'+source);
  const update=async url=>{
   const r=await fetch(url,{signal:AbortSignal.any([control.signal,AbortSignal.timeout(9000)]),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-cache'});
   if(!r.ok)throw Error();

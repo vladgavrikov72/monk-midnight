@@ -5,11 +5,9 @@
  const sub={world:'Выбери землю на схеме или в списке. Расстояния и очертания условны.',heroes:'Откуда пришли герои, какие решения приняли и с кем связаны их истории.',races:'Родные земли, традиции и судьбы всех игровых народов.',classes:'Школы, ордена и учителя тринадцати классов Азерота.',weapons:'Легендарные предметы, сюжетные реликвии и артефакты Legion. Категория указана у каждого оружия.',timeline:'Первые войны, основная игра и дополнения в порядке выхода. Годы относятся к изданиям игр.'};
  const esc=t=>String(t??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
  const key='atlas.lore.18a';
- const base='assets/creation/';
  const btn=(act,label,attr='')=>`<button type="button" data-lr="${act}" ${attr}>${label}</button>`;
  const ext=(url,txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${txt} ↗</a>`;
  const clean=t=>String(t).toLowerCase().replace(/ё/g,'е').replace(/[\s'’ʼ-]/g,'');
- const ready=()=>typeof SpeechSynthesisUtterance!=='undefined'&&'speechSynthesis' in window;
  const lands={
   kalimdor:[168,242,'M92 88L158 98 181 79 207 94 225 130 210 156 238 162 231 204 203 207 227 260 219 301 230 328 215 354 221 389 193 420 146 404 136 383 99 367 89 331 107 300 88 284 96 263 72 234 68 191 92 174 60 150 69 121 102 126Z M42 113l20 -26 23 10 -12 23Z M248 221l15 -5 5 18 -10 3Z'],
   'eastern-kingdoms':[829,301,'M824 132L849 121 881 144 858 171 882 201 867 226 874 251 842 267 856 293 837 302 858 333 848 367 867 391 847 413 814 423 791 470 760 449 773 397 741 378 753 354 736 335 763 315 794 321 808 295 795 264 742 243 738 214 723 197 748 170 791 183 812 166Z M879 247l19 11 -9 24 -14 -7Z'],
@@ -22,7 +20,7 @@
   'khaz-algar':[267,442,'M242 420L273 403 300 419 311 448 279 474 235 459 225 441Z M227 475l10 -8 13 11 -7 18Z'],
   maelstrom:[421,234,'']
  };
- let data,promise,root,events,state,settings,uid=0,sound=null,version=0,local=true,index;
+ let data,promise,root,events,state,settings,uid=0,local=true,index;
  const get=q=>root?.querySelector(q);
  const many=q=>[...(root?.querySelectorAll(q)||[])];
  function store(){
@@ -31,13 +29,13 @@
  }
  function render(){return '<section id="lorePage" class="de"><div class="wrap"><p role="status">Открываем энциклопедию…</p></div></section>'}
  function destroy(){
-  uid++;events?.abort();stop();root=null;state=null
+  uid++;events?.abort();root=null;state=null
  }
  async function mount(path=''){
   destroy();root=document.getElementById('lorePage');if(!root)return;
   const token=uid;
   if(!data)try{
-   promise??=fetch('assets/lore/library.json?v=18.1').then(r=>{if(!r.ok)throw Error();return r.json()});
+   promise??=fetch('assets/lore/library.json?v=20.4').then(r=>{if(!r.ok)throw Error();return r.json()});
    data=await promise;index=Object.keys(data)
   }catch{
    promise=null;if(token!==uid)return;
@@ -49,16 +47,14 @@
   if(!settings||typeof settings!=='object')settings={};
   if(!Array.isArray(settings.favs))settings.favs=[];
   if(!Array.isArray(settings.read))settings.read=[];
-  if(![.85,1,1.2].includes(settings.rate))settings.rate=1;
   let [group,slug]=String(path).split('/');
   if(!Object.hasOwn(groups,group))group='world';
   if(!Object.hasOwn(data,slug)||data[slug].group!==group)slug=index.find(k=>data[k].group===group);
-  state={group,slug,show:false,query:'',scope:'',filter:'',paused:false};
+  state={group,slug,show:false,query:'',scope:'',filter:''};
   events=new AbortController();
   const on=(t,k,f)=>t.addEventListener(k,f,{signal:events.signal});
   on(root,'click',click);on(root,'input',input);on(root,'change',change);
   on(root,'keydown',e=>{if(e.key==='Escape'&&get('.lr-find')===e.target){e.target.value='';input(e)}});
-  on(window,'pagehide',stop);
   draw()
  }
  function href(k){return '#lore/'+data[k].group+'/'+k}
@@ -66,7 +62,6 @@
   return `<a class="${cl}" href="${href(k)}" data-lr-link="${k}" ${k===state.slug?'aria-current="page"':''}>${txt||esc(data[k].title)}</a>`
  }
  function select(k,scroll=false){
-  stop();
   const p=state.group;
   state.slug=k;state.group=data[k].group;state.show=false;
   try{history.replaceState(history.state,'',href(k))}catch{}
@@ -99,10 +94,15 @@
     <div class="lr-directory"></div>
     <article tabindex="-1" class="lr-article"></article>
    </div>
-   <div class="lr-foot"><span class="lr-local">${local?'Закладки, режим чтения и отметки сохраняются в этом браузере.':'Изменения доступны только до перезагрузки.'}</span>
+   <div class="lr-foot"><span class="lr-local">${local?'Закладки, настройки спойлеров и отметки о прочтении сохраняются в этом браузере.':'Изменения доступны только до перезагрузки.'}</span>
    <span>${ext('https://worldofwarcraft.blizzard.com/en-us/news/24264003','История дополнений')} · ${ext('https://warcraft.wiki.gg/wiki/Expansion','Даты и порядок')}</span></div>
    </div>`;
   article();directory()
+ }
+ function illustration(d,thumb=false){
+  const kind=d.compact?'icon':d.group;
+  const crop=d.image.endsWith('frostmourne.webp')?' lr-sword':'';
+  return `<span class="lr-art lr-art-${kind}${crop}${thumb?' lr-thumb':''}"><img src="${esc(d.image)}" alt="${thumb?'':esc(d.title)}" loading="${thumb?'lazy':'eager'}" decoding="async"></span>`
  }
  function directory(){
   const {group,slug}=state;
@@ -112,7 +112,7 @@
   const item=k=>{
    const d=data[k];
    const num=group==='timeline'?d.tag.split(' · ')[0]:'';
-   return jump(k,`${d.art?`<img src="${base+d.art}.webp" width="38" height="42" alt="" loading="lazy">`:''}<span>${num?`<small>${num}</small>`:''}${esc(d.title)}</span><i>${settings.favs.includes(k)?'★':''}${settings.read.includes(k)?' ✓':''}</i>`,'lr-row')
+   return jump(k,`${illustration(d,true)}<span>${num?`<small>${num}</small>`:''}${esc(d.title)}</span><i>${settings.favs.includes(k)?'★':''}${settings.read.includes(k)?' ✓':''}</i>`,'lr-row')
   };
   get('.lr-directory').innerHTML=`<label class="lr-mobile">${groups[group]} · ${ids.length}<select data-setting="pick">${options}</select></label>
    <div class="lr-list">${group==='world'?`<div class="lr-kicker">Другие миры и глубины</div><div class="lr-extras">${ids.filter(k=>!lands[k]).map(item).join('')}</div>`:`<div class="lr-kicker">${groups[group]} · ${ids.length}</div>${ids.map(item).join('')}`}</div>`;
@@ -123,15 +123,13 @@
  function article(){
   const {slug,group}=state,d=data[slug],ids=groupKeys(),i=ids.indexOf(slug),fav=settings.favs.includes(slug),done=settings.read.includes(slug);
   const primary=d.url.includes('blizzard.com')?'World of Warcraft':'Warcraft Wiki';
-  const voice=ready();
-  const speed=[[.85,'0,85×'],[1,'1×'],[1.2,'1,2×']].map(([n,t])=>`<option value="${n}" ${settings.rate===n?'selected':''}>${t}</option>`).join('');
-  get('.lr-article').innerHTML=`<div class="lr-title">${d.art?`<img src="${base+d.art}.webp" width="96" height="112" alt="">`:''}
+  get('.lr-article').innerHTML=`<div class="lr-title">${illustration(d)}
    <div><div class="lr-kicker">${groups[group]} · ${String(i+1).padStart(2,'0')} / ${ids.length}</div>
    <h2>${esc(d.title)}</h2><p>${esc(d.tag)}${d.badge?' · '+esc(d.badge):''}</p></div></div>
-   <div class="lr-audio">${voice?`${btn('say','▷ Слушать')}${btn('stop','Стоп','hidden')}<select data-setting="rate" aria-label="Скорость чтения">${speed}</select>`:'<span>В этом браузере чтение вслух недоступно.</span>'}
+   <div class="lr-tools">
+    ${d.imageSource?ext(d.imageSource,'Иллюстрация · '+esc(d.credit)):''}
     ${btn('fav',fav?'★ В закладках':'☆ В закладки',`aria-pressed="${fav}"`)}
    </div>
-   <p class="lr-status" role="status"></p>
    <div class="lr-story"><p>${esc(d.text)}</p>
     ${showExtra()?`<p>${esc(d.extra)}</p>`:''}</div>
    ${settings.spoilers?'':btn('reveal',state.show?'Скрыть продолжение':'Показать продолжение · спойлеры',`aria-expanded="${!!state.show}" class="lr-reveal"`)}
@@ -190,12 +188,9 @@
  function change(e){
   const el=e.target;
   if(el.dataset.setting==='spoiler'){
-   stop();settings.spoilers=!el.checked;state.show=false;store();article();results()
+   settings.spoilers=!el.checked;state.show=false;store();article();results()
   }
   if(el.dataset.setting==='pick')select(el.value,true);
-  if(el.dataset.setting==='rate'){
-   const playing=!!sound;stop();settings.rate=+el.value;store();if(playing)say()
-  }
  }
  function click(e){
   const a=e.target.closest('[data-lr-link]');
@@ -214,44 +209,7 @@
   }
   if(cmd==='read'||cmd==='favs'){state.scope=state.scope===cmd?'':cmd;results()}
   if(cmd==='reset'){state.scope='';get('.lr-find').value=state.query='';results()}
-  if(cmd==='reveal'){stop();state.show=!state.show;article();get('[data-lr="reveal"]')?.focus({preventScroll:true})}
-  if(cmd==='say')say();
-  if(cmd==='stop')stop();
- }
- function playerUI(msg=''){
-  const b=get('[data-lr="say"]');if(!b)return;
-  b.textContent=sound?(state.paused?'Продолжить':'Пауза'):'▷ Слушать';
-  get('[data-lr="stop"]').hidden=!sound;
-  get('.lr-status').textContent=msg
- }
- function stop(){
-  version++;
-  if(sound&&ready()){
-   const paused=state?.paused;sound=null;
-   try{window.speechSynthesis.cancel();if(paused)window.speechSynthesis.resume()}catch{}
-  }
-  if(state)state.paused=false;
-  playerUI()
- }
- function say(){
-  if(!ready()){playerUI('Синтез речи недоступен.');return}
-  const api=window.speechSynthesis;
-  if(sound){
-   if(state.paused)api.resume();else api.pause();state.paused=!state.paused;playerUI();return
-  }
-  const d=data[state.slug],ticket=++version;
-  const chunks=[d.title+'.',d.tag+'.',d.text,...(showExtra()?[d.extra]:[])].flatMap(a=>a.split(/(?<=[.!?])\s+/));
-  const next=()=>{
-   if(ticket!==version||!state)return;
-   if(!chunks.length){sound=null;playerUI('Чтение завершено.');return}
-   const item=new SpeechSynthesisUtterance(chunks.shift());sound=item;item.lang='ru-RU';item.rate=settings.rate;
-   const voice=api.getVoices().find(v=>/^ru/i.test(v.lang)&&v.localService)||api.getVoices().find(v=>/^ru/i.test(v.lang));
-   if(voice)item.voice=voice;
-   item.onend=()=>{if(ticket===version&&sound===item)next()};
-   item.onerror=()=>{if(ticket===version&&sound===item){sound=null;playerUI('Не удалось озвучить текст. Проверь русский голос в настройках устройства.')}};
-   playerUI();api.speak(item)
-  };
-  try{next()}catch{sound=null;playerUI('Голос недоступен на этом устройстве.')}
+  if(cmd==='reveal'){state.show=!state.show;article();get('[data-lr="reveal"]')?.focus({preventScroll:true})}
  }
  window.AtlasLore=Object.freeze({render,mount,destroy});
 })();

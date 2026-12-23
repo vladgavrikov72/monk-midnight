@@ -1,6 +1,6 @@
 'use strict';
 window.AtlasArmory=(()=>{
- const day=86400000,storeKey='atlas.armory.v1';
+ const day=86400000,oldKey='atlas.armory.v1',storeKey='atlas.armory.v2';
  const array=x=>Array.isArray(x)?x:[];
  const text=x=>typeof x==='string'?x.trim().slice(0,200):'';
  const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,8 +44,8 @@ window.AtlasArmory=(()=>{
  const worlds=()=>typeof monkWorlds==='object'?monkWorlds:window.ATLAS_REALMS||{};
  const names=w=>[w.name,w.slug,...array(w.aliases)].map(norm);
  const world=(r,s)=>array(worlds()[r]).find(w=>norm(s)&&names(w).includes(norm(s)));
- const valid=q=>q&&typeof q.name==='string'&&typeof q.realm==='string'&&Object.hasOwn(regions,q.region)&&world(q.region,q.realm)?.slug===q.realm&&/^\p{L}[\p{L}\p{M}]{1,23}$/u.test(q.name);
- const identity=q=>[q.region,q.realm,norm(q.name)].join('/');
+ const valid=q=>q&&typeof q.region==='string'&&typeof q.name==='string'&&typeof q.realm==='string'&&Object.hasOwn(regions,q.region)&&world(q.region,q.realm)?.slug===q.realm&&/^\p{L}[\p{L}\p{M}]{1,23}$/u.test(q.name);
+ const identity=q=>[q.region,q.realm,q.name.normalize('NFC').toLowerCase()].join('/');
  const zone=v=>{
   const id=norm(v);
   return window.ATLAS_LOCAL?.enc?.find(x=>x[2]==='zone'&&norm(x[0])===id)?.[1]||text(v)
@@ -349,9 +349,9 @@ window.AtlasArmory=(()=>{
    '<div class="aaStats">'+(data.officialOnly?stats('gear','Предметов',itemCount(p),'Данные Blizzard'):stats('gear','Уровень вещей',num(data.gear?.item_level_equipped)||'—',itemCount(p)?'Предметов · '+itemCount(p):'Нет экипировки'))+
    stats('mplus','Рейтинг М+',fmt(p.scores.all),'Текущий сезон')+
    stats('raid',kind?kind[1]:'Рейды',progress,top?raidName(top[0]):'Нет прогресса')+'</div></div>'+
-   '<div class="aaTools">'+btn('refresh','Обновить','refresh')+btn('search','Другой персонаж','search')+(pinned?btn('forget','Забыть','x'):btn('save','Запомнить','user'))+
+   '<div class="aaTools">'+btn('refresh','Обновить','refresh')+(pinned?btn('forget','Убрать из списка','x'):btn('save','Сохранить персонажа','user'))+
    '<span>Проверено '+esc(when(at))+(when(data.gear?.updated_at)?' · Экипировка от '+esc(when(data.gear.updated_at)):'')+'</span></div></div>'+
-   (p.spec?'<div class="de-dock"><a href="#plan/'+p.spec.cls+'/'+p.spec.id+'">План развития</a><a href="#farm/'+p.spec.cls+'/'+p.spec.id+'">Что фармить</a><a href="#review/'+p.spec.cls+'/'+p.spec.id+'">Разбор боя</a></div>':'')+'<div class="aaTabs" role="tablist" aria-label="Разделы персонажа">'+tabs.map(([key,i,name])=>'<button type="button" role="tab" id="aaTab-'+key+'" data-aa-target="'+key+'" aria-controls="aaPanel-'+key+'" aria-selected="'+(key==='gear')+'" tabindex="'+(key==='gear'?0:-1)+'">'+icon(i)+name+'</button>').join('')+'</div>'+
+   '<div class="aaTabs" role="tablist" aria-label="Разделы персонажа">'+tabs.map(([key,i,name])=>'<button type="button" role="tab" id="aaTab-'+key+'" data-aa-target="'+key+'" aria-controls="aaPanel-'+key+'" aria-selected="'+(key==='gear')+'" tabindex="'+(key==='gear'?0:-1)+'">'+icon(i)+name+'</button>').join('')+'</div>'+
    [equipment(p),keys(p),raidProgress(p),logInfo(p)].map((s,i)=>'<div id="aaPanel-'+tabs[i][0]+'" class="aaPane" role="tabpanel" aria-labelledby="aaTab-'+tabs[i][0]+'" '+(i?'hidden':'')+'>'+(i?'':'<div id="aaVerify" class="aaVerify"><span role="status">Сверяем предметы с Blizzard…</span></div><div id="aaGearBody">')+s+(i?'':'</div>')+'</div>').join('')+
    '<div class="aaFoot"><div>'+out(p.wow,'Профиль Blizzard')+out(p.rio,'Raider.IO')+out(p.wcl,'Warcraft Logs')+'</div><span>'+(pinned?'Обновление при открытии раз в 24 часа':'Разовый просмотр')+'</span></div>'
  }
@@ -362,9 +362,9 @@ window.AtlasArmory=(()=>{
    '<label>Регион<select id="aaRegion">'+Object.entries(regions).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>'+
    '<div class="aaRealmBox"><label for="aaRealm">Игровой мир</label><input id="aaRealm" type="text" spellcheck="false" maxlength="80" placeholder="Например, Гордунни" role="combobox" aria-controls="aaRealms" aria-expanded="false" aria-autocomplete="list"><div role="listbox" aria-label="Игровые миры" id="aaRealms" hidden></div></div>'+
    '<label>Ник персонажа<input id="aaName" type="text" maxlength="32" placeholder="Имя в игре" spellcheck="false"></label><button class="btn primary" type="submit" id="aaGo">'+icon('search')+'Найти персонажа</button></div>'+
-   '<div class="aaOptions"><label><input id="aaRemember" type="checkbox" checked>Запомнить персонажа в этом браузере</label><span>Публичные профили Raider.IO и Blizzard · Без входа в Battle.net</span></div>'+
-   '<p class="aaPrivacy">Для поиска передаются регион, игровой мир и ник. Сохранённые данные проверяются раз в сутки при открытии Оружейной.</p><div id="aaBack"></div></form></div>'+
-   '<div id="aaStatus" role="status" aria-live="polite"></div><div id="aaResult"></div></section>'
+   '<div class="aaOptions"><label><input id="aaRemember" type="checkbox" checked>Сохранить в «Мои персонажи» на этом устройстве</label><span>Публичные профили Raider.IO и Blizzard · Без входа в Battle.net</span></div>'+
+   '<p class="aaPrivacy">Для поиска передаются регион, игровой мир и ник. Выбранный профиль обновляется раз в сутки при открытии Оружейной.</p><div id="aaBack"></div></form></div>'+
+   '<section id="aaRoster" aria-label="Сохранённые персонажи"></section><div id="aaStatus" role="status" aria-live="polite"></div><div id="aaResult"></div></section>'
  }
  function useRealm(root){
   const area=root.querySelector('#aaRegion'),entry=root.querySelector('#aaRealm'),list=root.querySelector('#aaRealms');
@@ -416,15 +416,84 @@ window.AtlasArmory=(()=>{
   }
   return {data,q,at:Date.now()}
  }
- function stored(){
+ // A single atomic write keeps the active ID and its equipment in sync. Read
+ // the old single-profile key until the first successful migration.
+ function roster(){
+  const blank={records:[],pending:[],active:''};
   try{
-   const r=JSON.parse(localStorage.getItem(storeKey));
-   if(r&&valid(r.q)&&num(r.at)&&r.at<=Date.now()+60000&&project(r.data,r.q))return r
-  }catch{}
-  return null
+   const raw=localStorage.getItem(storeKey),legacy=!raw&&JSON.parse(localStorage.getItem(oldKey));
+   const snapshot=raw?JSON.parse(raw):{records:legacy?[legacy]:[]};
+   const seen=new Set(),records=[],pending=[];
+   for(const r of array(snapshot?.records)){
+    if(!valid(r?.q)||!num(r.at)||r.at>Date.now()+60000||!project(r.data,r.q))continue;
+    const k=identity(r.q);
+    if(!seen.has(k)){seen.add(k);records.push(r)}
+   }
+   for(const q of array(snapshot?.pending)){
+    if(valid(q)&&!seen.has(identity(q))){seen.add(identity(q));pending.push(q)}
+   }
+   const active=records.some(r=>identity(r.q)===snapshot.active)?snapshot.active:records[0]?identity(records[0].q):'';
+   const list={records,pending,active};
+   if(legacy&&records.length)persist(list);
+   return list
+  }catch{return blank}
  }
- function write(r){
-  try{if(r)localStorage.setItem(storeKey,JSON.stringify(r));else localStorage.removeItem(storeKey);return true}catch{return false}
+ function persist(book){
+  try{localStorage.setItem(storeKey,JSON.stringify(book))}catch{return false}
+  try{localStorage.removeItem(oldKey)}catch{}
+  return true
+ }
+ const list=()=>roster().records;
+ const chosen=b=>b.records.find(x=>identity(x.q)===b.active)||null;
+ const stored=()=>chosen(roster());
+ function useProfile(record){
+  const spec=record&&project(record.data,record.q)?.spec;
+  if(spec&&typeof setStore==='function'){
+   const k=spec.cls+'/'+spec.id;
+   setStore('desk-spec',k);setStore('use-import-'+k,false)
+  }
+ }
+ function activate(id){
+  const b=roster(),r=b.records.find(x=>identity(x.q)===id);
+  if(!r||!persist({...b,active:id}))return null;
+  useProfile(r);return r
+ }
+ function write(r,select=true){
+  const b=roster();
+  if(!r){
+   b.records=b.records.filter(x=>identity(x.q)!==b.active);
+   b.active=b.records.length?identity(b.records[0].q):'';
+  }else{
+   if(!valid(r.q)||!project(r.data,r.q)||!num(r.at)||r.at>Date.now()+60000)return false;
+   const id=identity(r.q),i=b.records.findIndex(x=>identity(x.q)===id);
+   if(!select&&(i<0||b.active!==id))return false;
+   if(i<0)b.records.push(r);else b.records[i]=r;
+   b.pending=b.pending.filter(q=>identity(q)!==id);
+   b.active=id
+  }
+  if(!persist(b))return false;
+  if(select)useProfile(chosen(b));
+  return true
+ }
+ // A portable roster contains public search coordinates only. No raw API
+ // response or imported image URL is trusted or rendered from a transfer file.
+ const publicQuery=q=>({region:q.region,realm:q.realm,name:q.name});
+ function exportList(){
+  const b=roster(),queries=[...b.records.map(r=>r.q),...b.pending];
+  if(!queries.length)return;
+  const body=JSON.stringify({format:'atlaswow-characters-1',profiles:queries.map(publicQuery)},null,2);
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+  a.href=url;a.download='ATLASWOW-characters.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+ function importList(src){
+  let parsed;try{parsed=JSON.parse(src)}catch{}
+  const rows=array(parsed?.profiles);
+  if(parsed?.format!=='atlaswow-characters-1'||!rows.length||rows.length>500||!rows.every(q=>typeof q?.region==='string'&&valid(q)))return -1;
+  const b=roster(),seen=new Set([...b.records.map(x=>identity(x.q)),...b.pending.map(identity)]);
+  const before=b.pending.length;
+  for(const q of rows)if(!seen.has(identity(q))){seen.add(identity(q));b.pending.push(publicQuery(q))}
+  if(b.pending.length===before)return 0;
+  return persist(b)?b.pending.length-before:-2
  }
  function cards(root,p,signal){
   const tip=root.querySelector('#aaTip'),stage=root.querySelector('.aaStage');
@@ -516,6 +585,51 @@ window.AtlasArmory=(()=>{
   let verifyEvents=null,request=null,current=null,view=null,cardEvents=null,closeCard=()=>{},timer=0,retry=0,logsMounted=false,logsStop;
   const active=()=>root.isConnected&&!signal.aborted;
   function message(msg='',bad=false){status.textContent=msg;status.classList.toggle('aaProblem',bad)}
+  const shelf=$('#aaRoster');
+  let expanded=false;
+  const noSpace='Не удалось сохранить изменения. Проверь разрешения и свободное место в браузере.';
+  function drawRoster(){
+   const b=roster(),count=b.records.length+b.pending.length;
+   const entries=[...b.records.map(r=>({q:r.q,p:project(r.data,r.q)})),...b.pending.map(q=>({q}))];
+   const shown=expanded?entries:entries.slice(0,4);
+   const main=entries.find(x=>identity(x.q)===b.active);
+   if(main&&!expanded&&!shown.includes(main))shown[3]=main;
+   const cards=shown.map(({q,p})=>{
+    const id=identity(q),isCurrent=id===b.active,attr=isCurrent?'true':'false';
+    const slug=p?.spec&&window.SPEC_ICON_SLUGS?.[p.spec.cls+'/'+p.spec.id];
+    const image=slug?'assets/spec-icons/'+slug+'.jpg':'assets/atlas.svg';
+    const ilvl=num(p?.data?.gear?.item_level_equipped);
+    const sub=p?[p.c?.className||'Blizzard',p.spec?.name].filter(Boolean).join(' · '):'Загрузить профиль';
+    const art=p?.c?' style="--aa-class:url(assets/class-cards/'+esc(p.c.cls)+'.webp)"':'';
+    return '<div class="aaTile"'+art+'><button type="button" class="aaChoose" data-hero="'+esc(id)+'" aria-pressed="'+attr+'">'+
+     '<img alt="" src="'+esc(image)+'" width="38" height="38"><span class="aaNameBlock"><b>'+esc(p?.char||q.name)+'</b><small>'+esc(world(q.region,q.realm).name)+' · '+esc(q.region.toUpperCase())+'</small></span>'+
+     '<span class="aaRole">'+esc(sub)+'</span>'+(ilvl?'<span class="aaLevel" title="Уровень предметов">'+esc(fmt(ilvl))+'</span>':'')+
+     (isCurrent?'<span class="aaMark" aria-label="Активный персонаж">✓</span>':'')+'</button>'+
+     (!p?'<button type="button" class="aaDrop" aria-label="Убрать из списка '+esc(q.name)+'" data-pending="'+esc(id)+'">'+icon('x')+'</button>':'')+'</div>'
+   }).join('');
+   const previous=shelf.querySelector('details')?.open;
+   shelf.innerHTML='<div class="aaRosterHead"><h2>Мои персонажи'+(count?' <span>'+count+'</span>':'')+'</h2>'+
+    (count>4?'<button type="button" class="aaMore" data-aa="more" aria-expanded="'+expanded+'">'+(expanded?'Свернуть':'Все персонажи')+'</button>':'')+
+    (form.hidden?'<button type="button" class="aaAdd" data-aa="search"><span aria-hidden="true">+</span> Добавить персонажа</button>':'')+'</div>'+
+    (count?'<div class="aaGridRoster">'+cards+'</div>':'<p class="aaEmpty">Найди героя в Оружейной и оставь галочку «Сохранить». Здесь можно собрать персонажей с разных серверов.</p>')+
+    '<details class="aaTransfer" '+(previous?'open':'')+'><summary>Перенести список на другой адрес или устройство</summary>'+
+    '<p>Скачай список здесь и открой файл на новом сайте. В нём только ники, регионы и игровые миры. Экипировка загрузится при выборе героя. Задачи и настройки останутся в этом браузере.</p><div>'+
+    (count?btn('export','Скачать список','user'):'')+'<label class="aaBtn">Загрузить список<input type="file" id="aaImport" accept="application/json,.json"></label></div></details>';
+   $('#aaImport').onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+     if(file.size>160000)throw Error();
+     const src=await file.text();if(!active())return;
+     const n=importList(src);
+     if(n<0){message(n===-2?noSpace:'Выбери файл списка персонажей ATLASWOW с корректными никами и мирами.',true);return}
+     expanded=true;drawRoster();message(n?'Добавлено в список — '+n+'. Выбери героя, чтобы загрузить его экипировку.':'Все персонажи из файла уже есть в списке.')
+    }catch{message('Не удалось прочитать файл. Выбери список персонажей ATLASWOW до 160 КБ.',true)}
+    finally{e.target.value=''}
+   }
+  }
+  function returnToSheet(){
+   if(location.hash==='#armory/add')history.replaceState(history.state,'','#armory')
+  }
   function busy(value){
    form.setAttribute('aria-busy',String(value));submit.disabled=value;
    for(const input of [entry,region,nick,remember,...all('[data-aa=refresh],[data-aa=save]')])input.disabled=value
@@ -543,10 +657,10 @@ window.AtlasArmory=(()=>{
    if(reset){current=null;view=null;entry.value='';nick.value='';region.value='eu'}
    const s=stored();
    $('#aaBack').innerHTML=(current?btn('return','Вернуться к персонажу','user'):'')+
-    (s&&!savedMatch(current)?btn('pinned','Открыть '+s.data.name,'user'):'')+(s&&!current?btn('forget','Забыть','x'):'');
+    (s&&!savedMatch(current)?btn('pinned','Открыть '+s.data.name,'user'):'');
    form.hidden=false;root.classList.remove('aaLoaded');
    if(current){entry.value='';nick.value='';region.value=current.q.region}
-   result.replaceChildren();remember.checked=!s;message()
+   result.replaceChildren();remember.checked=true;drawRoster();message()
   }
   function select(key,focus=false){
    if(!tabs.some(t=>t[0]===key))return;
@@ -568,7 +682,7 @@ window.AtlasArmory=(()=>{
    clear();closeRealm();current=record;view=profile;
    form.hidden=true;root.classList.add('aaLoaded');message();
    cardEvents=new AbortController();
-   result.innerHTML=character(view,current.at,savedMatch(current));
+   returnToSheet();drawRoster();result.innerHTML=character(view,current.at,savedMatch(current));
    if(!savedMatch(current)&&stored())$('.aaTools').insertAdjacentHTML('beforeend',btn('pinned','Вернуться к '+stored().data.name,'user'));
    for(const img of all('#aaResult img')){
     function success(){if(img.classList.contains('aaRender'))img.closest('.aaModel').classList.add('isReady')}
@@ -601,7 +715,7 @@ window.AtlasArmory=(()=>{
      const {item_id,item_level,gems,gems_detail,enchant,enchants,enchants_detail,socket_count}=x;
      extra[slot]={item_id,item_level,gems,gems_detail,enchant,enchants,enchants_detail,socket_count}
     }
-    write({...pin,compared:{at:Date.now(),extra}})
+    write({...pin,compared:{at:Date.now(),extra}},false)
    });
    select(before||'gear');
    if(scroll){$('.aaWho h2')?.focus({preventScroll:true});root.scrollIntoView({block:'start'})}
@@ -629,19 +743,25 @@ window.AtlasArmory=(()=>{
      record=fallback
     }
     if(!active()||request!==ctl)return;
-    const unpinned=pin&&!write(record);retry=0;
-    const picked=pin&&!unpinned&&!refresh&&project(record.data,record.q)?.spec;
-    if(picked&&typeof setStore==='function'){
-     const key=picked.cls+'/'+picked.id;
-     setStore('desk-spec',key);setStore('use-import-'+key,false);
-    }
+    if(refresh&&pin&&!savedMatch(current))return;
+    const unpinned=pin&&!write(record,!refresh);retry=0;
+    if(refresh&&pin&&!unpinned&&view?.spec!==project(record.data,record.q)?.spec)useProfile(record);
     open(record,!refresh,refresh);
-    if(unpinned)message('Профиль открыт один раз. Браузер заблокировал сохранение.',true);
+    if(unpinned){retry=Date.now()+900000;message('Профиль открыт для просмотра. '+noSpace,true)}
     else if(refresh)message('Профиль обновлён.')
    }catch(e){
     if(!active()||request!==ctl)return;
     const remove=refresh&&e.status===403;
-    if(remove){if(savedMatch(current))write(null);find(true);region.value=q.region;entry.value=world(q.region,q.realm).name;nick.value=q.name}
+    if(remove){
+     const b=roster(),id=identity(q);
+     if(pin&&b.active===id){
+      b.records=b.records.filter(r=>identity(r.q)!==id);
+      b.pending.push(publicQuery(q));
+      b.active=b.records.length?identity(b.records[0].q):'';
+      if(persist(b))useProfile(chosen(b))
+     }
+     find(true);region.value=q.region;entry.value=world(q.region,q.realm).name;nick.value=q.name
+    }
     const note=e.known?e.message:ctl.signal.aborted?'Сервис долго отвечает. Попробуй ещё раз.':'Не удалось связаться с Raider.IO. Проверь соединение и повтори поиск.';
     message(note+(refresh&&!remove?' Показан предыдущий снимок.':''),true);
     if(!refresh&&e.status===400)nick.setAttribute('aria-invalid','true');
@@ -662,6 +782,21 @@ window.AtlasArmory=(()=>{
   root.onclick=e=>{
    const el=e.target.closest('button');if(!el)return;
    const d=el.dataset;
+   if(d.hero){
+    cancel();retry=0;
+    const b=roster(),q=b.pending.find(x=>identity(x)===d.hero);
+    if(q){fetchHero(q,true);return}
+    const record=activate(d.hero);
+    if(!record){message(noSpace,true);drawRoster();return}
+    open(record,false,true);
+    all('[data-hero]').find(x=>x.dataset.hero===d.hero)?.focus({preventScroll:true});
+    return
+   }
+   if(d.pending){
+    const b=roster();cancel();b.pending=b.pending.filter(q=>identity(q)!==d.pending);
+    if(!persist(b))message(noSpace,true);else{drawRoster();message('Имя удалено из списка.')}
+    return
+   }
    if(d.aaTarget){select(d.aaTarget,true);return}
    if(d.runs){
     for(const b of all('[data-runs]'))b.setAttribute('aria-pressed',String(b===el));
@@ -669,17 +804,23 @@ window.AtlasArmory=(()=>{
     return
    }
    switch(d.aa){
+    case 'more':expanded=!expanded;drawRoster();$('[data-aa=more]')?.focus({preventScroll:true});break;
+    case 'export':exportList();break;
     case 'forget':{
      if(!el.dataset.again){el.dataset.again='yes';el.textContent='Подтвердить удаление';return}
+     cancel();retry=0;
+     if(!current||!savedMatch(current)){drawRoster();message('Выбранный герой изменился. Открой его заново.',true);return}
      if(!write(null)){message('Браузер не разрешил удалить запись. Очисти данные сайта в настройках браузера.',true);return}
-     find(true);entry.focus();message('Сохранённый персонаж удалён.');break
+     const next=stored();
+     if(next)open(next);else{find(true);entry.focus()}
+     message('Персонаж удалён из списка на этом устройстве.');break
     }
     case 'search':find();entry.focus();break;
     case 'return':cancel();if(current)open(current);break;
     case 'pinned':{cancel();const x=stored();if(x)open(x);else find(true);break}
     case 'refresh':if(current)fetchHero(current.q,savedMatch(current),true);break;
     case 'save':if(current){
-     if(!write(current)){message('Браузер заблокировал сохранение.',true);return}
+     if(!write(current)){message(noSpace,true);return}
      open(current,false,true);message('Персонаж сохранён в этом браузере.')
     }break
    }
@@ -694,12 +835,20 @@ window.AtlasArmory=(()=>{
   window.addEventListener('pageshow',statusRefresh,{signal});
   window.addEventListener('storage',e=>{
    if(e.key!==storeKey&&e.key!==null)return;
-   if(!active()||!current)return;
+   if(!active())return;
    const x=stored();
-   if(!x&&$('[data-aa=forget]'))find(true);
-   else if(x&&$('[data-aa=forget]')){cancel();open(x,false,true)}
+   if(form.hidden&&result.querySelector('[data-aa=forget]')){
+    if(!x){find(true);return}
+    if(!current||identity(current.q)!==identity(x.q)||current.at!==x.at){
+     cancel();retry=0;open(x,false,true);return
+    }
+   }else if(!form.hidden&&current){
+    current=x;
+    $('#aaBack').innerHTML=x?btn('return','Вернуться к '+x.data.name,'user'):''
+   }
+   drawRoster()
   },{signal});
-  const previous=stored();if(previous)open(previous);else find(true)
+  const previous=stored();if(location.hash==='#armory/add'){current=previous;find()}else if(previous)open(previous);else find(true)
  }
- return {render,mount,unmount,stored,project}
+ return {render,mount,unmount,stored,project,list,activate,identity}
 })();

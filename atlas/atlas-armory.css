@@ -289,3 +289,48 @@
 .aaPastGear li b{font-variant-numeric:tabular-nums;color:#f0d7ab;font-size:.95rem}
 .aaPastGear .aaLink{font-size:.92rem;color:#de9eff;min-height:0;line-height:1.45}
 .aaPastGear li span{grid-column:2;font-size:.82rem;line-height:1.45}
+
+.de-account+#atlasArmory{padding-top:24px}
+#aaRoster{margin-block:24px 20px}
+.aaRosterHead,.aaTransfer>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aaRosterHead{margin-bottom:13px}
+.aaRosterHead h2{display:flex;gap:12px;align-items:center;font-size:clamp(1.35rem,2.1vw,1.75rem);margin:0 auto 0 0;line-height:1.25}
+.aaRosterHead h2 span{color:var(--gold);font:600 .93rem/1.3 AtlasText,system-ui,sans-serif;letter-spacing:.01em}
+.aaRosterHead button,.aaDrop,.aaChoose{color:inherit;font:inherit;cursor:pointer;background:none;border:0}
+.aaRosterHead button{padding:9px 13px;border-radius:8px;font-size:.92rem;font-weight:650;min-height:42px}
+.aaRosterHead .aaAdd{border:1px solid var(--aa-edge);color:var(--gold);background:#d9b7860b}
+.aaRosterHead .aaAdd span{margin-right:3px}
+.aaRosterHead button:hover,.aaDrop:hover{background:#d9b7861e;color:#ffe7bd}
+.aaGridRoster{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.aaTile{position:relative;min-width:0}
+.aaChoose{display:grid;align-items:center;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto 1fr;width:100%;height:100%;gap:12px;text-align:left;border-radius:10px;border:1px solid #ffffff26;padding:16px;background:linear-gradient(95deg,#11141cf7 12%,#12141cde 52%,#11141c66),linear-gradient(0deg,#10121be0,transparent 90%),var(--aa-class,linear-gradient(90deg,#1b1e2b,#343749)) 65% 32%/cover}
+.aaChoose[aria-pressed=true]{border-color:#e4c28e;box-shadow:inset 0 0 18px #dca35b18}
+.aaChoose:hover{border-color:var(--gold);filter:brightness(1.13)}
+.aaChoose img{width:40px;height:40px;border:1px solid #d9b78680;border-radius:9px;object-fit:cover}
+.aaNameBlock{display:grid;gap:4px;line-height:1.25}
+.aaNameBlock b{font-size:1.04rem;color:#fff4e1}
+.aaNameBlock small,.aaRole,.aaEmpty,.aaTransfer{font-size:.875rem;line-height:1.42;color:var(--aa-faint)}
+.aaNameBlock small{color:#d7d8df}
+.aaRole{grid-area:2/1/3/3;color:#e3ddcf;align-self:end}
+.aaLevel{grid-area:2/3/3/4;align-self:end;font-weight:750;color:#efd09d;font-variant-numeric:tabular-nums}
+.aaMark{grid-area:1/3/2/4;justify-self:end;display:grid;place-items:center;width:22px;height:22px;background:#f1d29a;color:#16140f;border-radius:50%;font-weight:800;font-size:.83rem}
+.aaDrop{position:absolute;right:4px;top:6px;width:40px;height:40px;border-radius:50%}
+.aaTransfer{margin-top:14px}
+.aaTransfer summary{width:fit-content;padding:6px 0;cursor:pointer}
+.aaTransfer summary:hover{color:var(--gold)}
+.aaTransfer p{margin:4px 0 14px;max-width:78ch}
+.aaTransfer label{position:relative;overflow:hidden}
+.aaTransfer input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#aaRoster :focus-visible,.aaTransfer label:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:1110px){.aaGridRoster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.aaGridRoster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){
+ .aaGridRoster{grid-template-columns:1fr;gap:8px}
+ .aaChoose{padding:12px;row-gap:6px}
+ .aaNameBlock{gap:2px}
+ .aaRole{font-size:.82rem}
+ .aaRosterHead{gap:7px}
+ .aaRosterHead h2{font-size:1.2rem}
+ .aaRosterHead button{font-size:.84rem;padding:8px}
+ .aaTransfer summary{font-size:.82rem}
+}

@@ -154,7 +154,7 @@ window.AtlasCompanion=(()=>{
  }
  async function feed(name){
   const filename='assets/'+name+'.json';
-  if(location.hostname.endsWith('.chatgpt.site')){
+  if((location.hostname.endsWith('.chatgpt.site')||location.hostname==='atlaswow.ru')){
    try{
     const r=await fetch('https://vladgavrikov72.github.io/monk-midnight/atlas/'+filename,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
     if(r.ok){const d=await r.json();if(d.schema===1)return d}

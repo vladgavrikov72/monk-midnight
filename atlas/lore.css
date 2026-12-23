@@ -4,7 +4,7 @@
 #lorePage :is(h1,h2,p){margin:0}
 #lorePage h1{font-size:clamp(2rem,4.7vw,3.8rem);margin-top:5px}
 #lorePage h2{font-size:clamp(1.7rem,2.7vw,2.55rem);line-height:1.12;margin-block:7px;letter-spacing:-.03em}
-#lorePage :is(.lr-header,.lr-step,.lr-foot,.lr-tabs,.lr-bar,.lr-links,.lr-rel,.lr-audio,.lr-extras,.lr-landtabs,.lr-title){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#lorePage :is(.lr-header,.lr-step,.lr-foot,.lr-tabs,.lr-bar,.lr-links,.lr-rel,.lr-tools,.lr-extras,.lr-landtabs,.lr-title){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #lorePage :is(.lr-header,.lr-step,.lr-foot){justify-content:space-between}
 #lorePage .lr-header{gap:16px}
 #lorePage .lr-kicker,#lorePage small{font-size:.67rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--lr-gold);display:block}
@@ -40,15 +40,11 @@
 #lorePage .lr-list>.lr-kicker{margin:0 6px 12px}
 #lorePage .lr-row{display:flex;gap:10px;align-items:center;color:#e4e6ed;border:1px solid transparent;border-bottom-color:#ffffff12;padding:9px 7px;font-size:.9rem;line-height:1.35}
 #lorePage .lr-row small{margin-bottom:3px}
-#lorePage .lr-row img{object-fit:contain;flex:none}
 #lorePage .lr-row i{margin-left:auto;color:#efc991;font-style:normal;flex:none}
 #lorePage .lr-title{flex-wrap:nowrap;gap:18px}
-#lorePage .lr-title img{width:clamp(70px,8vw,100px);height:auto;object-fit:contain;flex:none}
 #lorePage .lr-title p{font-size:.91rem;color:var(--lr-muted)}
-#lorePage .lr-audio{margin-block:18px 0;padding:13px 0;border-block:1px solid var(--lr-line)}
-#lorePage .lr-audio select{margin-top:0;width:90px;font-size:.84rem;min-height:40px}
-#lorePage .lr-audio [data-lr=fav]{margin-left:auto;color:var(--lr-gold)}
-#lorePage .lr-status:not(:empty){font-size:.85rem;color:var(--lr-gold);margin-top:10px}
+#lorePage .lr-tools{margin-block:18px 0;padding:13px 0;border-block:1px solid var(--lr-line)}
+#lorePage .lr-tools [data-lr=fav]{margin-left:auto;color:var(--lr-gold)}
 #lorePage .lr-story{margin:19px 0 16px}
 #lorePage .lr-story p{font:400 1.08rem/1.76 Lora,Georgia,serif;color:#f0e9dc;max-width:65ch}
 #lorePage .lr-story p+p{margin-top:1em}
@@ -81,9 +77,8 @@
  #lorePage .lr-bar button{flex:auto}
  #lorePage .lr-title{gap:10px}
  #lorePage .lr-title h2{font-size:1.45rem}
- #lorePage .lr-title img{width:58px}
  #lorePage .lr-story p{font-size:1rem}
- #lorePage .lr-audio [data-lr=fav]{margin-left:0}
+ #lorePage .lr-tools [data-lr=fav]{margin-left:0}
  #lorePage .lr-landtabs a,#lorePage .lr-extras a{flex:auto}
  #lorePage .lr-map{overflow-x:auto}
  #lorePage .lr-map svg{min-width:630px}
@@ -91,3 +86,34 @@
  #lorePage .lr-step span{display:none}
  #lorePage .lr-article{padding:14px}
 }
+
+#lorePage .lr-article{container-type:inline-size}
+#lorePage .lr-title{display:grid;grid-template-columns:minmax(0,1fr) min(39%,252px);gap:clamp(16px,3vw,34px);align-items:center}
+#lorePage .lr-title>div{grid-area:1/1;min-width:0;overflow-wrap:anywhere}
+#lorePage .lr-art{display:grid;position:relative;place-items:center;overflow:hidden;border-radius:12px;isolation:isolate;box-shadow:0 6px 20px #0003;background:radial-gradient(ellipse at 50% 40%,#443e35,#191a22 76%);aspect-ratio:1;width:100%}
+#lorePage .lr-art:after{position:absolute;content:'';inset:0;border-radius:inherit;border:1px solid #e6c28a55;box-shadow:inset 0 0 15px #110c0930;pointer-events:none}
+#lorePage .lr-art img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+#lorePage .lr-art:is(.lr-art-heroes,.lr-art-weapons) img{transform:scale(1.09)}
+#lorePage .lr-art.lr-sword img{transform:scale(1.16)}
+#lorePage .lr-art-races img{object-fit:contain}
+#lorePage .lr-title .lr-art{grid-area:1/2}
+#lorePage .lr-title .lr-art:is(.lr-art-world,.lr-art-timeline,.lr-art-classes){aspect-ratio:1.55}
+#lorePage .lr-title .lr-art-icon{width:min(100%,164px);justify-self:center;background:radial-gradient(circle,#9064405c 0,#e5b35a18 40%,#d1a56966 41%,transparent 42%,transparent 50%,#fecc693d 51%,#11131e 52%)}
+#lorePage .lr-art-icon img{width:min(100%,56px);height:auto;position:relative;border-radius:7px;box-shadow:0 0 0 1px #e0b972,0 0 28px #d4944f66}
+#lorePage .lr-thumb{flex:0 0 42px;width:42px;border-radius:7px;box-shadow:none}
+#lorePage .lr-tools>a{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;color:var(--lr-muted);font-size:.8rem;line-height:1.5}
+#lorePage .lr-tools>a:hover{color:var(--lr-gold)}
+#lorePage .lr-title h2{hyphens:auto;text-wrap:balance}
+@container(max-width:560px){
+ #lorePage .lr-title{grid-template-columns:1fr;gap:18px}
+ #lorePage .lr-title>div{grid-area:2/1;text-align:center}
+ #lorePage .lr-title .lr-art{grid-area:1/1;max-width:230px;justify-self:center}
+ #lorePage .lr-title .lr-art:is(.lr-art-world,.lr-art-timeline,.lr-art-classes){aspect-ratio:1.85;max-width:none}
+ #lorePage .lr-tools{justify-content:center;gap:12px}
+ #lorePage .lr-tools [data-lr=fav]{margin:0}
+ #lorePage .lr-tools>a{text-align:center}
+}
+/* Frame the subject inside the uneven margins of the original illustrations. */
+#lorePage .lr-art img[src$="/sulfuras.webp"]{transform:translateX(5.5%) scale(1.17)}
+#lorePage .lr-art img[src$="/ashbringer.webp"]{transform:translateY(1.5%) scale(1.29)}
+#lorePage .lr-art img[src$="/last-titan.jpg"]{object-fit:contain;background:#121923}

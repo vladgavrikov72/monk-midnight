@@ -72,7 +72,7 @@ window.AtlasNews=(()=>{
     }
   };
   async function load(){
-   const urls=location.hostname.endsWith('.chatgpt.site')?[feed,mirror]:[feed];
+   const urls=(location.hostname.endsWith('.chatgpt.site')||location.hostname==='atlaswow.ru')?[feed,mirror]:[feed];
    const results=await Promise.allSettled(urls.map(url=>get(url).then(update)));
    if(!root.isConnected)return;
    if(!data){

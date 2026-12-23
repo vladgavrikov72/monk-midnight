@@ -25,10 +25,21 @@ window.Forge=(()=>{
   if(t?.loadout_spec_id&&spec&&+t.loadout_spec_id!==+spec)return '';
   return typeof code==='string'&&/^[A-Za-z0-9+/]{26,600}$/.test(code)?code:''
  }
- function saved(s){
-  const v=localStorage.getItem('atlas.armory.v1');
-  if(!v||v.length>2e6)fail('Сначала сохрани героя в Оружейной либо вставь выгрузку SimulationCraft.');
-  const {q,data:d,at,compared}=JSON.parse(v);
+ // Only explicit imports live in this tab. The Armory is always read fresh.
+ const owner=(record=window.AtlasArmory?.stored())=>record?.q?AtlasArmory.identity(record.q):'';
+ const current=s=>session.get(key(s))?.hero;
+ function imported(s,record){
+  const k=key(s),entry=session.get(k);
+  return entry&&entry.owner===owner(record)&&getStore('use-import-'+k,true)?entry.hero:null
+ }
+ function connect(s,hero){
+  const k=key(s);
+  session.set(k,{hero,owner:owner()});
+  setStore('use-import-'+k,true)
+ }
+ function saved(s,record=window.AtlasArmory?.stored()){
+  if(!record)fail('Сначала сохрани героя в Оружейной либо вставь выгрузку SimulationCraft.');
+  const {q,data:d,at,compared}=record;
   if(!q||!d||!d.name||!q.realm||!q.region||norm(d.name)!==norm(q.name)||d.region!==q.region||!num(Math.floor(at/1e6))||at>Date.now()+60000)fail('Обнови профиль в Оружейной, его данные неполны.');
   const server=arr((typeof monkWorlds==='object'?monkWorlds:window.ATLAS_REALMS)?.[q.region]).find(x=>x.slug===q.realm);
   let canon=false;
@@ -40,10 +51,9 @@ window.Forge=(()=>{
   const fresh=compared?.at>=at&&compared.at<=Date.now()&&Date.now()-at<86400000;
   for(const k of wornSlots){
    const w=d.gear?.items?.[k];if(!num(w?.item_id))continue;
-   items[k]=w;
+   items[k]={...w};
    const e=fresh&&compared.extra?.[k];
    if(e&&e.item_id===w.item_id&&e.item_level===w.item_level){
-    items[k]={...w};
     for(const f of ['gems','gems_detail','enchant','enchants','enchants_detail','socket_count'])if(e[f]!=null)items[k][f]=e[f];
     checked++;
    }
@@ -130,7 +140,8 @@ window.Forge=(()=>{
    return;
   }
   if(!root.isConnected||root._forge!==nonce)return;
-  let hero=session.get(k),prev=null;if(!hero){try{hero=saved(s)}catch{}}
+  const active=window.AtlasArmory?.stored();
+  let hero=imported(s,active),prev=null;if(!hero){try{hero=saved(s,active)}catch{}}
   const groups={},dict=window.AtlasItemRU;
   const grouped=Object.keys(slots).filter(sl=>d.rows.some(r=>r.slot===sl));
   const order=[m,'all',m==='raid'?'keys':'raid','token','order','backup'];
@@ -255,8 +266,8 @@ window.Forge=(()=>{
    panel.querySelectorAll('details').forEach(e=>{if(opened.has(e.dataset.slot||e.id))e.open=true});
   }
   let sequence=0;
-  async function use(next){
-   const ticket=++sequence,prior=hero;
+  async function use(next,manual=false){
+   const ticket=++sequence,prior=hero,chosen=owner();
    panel.querySelector('.fgMsg').textContent='Сверяем предметы и таланты…';
    const candidates=Object.values(next.items);
    const parts=new Set();
@@ -267,13 +278,16 @@ window.Forge=(()=>{
     try{const res=await fetch('assets/ru-71586/'+p+'.json',{credentials:'omit',referrerPolicy:'no-referrer'});if(res.ok)data[p]=await res.json()}catch{}
    }));
    if(!root.isConnected||root._forge!==nonce||sequence!==ticket)return;
+   if(chosen!==owner())return mount(s,m);
    for(const w of candidates){
     w.name_ru=data['i'+(w.item_id>>>11)]?.[w.item_id]||w.name_ru;
     for(const f of ['enchants','gems']){let xs=effectNames(w,f);if(xs.length)w[f+'_detail']=xs.map(e=>({...(e.type==='i'?{id:e.id}:{enchantment_id:e.id}),count:e.count||1,name:data[e.type+(e.id>>>11)]?.[e.id]||e.obj?.name}))}
    }
    const identity=x=>[x?.region,x?.realm,x?.who].map(norm).join('/');
    prev=prior&&prior.realm&&prior.region&&identity(prior)===identity(next)?prior:null;
-   hero=next;session.set(k,hero);show();
+   hero=next;
+   if(manual)connect(s,next);else setStore('use-import-'+k,false);
+   show();
    const h=panel.querySelector('.fgProfile h4');h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});
   }
   panel.onclick=async ev=>{
@@ -281,14 +295,14 @@ window.Forge=(()=>{
    const form=panel.querySelector('.fgForm'),message=panel.querySelector('.fgMsg');
    try{
     message.textContent='';
-    if(a==='clear'){sequence++;hero=null;prev=null;session.delete(k);show()}
+    if(a==='clear'){sequence++;hero=null;prev=null;session.delete(k);setStore('use-import-'+k,false);show()}
     if(a==='import'){form.hidden=!form.hidden;if(!form.hidden)form.querySelector('textarea').focus()}
-    if(a==='parse')await use(parse(form.querySelector('textarea').value,s));
+    if(a==='parse')await use(parse(form.querySelector('textarea').value,s),true);
     if(a==='apply')await use(saved(s));
     if(a.startsWith('goto-')){const el=[...panel.querySelectorAll('.fgSlot')].find(x=>x.dataset.slot===a.slice(5));if(el){el.open=true;el.querySelector('summary').focus({preventScroll:true});el.scrollIntoView({block:'center'})}}
    }catch(e){message.textContent=e instanceof SyntaxError?'Профиль повреждён. Сохрани героя в Оружейной заново.':e.message||'Не удалось проверить профиль.'}
   };
   show();
  }
- return Object.freeze({profileCode,render,mount,parse,saved,nodes,change,label,wornSlots,current:s=>session.get(key(s)),connect:(s,data)=>session.set(key(s),data)});
+ return Object.freeze({profileCode,render,mount,parse,saved,nodes,change,label,wornSlots,current,imported,connect});
 })();

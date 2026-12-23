@@ -108,7 +108,7 @@ window.AtlasCreate=(()=>{
       <p class="ac-hint">Отметки сохраняются в этом браузере для выбранной комбинации класса, специализации, фракции и расы.</p>
       ${items.map(([t,txt],i)=>`<label class="ac-step"><input type="checkbox" data-cr-task="${i}" ${done.includes(i)?'checked':''}><span><b>${esc(t)}</b>${esc(txt)}</span></label>`).join('')}
       <div class="ac-bottom"><a class="btn primary" href="#spec/${c.id}/${s.id}">${s.name} · К гайду</a>
-      <a class="btn secondary" href="#spec/${c.id}/${s.id}/raid/single/level/begin">Прокачка · 1–90</a><a href="#beginner/controls">Управление и первый бой →</a><a href="#start">Старт дополнения →</a><a href="#armory">Оружейная →</a></div>
+      <a class="btn secondary" href="#spec/${c.id}/${s.id}/raid/single/level/begin">Прокачка · 1–90</a><a href="#beginner/controls">Управление и первый бой →</a><a href="#start">Сезон 3 →</a><a href="#armory">Оружейная →</a></div>
       <div class="ac-sources"><b>Источники и иллюстрации</b>
       ${external(d.links.official,'Blizzard · '+c.name)} ${external(a.url.replace('-alliance','-'+f),'Blizzard · '+a.name)}
       ${external(refs.midnight,'Вводные задания')} ${external(refs.table,'Сочетания · 12.1.7.71586')} ${external(d.links.leveling,'Прокачка · Icy Veins')}

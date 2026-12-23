@@ -34,7 +34,7 @@ window.CodexGuide=(()=>{
    <div id="cx-controls">${controls(st)}</div>
    <div id="cx-section" tabindex="-1"><p role="status">Открываем гайд…</p></div>
    <div class="cx-notes"><details><summary>Мои заметки · ${s.name}</summary><label>Сохраняются в этом браузере для выбранной специализации<textarea id="cx-memo" maxlength="4000" rows="4" placeholder="Например, кому отдать защиту перед второй волной">${esc(getStore('note-'+slug(s),''))}</textarea></label></details>
-    <div><a href="#plan/${slug(s)}">План развития →</a><button type="button" class="cx-text" data-cx-tab="macros">Макросы →</button><a href="#mentor/${slug(s)}">Спросить наставника →</a><a href="#arena">Карты и боссы →</a><a href="#beginner">Новичку ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Старт дополнения ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
+    <div><a href="#plan/${slug(s)}">План развития →</a><button type="button" class="cx-text" data-cx-tab="macros">Макросы →</button><a href="#mentor/${slug(s)}">Спросить наставника →</a><a href="#arena">Карты и боссы →</a><a href="#beginner">Начало пути ↗</a><a href="#create/${slug(s)}">Раса и первые шаги ↗</a><a href="#start">Сезон 3 ↗</a><a href="#armory">Оружейная ↗</a><a href="#addons">Аддоны ↗</a></div>
    </div></section>`
  }
  function opts(obj,k){return Object.entries(obj).map(([v,n])=>`<option value="${v}" ${v===k?'selected':''}>${n}</option>`).join('')}
@@ -210,7 +210,7 @@ window.CodexGuide=(()=>{
  function info(st){
    const b=AtlasLoadouts[slug(st.s)],d=st.data;
    return `<section class="cx-info">${sectionTitle('Редакция · 22 декабря 2026','Версия и источники')}
-    <p>${esc(d.note)}. Гайд относится к 12.1.7, второй сезон Midnight. Изменения 12.2 на тестовом сервере в эти советы не входят. <a href="#start/prep">Подготовка к 12.2 →</a></p>
+    <p>${esc(d.note)}. Гайд относится к 12.1.7, второй сезон Midnight. Изменения 12.2 на тестовом сервере в эти советы не входят. <a href="#start/prep">Подготовка к сезону 3 →</a></p>
     <div class="cx-now" id="cx-status" role="status">Загружаем состояние источников…</div>
     <h3>Откуда взяты данные</h3>
     <ul>${[...new Set(d.refs)].map(url=>`<li>${ext(url,new URL(url).hostname.replace(/^www\./,'')+' · '+(url.includes('talent')?'таланты':url.includes('rotation')?'ротация':'руководство'))}</li>`).join('')}
@@ -224,7 +224,7 @@ window.CodexGuide=(()=>{
    const box=document.querySelector('#cx-status');
    if(!report){
     const paths=['assets/watch.json'];
-    if(location.hostname.endsWith('.chatgpt.site'))paths.unshift('https://vladgavrikov72.github.io/monk-midnight/atlas/assets/watch.json');
+    if((location.hostname.endsWith('.chatgpt.site')||location.hostname==='atlaswow.ru'))paths.unshift('https://vladgavrikov72.github.io/monk-midnight/atlas/assets/watch.json');
     for(const url of paths){
      try{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(4500)});if(r.ok){const j=await r.json();if(j?.specs?.[slug(st.s)]){report=j;break}}}catch{}
     }

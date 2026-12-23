@@ -69,3 +69,12 @@
  .top .au-player #atlas-sound,.top #au-open,.top #mobileNav,.top .top-right #motion{min-width:33px;width:33px}
  .top .top-inner .brand>.midnight-mark{max-width:38px}
 }
+
+/* Preserve a distinct gap around the patch label, including in compact headers. */
+.top .top-right .version{align-items:center;gap:9px;white-space:nowrap;line-height:1.2;flex:none;margin-inline-end:6px;letter-spacing:.105em}
+.top .top-right .version>span{display:block;position:static;flex:0 0 6px;margin:0;box-shadow:0 0 9px #74d7aa55}
+.top .top-right .version>b{padding-inline-start:10px;border-inline-start:1px solid #d5bd8b55;letter-spacing:.055em;font-variant-numeric:tabular-nums}
+@media(max-width:750px){
+ .phone-nav{grid-template-columns:.83fr 1.14fr 1fr 1.1fr 1.13fr}
+ .phone-nav a{min-width:0;font-size:clamp(9px,2.7vw,12px);padding-inline:1px}
+}

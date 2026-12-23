@@ -95,7 +95,7 @@ window.AtlasClimb=(()=>{
    <div class="lc-two">${note('Когда мало здоровья',d.panic)}${note('Твоя роль в подземелье',d.group)}${note('Частая ошибка',d.error)}${note('Попробуй сам',d.exercise)}</div>
    <div class="lc-end"><button class="cx-gold" type="button" data-cx-tab="train">В тренажёр</button><button type="button" class="cx-text" data-cx-tab="fight">Полная ротация →</button></div></div>
    <div class="lc-section"><h3>Вопросы по пути</h3>${generic.map(([title,text])=>`<details><summary>${title}</summary><p>${text}</p></details>`).join('')}</div>
-   <div class="lc-end lc-sources"><a href="#beginner/progress">Учебник новичка</a><a href="#start">Чек-листы сезона</a>
+   <div class="lc-end lc-sources"><a href="#beginner/progress">Учебник новичка</a><a href="#start">Чек-листы сезона 3</a>
     ${[...d.refs,'https://www.icy-veins.com/wow/midnight-leveling-guide/','https://worldofwarcraft.blizzard.com/en-us/news/24266319'].map((url,i)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${i===0?'Прокачка · Icy Veins':i===1?'Ротация · Method':i===d.refs.length?'Зоны Midnight':i>d.refs.length?'Обучение Blizzard':'Подробнее о классе'} ↗</a>`).join('')}</div>`;
   function paint(){
    const [label,title,part,base,fast,story,target]=stages[step];

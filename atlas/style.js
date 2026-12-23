@@ -22,7 +22,7 @@ window.AtlasStyle=(()=>{
  const homes={normal:'Полная обложка',compact:'Короткая обложка',catalog:'Сразу каталог классов'};
  const sources={default:'Фон каждого раздела',theme:'По выбранной теме',plain:'Без иллюстрации',...Object.fromEntries(themes.map(t=>[t.id,t.id==='atlas'?'Столица':t.name]))};
  const sounds={theme:'По выбранной теме',...Object.fromEntries(themes.map(t=>[t.id,t.name+' · '+t.cue]))};
- const choices={plan:'Мой герой',farm:'Что фармить',week:'Календарь',saved:'Избранное',armory:'Оружейная',news:'Новости',logs:'Рейды и М+',arena:'Карты и боссы',review:'Разбор боя',team:'Состав группы',screen:'Второй экран',app:'Приложение',style:'Оформление'};
+ const choices={beginner:'Начало пути',start:'Сезон 3',compare:'Сравнение',lore:'Энциклопедия',plan:'Мой герой',farm:'Что фармить',week:'Календарь',saved:'Избранное',armory:'Оружейная',news:'Новости',logs:'Рейды и М+',arena:'Карты и боссы',review:'Разбор боя',team:'Состав группы',screen:'Второй экран',app:'Приложение',style:'Оформление'};
  const storage='atlas.style.v18',html=document.documentElement;
  const mq=matchMedia('(prefers-reduced-motion: reduce)'),contrast=matchMedia('(prefers-contrast: more)');
  const defaults=()=>({theme:'atlas',background:'default',tone:'theme',sound:false,volume:28,home:'normal',links:[],editorial:true,banner:true,motion:true,high:false,eco:false});
@@ -176,7 +176,7 @@ window.AtlasStyle=(()=>{
    check('eco','Экономный режим','Отключает движение, размытие, фон кабинета и автоматические сигналы. Музыка остаётся под твоим управлением.')+
    '<small data-as-access></small></section></div>'+
    '<section class="as-home"><div class="as-head"><h2>Главная страница</h2><a href="#home">Открыть главную ↗</a></div>'+
-   '<div class="as-columns"><div>'+select('home','Первый экран',homes)+check('banner','Старт дополнения','Баннер под каталогом классов.')+
+   '<div class="as-columns"><div>'+select('home','Первый экран',homes)+check('banner','Начало пути','Баннер под каталогом классов.')+
     check('editorial','Что внутри гайдов','Обзор возможностей сервиса под каталогом.')+
    '</div><div><h3>Быстрые ссылки <span data-as-count></span></h3><p>До шести разделов над каталогом. Порядок задаётся нажатием.</p>'+
    '<div class="as-pins" role="group" aria-label="Быстрые ссылки">'+Object.entries(choices).map(([key,title])=>'<button type="button" data-as-pin="'+key+'" aria-pressed="'+cfg.links.includes(key)+'"><i></i>'+title+'</button>').join('')+'</div></div></div></section>'+
