@@ -67,9 +67,18 @@ test('Drop the entire response if visibility changes during pagination, cap exce
 });
 test('ATLASWOW receives scoped CORS on every Atlas endpoint',async t=>{
  const s=app({}).listen(0,'127.0.0.1');await once(s,'listening');t.after(()=>s.close());
- const site='https://atlaswow.vladgavrikov72.chatgpt.site';
+ const check=(route,site)=>fetch('http://127.0.0.1:'+s.address().port+route,{method:'OPTIONS',headers:{origin:site}});
  for(const route of ['/api/atlas/favorites','/api/atlas/logs','/api/atlas/blizzard']){
-  const resp=await fetch('http://127.0.0.1:'+s.address().port+route,{method:'OPTIONS',headers:{origin:site}});
-  assert.equal(resp.headers.get('access-control-allow-origin'),site,route)
+  for(const site of ['https://atlaswow.ru','https://atlaswow.vladgavrikov72.chatgpt.site','https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site',origin]){
+   const resp=await check(route,site);
+   assert.equal(resp.status,204,route+' '+site);
+   assert.equal(resp.headers.get('access-control-allow-origin'),site,route)
+  }
+  for(const other of ['http://atlaswow.ru','https://www.atlaswow.ru','https://atlaswow.ru.example.org','https://atlaswow.ru:8443']){
+   const resp=await check(route,other);
+   assert.equal(resp.status,403,route+' '+other);
+   assert.equal(resp.headers.get('access-control-allow-origin'),null,route)
+  }
  }
+ assert.equal((await check('/v1/raider','https://atlaswow.ru')).status,403)
 });

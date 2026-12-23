@@ -1,6 +1,6 @@
 import {randomBytes,createHash} from 'node:crypto';
 const ids=new Set([102,103,104,105,1467,1468,1473,1480,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,577,581,62,63,64,65,66,70,71,72,73]);
-const origins=new Set(['https://atlaswow.vladgavrikov72.chatgpt.site','https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
+const origins=new Set(['https://atlaswow.ru','https://atlaswow.vladgavrikov72.chatgpt.site','https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
 export function favorites({db,readInput,allow,fail}){
  return async function(req,res,reply){
   const origin=req.headers.origin;

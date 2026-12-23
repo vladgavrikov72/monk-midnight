@@ -3,7 +3,7 @@ import {gearQuery, reportGear} from './wcl-gear.mjs';
 // https://www.archon.gg/wow/articles/help/API-documentation
 // Shared service credentials grant access only to the public v2 client endpoint.
 // The browser supplies an identity, never an access token or GraphQL document.
-const origins=new Set(['https://atlaswow.vladgavrikov72.chatgpt.site','https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
+const origins=new Set(['https://atlaswow.ru','https://atlaswow.vladgavrikov72.chatgpt.site','https://azeroth-atlas-ru.vladgavrikov72.chatgpt.site','https://vladgavrikov72.github.io']);
 const base='https://www.warcraftlogs.com';
 const query='query AtlasPublicLogs($name:String!,$realm:String!,$region:String!){characterData{character(name:$name,serverSlug:$realm,serverRegion:$region){name hidden recentReports(limit:8,page:1){data{code visibility title startTime endTime zone{name}}}}}}';
 const clean=(s,n)=>typeof s==='string'?s.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,n):'';
