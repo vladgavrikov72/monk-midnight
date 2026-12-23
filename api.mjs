@@ -1,3 +1,4 @@
+import {club} from './club.mjs';
 import {favorites} from './atlas.mjs';
 // Public WoW Retail character profiles only. Never accept player login data.
 import {createServer} from 'node:http';
@@ -49,6 +50,7 @@ export function app(opts={}){
   if(count>16||++total>360||running>=12)throw fail('TOO_MANY',Math.ceil((end-Date.now())/1000));
   limit.set(bucket,count)
  };
+ const members=club();
  const sync=favorites({allow,db:opts.db,readInput,fail});
  return createServer({requestTimeout:12000,headersTimeout:8000,maxHeaderSize:8192},async(req,res)=>{
   res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Origin');
@@ -58,6 +60,7 @@ export function app(opts={}){
    if(!res.destroyed&&!res.writableEnded){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(data==null?'':JSON.stringify(data))}
   };
   try{
+   if(req.url.startsWith('/api/atlas/club/')){allow(req);return await members(req,res,reply)}
    if(req.url==='/api/atlas/favorites')return await sync(req,res,reply);
    if(req.url.split('?',1)[0]==='/api/atlas/blizzard')return await publicGear(req,res,reply);
    if(req.url.split('?',1)[0]==='/api/atlas/logs')return await publicLogs(req,res,reply);
