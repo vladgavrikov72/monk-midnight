@@ -73,7 +73,7 @@ window.Loadouts=(()=>{
  async function copyBuild(btn){
   const b=sets[btn.dataset.loadout][btn.dataset.variant];
   try{
-    await navigator.clipboard.writeText(b.code);
+    await navigator.clipboard.writeText(b.code);window.atlasGoal?.('build_copy');
     const label=btn.querySelector('span');btn.dataset.previous??=label.textContent;
     label.textContent='Скопировано';btn.classList.add('ld-ok');
     clearTimeout(btn.restoreText);

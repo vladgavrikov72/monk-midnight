@@ -6,13 +6,56 @@ const select=(title,opts,fn,parent=box)=>{const label=el('label',title,parent),s
 function copy(txt,parent){const b=el('button','Скопировать',parent);b.className='btn secondary';b.onclick=async()=>{try{await navigator.clipboard.writeText(txt);b.textContent='Скопировано'}catch{const t=el('textarea',txt,parent);t.select()}}}
 const back=()=>{el('a','Вернуться в блог Boosty ↗').href='https://boosty.to/atlaswow'}
 let data,i
-if(/^[a-f0-9]{48}$/.test(key))try{
-const aes=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)),'AES-GCM',false,['decrypt'])
-for(i=0;i<3;i++){const buf=Uint8Array.from(atob(window.clubData[i]),c=>c.charCodeAt(0))
-try{data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},aes,buf.slice(12))));break}catch{}}
-}catch{}
-box.replaceChildren()
-if(!data){el('p','Ссылка неполная или устарела. Открой запись на Boosty в обычном браузере через HTTPS.');back();return}
+const api='https://monk-midnight-api.onrender.com/api/atlas/club/'
+const store='aw-club-session',target='aw-club-level'
+const path=x=>history.replaceState(null,'','#support/'+x)
+const levels=['Путник','Искатель','Хранитель']
+const link=(text,url)=>{const a=el('a',text);a.className='btn secondary';a.href=url;return a}
+const logout=()=>{const btn=el('button','Выйти');btn.className='btn secondary';btn.onclick=()=>{const id=sessionStorage.getItem(store);sessionStorage.removeItem(store);call('logout',id).catch(()=>{});location.hash='#support'}}
+async function call(op,id){
+ const res=await fetch(api+op,{method:'POST',headers:{Authorization:'Bearer '+id},cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)})
+ if(!res.ok)throw res.status
+ return res.json()
+}
+if(location.origin!=='https://atlaswow.ru'){box.replaceChildren();link('Открыть клуб на atlaswow.ru','https://atlaswow.ru/#support/club');return}
+try{
+ if(/^[a-f0-9]{48}$/.test(key)){
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('route:'+key))),n=>n.toString(16).padStart(2,'0')).join('')
+  const level=["c0e8ab862584917eb4b485fcfe7974da7abe269486e93da11be77295f621a712","c20fe021391bb3457831bd6cd5d9669aecfb07787e5bec6bc8967b620c6cc952","2d752728afb2a957909a0a73b97cefb952c7ab309f312af8d8e5c8430850bca6"].indexOf(digest)+1
+  key=level?String(level):'club';path(key)
+ }
+ if(key==='login'){
+  const ticket=location.hash.split('/')[2]
+  key=sessionStorage.getItem(target)||'club';path(key)
+  if(!/^[\w-]{43}$/.test(ticket||''))throw 401
+  sessionStorage.setItem(store,(await call('exchange',ticket)).session)
+ }
+ if(key==='denied'){path('club');throw 401}
+ sessionStorage.setItem(target,key)
+ const id=sessionStorage.getItem(store)
+ if(!id)throw 401
+ const op=/^[123]$/.test(key)?key:'status'
+ const result=await call(op,id)
+ box.replaceChildren()
+ el('small','КЛУБ ATLASWOW · '+levels[result.tier-1])
+ el('p','Роль подтверждена через Discord. При открытии каждого материала проверяем её заново.')
+ ;['Голосование','Перед ключом','План боя'].slice(0,result.tier).forEach((label,j)=>link(label,'#support/'+(j+1)))
+ logout()
+ if(op==='status')return
+ i=Number(op)-1;data=result.data
+}catch(err){
+ box.replaceChildren()
+ el('h1','Клуб ATLASWOW')
+ if(err===401||err===403){
+  if(err===401)sessionStorage.removeItem(store)
+  el('p',err===403?'Нужная роль не найдена. Проверь подписку, привязку Discord и участие в сервере ATLASWOW.':'Подключи Discord в настройках Boosty и вступи на сервер ATLASWOW через свой уровень подписки. Затем войди с тем же аккаунтом.')
+  el('p','Запрашиваем сведения об участии в сервере ATLASWOW для проверки роли. Сессия действует до 30 минут в этой вкладке.')
+  link('Настройки Boosty','https://boosty.to/app/settings/external-apps')
+  link('Войти через Discord',api+'login').referrerPolicy='no-referrer'
+  if(err===403){link('Мои материалы','#support/club');logout()}
+ }else{el('p','Проверка временно недоступна. Попробуй обновить страницу через минуту.');link('К подпискам','#support')}
+ return
+}
 el('small',['ПУТНИК · ГОЛОСОВАНИЕ','ИСКАТЕЛЬ · ПРАКТИКА','ХРАНИТЕЛЬ · РАННИЙ ДОСТУП'][i])
 el('h1',['Что разобрать дальше?','Перед ключом','План боя'][i])
 if(i===0){

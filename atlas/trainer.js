@@ -766,7 +766,7 @@ function build(root,ctx,k,list,ix,offline,swap){
   if(api.state.paused||api.state.cast||api.state.done)return;
   const n=api.choices()[i];if(!n)return;
   if(!started){started=true;loop()}
-  show=false;api.play(n,!cfg.speed);paint();
+  show=false;api.play(n,!cfg.speed);window.atlasGoal?.('trainer_move');paint();
  }
  function pause(){
   if(api.state.done)return;
