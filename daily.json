@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-22T07:46:48.389Z",
+ "checkedAt": "2026-12-23T10:48:32.761Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,9 +71,91 @@
    }
   }
  },
- "buildsAt": "2026-12-22T07:46:48.389Z",
+ "buildsAt": "2026-12-23T10:48:32.761Z",
  "history": [],
  "news": [
+  {
+   "title": "Venomous Abyss Raid Buff Now Capped in Midnight Season 2",
+   "url": "https://www.wowhead.com/news=384326/venomous-abyss-raid-buff-now-capped-in-midnight-season-2",
+   "publishedAt": "2026-12-23T00:47:46Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "raid",
+    "balance",
+    "season"
+   ],
+   "specs": [],
+   "ru": ""
+  },
+  {
+   "title": "All Very Rare Items Drop at Myth 9/6 in Mythic Worldcore Raid",
+   "url": "https://www.wowhead.com/news=384337/all-very-rare-items-drop-at-myth-9-6-in-mythic-worldcore-raid",
+   "publishedAt": "2026-12-22T21:00:16Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "raid",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": ""
+  },
+  {
+   "title": "Fabled Items, Class Tuning, Patron Orders: Midnight 12.2 PTR Development Notes, December 22nd",
+   "url": "https://www.icy-veins.com/wow/news/fabled-items-class-tuning-patron-orders-midnight-12-2-ptr-development-notes-december-22nd/",
+   "publishedAt": "2026-12-22T20:10:28Z",
+   "source": "Icy Veins",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": ""
+  },
+  {
+   "title": "More Class Tuning and Profession Changes - Patch 12.2 PTR Development Notes",
+   "url": "https://www.wowhead.com/news=384333/more-class-tuning-and-profession-changes-patch-12-2-ptr-development-notes",
+   "publishedAt": "2026-12-22T20:07:44Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "balance",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": ""
+  },
+  {
+   "title": "All Mythic+ Season 3 Dungeons Available for Testing - Weekly Tuning Changes",
+   "url": "https://www.wowhead.com/news=384331/all-mythic-season-3-dungeons-available-for-testing-weekly-tuning-changes",
+   "publishedAt": "2026-12-22T19:51:21Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "mythic",
+    "balance"
+   ],
+   "specs": [],
+   "ru": ""
+  },
+  {
+   "title": "Kill Command Feels More Impactful with Beast Mastery's Tier Set in Patch 12.2",
+   "url": "https://www.wowhead.com/news=384324/kill-command-feels-more-impactful-with-beast-masterys-tier-set-in-patch-12-2",
+   "publishedAt": "2026-12-22T16:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "gear",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": ""
+  },
   {
    "title": "Bonus Rolls from Talebound Fix - Patch 12.1.7 Hotfixes for December 21st",
    "url": "https://www.wowhead.com/news=384320/bonus-rolls-from-talebound-fix-patch-12-1-7-hotfixes-for-december-21st",
@@ -832,9 +914,9 @@
    "ru": "Из наград Talebound убрали экипировку эпохального рейда"
   }
  ],
- "newsAt": "2026-12-22T07:46:48.389Z",
+ "newsAt": "2026-12-23T10:48:32.761Z",
  "refreshed": {
-  "Icy Veins": "2026-12-22T07:46:48.389Z",
-  "Wowhead": "2026-12-22T07:46:48.389Z"
+  "Icy Veins": "2026-12-23T10:48:32.761Z",
+  "Wowhead": "2026-12-23T10:48:32.761Z"
  }
 }
