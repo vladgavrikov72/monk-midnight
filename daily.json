@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-23T10:48:32.761Z",
+ "checkedAt": "2026-12-24T10:52:23.404Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,7 +71,7 @@
    }
   }
  },
- "buildsAt": "2026-12-23T10:48:32.761Z",
+ "buildsAt": "2026-12-24T10:52:23.404Z",
  "history": [],
  "news": [
   {
@@ -899,24 +899,11 @@
    ],
    "specs": [],
    "ru": "Исправления 12.1.5 от 24 ноября · вознесённые ядокамни выпадают чаще"
-  },
-  {
-   "title": "Mythic Raid Gear Rewards Removed From Talebound",
-   "url": "https://www.icy-veins.com/wow/news/mythic-raid-gear-rewards-removed-from-talebound/",
-   "publishedAt": "2026-11-24T00:29:34Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "raid",
-    "gear"
-   ],
-   "specs": [],
-   "ru": "Из наград Talebound убрали экипировку эпохального рейда"
   }
  ],
- "newsAt": "2026-12-23T10:48:32.761Z",
+ "newsAt": "2026-12-24T10:52:23.404Z",
  "refreshed": {
-  "Icy Veins": "2026-12-23T10:48:32.761Z",
-  "Wowhead": "2026-12-23T10:48:32.761Z"
+  "Icy Veins": "2026-12-24T10:52:23.404Z",
+  "Wowhead": "2026-12-24T10:52:23.404Z"
  }
 }

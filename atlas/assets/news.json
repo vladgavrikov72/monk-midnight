@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "checkedAt": "2026-12-23T10:48:41Z",
- "lastOkAt": "2026-12-23T10:48:41Z",
+ "checkedAt": "2026-12-24T10:52:35Z",
+ "lastOkAt": "2026-12-24T10:52:35Z",
  "status": "ok",
  "source": "Blizzard",
  "sources": [
   {
    "url": "https://worldofwarcraft.blizzard.com/en-gb/news",
    "count": 20,
-   "etag": "W/\"7ca96-p2yC/yl9i46N3mPS6lOcjeoMzlg\"",
+   "etag": "W/\"7ca98-apbheHE5n3gZkyTvQvfgY9rOqIQ\"",
    "status": "ok",
-   "lastOkAt": "2026-12-23T10:48:41Z"
+   "lastOkAt": "2026-12-24T10:52:35Z"
   },
   {
    "url": "https://worldofwarcraft.blizzard.com/en-gb/news?page=2",
    "count": 6,
-   "etag": "W/\"47be0-VfKWWjLjZu2FlScASK5bsR88Nbc\"",
+   "etag": "W/\"47be0-wsGajT4wP2essHIUx6atHICDJ4Y\"",
    "status": "ok",
-   "lastOkAt": "2026-12-23T10:48:41Z"
+   "lastOkAt": "2026-12-24T10:52:35Z"
   }
  ],
  "items": [
