@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-24T10:52:23.404Z",
+ "checkedAt": "2026-12-25T11:00:30.838Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,7 +71,7 @@
    }
   }
  },
- "buildsAt": "2026-12-24T10:52:23.404Z",
+ "buildsAt": "2026-12-25T11:00:30.838Z",
  "history": [],
  "news": [
   {
@@ -884,26 +884,11 @@
    ],
    "specs": [],
    "ru": "Новые руны фолианта омниума в обновлении 12.1.7"
-  },
-  {
-   "title": "Ascendant Venomstone Drop Buffs: Midnight 12.1.5 Hotfixes, November 24th",
-   "url": "https://www.icy-veins.com/wow/news/ascendant-venomstone-drop-buffs-midnight-12-1-5-hotfixes-november-24th/",
-   "publishedAt": "2026-11-25T00:39:55Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "gear",
-    "balance",
-    "hotfix",
-    "patch"
-   ],
-   "specs": [],
-   "ru": "Исправления 12.1.5 от 24 ноября · вознесённые ядокамни выпадают чаще"
   }
  ],
- "newsAt": "2026-12-24T10:52:23.404Z",
+ "newsAt": "2026-12-25T11:00:30.838Z",
  "refreshed": {
-  "Icy Veins": "2026-12-24T10:52:23.404Z",
-  "Wowhead": "2026-12-24T10:52:23.404Z"
+  "Icy Veins": "2026-12-25T11:00:30.838Z",
+  "Wowhead": "2026-12-25T11:00:30.838Z"
  }
 }
