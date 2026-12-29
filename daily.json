@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-28T12:19:52.046Z",
+ "checkedAt": "2026-12-29T11:33:08.947Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,9 +71,22 @@
    }
   }
  },
- "buildsAt": "2026-12-28T12:19:52.046Z",
+ "buildsAt": "2026-12-29T11:33:08.947Z",
  "history": [],
  "news": [
+  {
+   "title": "New Patch 12.2 Item Teases Possible Delve Set Bonus",
+   "url": "https://www.wowhead.com/news=384332/new-patch-12-2-item-teases-possible-delve-set-bonus",
+   "publishedAt": "2026-12-28T15:00:00Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "patch",
+    "ptr"
+   ],
+   "specs": [],
+   "ru": ""
+  },
   {
    "title": "Venomous Abyss Raid Buff Now Capped in Midnight Season 2",
    "url": "https://www.wowhead.com/news=384326/venomous-abyss-raid-buff-now-capped-in-midnight-season-2",
@@ -886,9 +899,9 @@
    "ru": "Новые руны фолианта омниума в обновлении 12.1.7"
   }
  ],
- "newsAt": "2026-12-28T12:19:52.046Z",
+ "newsAt": "2026-12-29T11:33:08.947Z",
  "refreshed": {
-  "Icy Veins": "2026-12-28T12:19:52.046Z",
-  "Wowhead": "2026-12-28T12:19:52.046Z"
+  "Icy Veins": "2026-12-29T11:33:08.947Z",
+  "Wowhead": "2026-12-29T11:33:08.947Z"
  }
 }
