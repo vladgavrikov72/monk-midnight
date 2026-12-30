@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-29T11:33:08.947Z",
+ "checkedAt": "2026-12-30T11:12:13.443Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,7 +71,7 @@
    }
   }
  },
- "buildsAt": "2026-12-29T11:33:08.947Z",
+ "buildsAt": "2026-12-30T11:12:13.443Z",
  "history": [],
  "news": [
   {
@@ -884,24 +884,11 @@
    ],
    "specs": [],
    "ru": "Описание обновления Midnight 12.1.7 «Эхо Ядра мира»"
-  },
-  {
-   "title": "The Omnium Folio Expands With New Runes in Patch 12.1.7",
-   "url": "https://www.icy-veins.com/wow/news/the-omnium-folio-expands-with-new-runes-in-patch-12-1-7/",
-   "publishedAt": "2026-11-30T00:29:18Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "gear",
-    "patch"
-   ],
-   "specs": [],
-   "ru": "Новые руны фолианта омниума в обновлении 12.1.7"
   }
  ],
- "newsAt": "2026-12-29T11:33:08.947Z",
+ "newsAt": "2026-12-30T11:12:13.443Z",
  "refreshed": {
-  "Icy Veins": "2026-12-29T11:33:08.947Z",
-  "Wowhead": "2026-12-29T11:33:08.947Z"
+  "Icy Veins": "2026-12-30T11:12:13.443Z",
+  "Wowhead": "2026-12-30T11:12:13.443Z"
  }
 }
