@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-30T11:12:13.443Z",
+ "checkedAt": "2026-12-31T11:30:00.320Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,9 +71,21 @@
    }
   }
  },
- "buildsAt": "2026-12-30T11:12:13.443Z",
+ "buildsAt": "2026-12-31T11:30:00.320Z",
  "history": [],
  "news": [
+  {
+   "title": "New \"Raid Prep\" Browser Game Raises Concerns About the Future of Encounter Testing",
+   "url": "https://www.wowhead.com/news=384365/new-raid-prep-browser-game-raises-concerns-about-the-future-of-encounter-testing",
+   "publishedAt": "2026-12-30T22:30:52Z",
+   "source": "Wowhead",
+   "topics": [
+    "pve",
+    "raid"
+   ],
+   "specs": [],
+   "ru": ""
+  },
   {
    "title": "New Patch 12.2 Item Teases Possible Delve Set Bonus",
    "url": "https://www.wowhead.com/news=384332/new-patch-12-2-item-teases-possible-delve-set-bonus",
@@ -872,23 +884,11 @@
    ],
    "specs": [],
    "ru": "Новые характеристики предметов Fabled и награды третьего сезона Midnight"
-  },
-  {
-   "title": "Midnight 12.1.7: Echoes of the Worldcore Content Update Notes",
-   "url": "https://www.icy-veins.com/wow/news/midnight-12-1-7-echoes-of-the-worldcore-content-update-notes/",
-   "publishedAt": "2026-11-30T19:36:39Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "patch"
-   ],
-   "specs": [],
-   "ru": "Описание обновления Midnight 12.1.7 «Эхо Ядра мира»"
   }
  ],
- "newsAt": "2026-12-30T11:12:13.443Z",
+ "newsAt": "2026-12-31T11:30:00.320Z",
  "refreshed": {
-  "Icy Veins": "2026-12-30T11:12:13.443Z",
-  "Wowhead": "2026-12-30T11:12:13.443Z"
+  "Icy Veins": "2026-12-31T11:30:00.320Z",
+  "Wowhead": "2026-12-31T11:30:00.320Z"
  }
 }
