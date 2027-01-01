@@ -1,6 +1,6 @@
 {
  "patch": "12.1.7",
- "checkedAt": "2026-12-31T11:30:00.320Z",
+ "checkedAt": "2027-01-01T11:45:41.069Z",
  "buildsOK": true,
  "newsOK": true,
  "builds": {
@@ -71,7 +71,7 @@
    }
   }
  },
- "buildsAt": "2026-12-31T11:30:00.320Z",
+ "buildsAt": "2027-01-01T11:45:41.069Z",
  "history": [],
  "news": [
   {
@@ -768,127 +768,11 @@
    ],
    "specs": [],
    "ru": "Третий сезон Midnight · изменения Террасы Магистров, Кровавых катакомб и Ульдамана"
-  },
-  {
-   "title": "Patch 12.1.7: Echoes of the Worldcore Known Issues List",
-   "url": "https://www.icy-veins.com/wow/news/patch-12-1-7-echoes-of-the-worldcore-known-issues-list/",
-   "publishedAt": "2026-12-02T01:08:09Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "hotfix",
-    "patch"
-   ],
-   "specs": [],
-   "ru": "Известные ошибки обновления 12.1.7 «Эхо Ядра мира»"
-  },
-  {
-   "title": "Xal’atath is the Final Boss of Midnight",
-   "url": "https://www.icy-veins.com/wow/news/xalatath-is-the-final-boss-of-midnight/",
-   "publishedAt": "2026-12-01T21:59:08Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve"
-   ],
-   "specs": [],
-   "ru": "Ксал’атат станет финальным боссом Midnight"
-  },
-  {
-   "title": "Patch 12.2 Worldcore Raid testing Schedule, December 3 – 11",
-   "url": "https://www.icy-veins.com/wow/news/patch-12-2-worldcore-raid-testing-schedule-december-3-11/",
-   "publishedAt": "2026-12-01T19:33:37Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "raid",
-    "patch",
-    "ptr"
-   ],
-   "specs": [],
-   "ru": "Расписание испытаний рейда «Ядро мира» в 12.2 · 3–11 декабря"
-  },
-  {
-   "title": "Your Endgame Gearing Will Change in Midnight Season 3 With Fabled Gear",
-   "url": "https://www.icy-veins.com/wow/news/your-endgame-gearing-will-change-in-midnight-season-3-with-fabled-gear/",
-   "publishedAt": "2026-12-01T19:13:38Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "gear",
-    "season",
-    "ptr"
-   ],
-   "specs": [],
-   "ru": "Как экипировка Fabled изменит подбор вещей на максимальном уровне в третьем сезоне Midnight"
-  },
-  {
-   "title": "WoW Players Will Face Astalor Bloodsworn as the Season 3 Delve Nemesis",
-   "url": "https://www.icy-veins.com/wow/news/wow-players-will-face-astalor-bloodsword-as-the-season-3-delve-nemesis/",
-   "publishedAt": "2026-12-01T19:04:52Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve"
-   ],
-   "specs": [],
-   "ru": "Асталор Кровавая Клятва станет главным противником в вылазках третьего сезона"
-  },
-  {
-   "title": "Your Spec, Not Your Overall Rank, Now Decides Mythic+ Titles in Midnight Season 3",
-   "url": "https://www.icy-veins.com/wow/news/your-spec-not-your-overall-rank-now-decides-mythic-titles-in-midnight-season-3/",
-   "publishedAt": "2026-12-01T18:47:23Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "mythic",
-    "season",
-    "ptr"
-   ],
-   "specs": [],
-   "ru": "В третьем сезоне Midnight звания за М+ будут зависеть от рейтинга специализации"
-  },
-  {
-   "title": "All Eclipse Tier Sets in Action (Official Video Preview)",
-   "url": "https://www.icy-veins.com/wow/news/all-eclipse-tier-sets-in-action-official-video-preview/",
-   "publishedAt": "2026-12-01T17:43:10Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "gear",
-    "ptr"
-   ],
-   "specs": [],
-   "ru": "Все комплекты Eclipse в действии · официальное видео"
-  },
-  {
-   "title": "Midnight 12.2: Eclipse Content Overview",
-   "url": "https://www.icy-veins.com/wow/news/midnight-12-2-eclipse-content-overview/",
-   "publishedAt": "2026-12-01T17:11:21Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "patch",
-    "ptr"
-   ],
-   "specs": [],
-   "ru": "Обзор обновления Midnight 12.2 «Затмение»"
-  },
-  {
-   "title": "New Stats on Fabled Item Category: Midnight Season 3 Reward Updates",
-   "url": "https://www.icy-veins.com/wow/news/new-stats-on-fabled-item-category-midnight-season-3-reward-updates/",
-   "publishedAt": "2026-12-01T17:06:17Z",
-   "source": "Icy Veins",
-   "topics": [
-    "pve",
-    "season",
-    "ptr"
-   ],
-   "specs": [],
-   "ru": "Новые характеристики предметов Fabled и награды третьего сезона Midnight"
   }
  ],
- "newsAt": "2026-12-31T11:30:00.320Z",
+ "newsAt": "2027-01-01T11:45:41.069Z",
  "refreshed": {
-  "Icy Veins": "2026-12-31T11:30:00.320Z",
-  "Wowhead": "2026-12-31T11:30:00.320Z"
+  "Icy Veins": "2027-01-01T11:45:41.069Z",
+  "Wowhead": "2027-01-01T11:45:41.069Z"
  }
 }
